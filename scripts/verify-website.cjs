@@ -71,15 +71,15 @@ if (loopButtonCount < 7) failures.push(`website/index.html: expected keyboard-re
 if (!/<a class="nav-pro" href="app\/">wowMD Pro App<\/a>/.test(landing)) {
   failures.push("website/index.html: header Pro app CTA must link directly to app/");
 }
-if (!/<a class="flow-stage-label flow-stage-label-pro" href="pro\.html">Explore wowMD Pro<\/a>/.test(landing)) {
-  failures.push("website/index.html: Pro flow card CTA must link to pro.html");
+if (!/<a class="flow-stage-label flow-stage-label-pro" href="pro">Explore wowMD Pro<\/a>/.test(landing)) {
+  failures.push("website/index.html: Pro flow card CTA must link to canonical /pro");
 }
 
 const support = readHtml("website/support.html");
-if (!support.includes('styles.css?v=20260606-support-workflows')) {
+if (!support.includes('styles.css?v=20260730-open-source')) {
   failures.push("website/support.html: Support workflow stylesheet cache version is stale");
 }
-if (!support.includes('script.js?v=20260606-support-workflows')) {
+if (!support.includes('script.js?v=20260730-open-source')) {
   failures.push("website/support.html: Support workflow script cache version is stale");
 }
 if (!/<button class="scenario-tab is-active"[^>]*aria-selected="true"[^>]*data-scenario-target="readme"/.test(support)) {

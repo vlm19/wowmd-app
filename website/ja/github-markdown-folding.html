@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Markdownの折りたたみ：detailsの書き方と読む方法 | wowMD</title>
+    <meta name="description" content="GitHubのREADMEでdetails / summaryを使って文章やコードを折りたたむ書き方を、動く例で解説。原文を編集せずに長いMarkdownを折りたたんで読む方法と、wowMD Chrome拡張の使い方も紹介します。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/ja/github-markdown-folding">
+    <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="GitHub Markdownの折りたたみ：書く方法と読む方法">
+    <meta property="og:description" content="details / summaryのコード例と、原文を変えずに長いREADMEを読む手順。目的に合わせて選べる折りたたみガイド。">
+    <meta property="og:url" content="https://wowmd.app/ja/github-markdown-folding">
+    <meta property="og:image" content="https://wowmd.app/assets/guides/extension-reader.png">
+    <meta property="og:image:alt" content="wowMDの全画面リーダーで公開GitHub READMEを表示した実際のデモ画面">
+    <meta property="article:published_time" content="2026-10-08">
+    <meta property="article:modified_time" content="2026-10-08">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GitHub Markdownの折りたたみ：書く方法と読む方法">
+    <meta name="twitter:description" content="READMEを編集するdetails記法と、読み手の表示を整理するChrome拡張の違いを解説します。">
+    <meta name="twitter:image" content="https://wowmd.app/assets/guides/extension-reader.png">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "GitHub Markdownの折りたたみ：detailsの書き方と読む方法",
+            "description": "READMEに折りたたみを追加する書き方と、原文を変えずに長いMarkdownを読む方法を解説します。",
+            "mainEntityOfPage": "https://wowmd.app/ja/github-markdown-folding",
+            "url": "https://wowmd.app/ja/github-markdown-folding",
+            "inLanguage": "ja",
+            "datePublished": "2026-10-08",
+            "dateModified": "2026-10-08",
+            "image": "https://wowmd.app/assets/guides/extension-reader.png",
+            "author": { "@type": "Organization", "name": "wowMD", "url": "https://wowmd.app/" },
+            "publisher": { "@type": "Organization", "name": "wowMD", "url": "https://wowmd.app/", "logo": { "@type": "ImageObject", "url": "https://wowmd.app/assets/brand/logo-mark.svg" } }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "wowMD", "item": "https://wowmd.app/ja/" },
+              { "@type": "ListItem", "position": 2, "name": "Chrome拡張機能", "item": "https://wowmd.app/ja/extension" },
+              { "@type": "ListItem", "position": 3, "name": "GitHub Markdownの折りたたみ", "item": "https://wowmd.app/ja/github-markdown-folding" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261008">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">本文へ移動</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD ホーム"><img src="../assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="extension">Chrome拡張機能</a>
+        <a href="pro">wowMD Pro</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <nav class="guide-breadcrumb" aria-label="パンくずリスト"><a href="./">ホーム</a><span aria-hidden="true"> / </span><a href="extension">Chrome拡張機能</a></nav>
+          <h1>GitHub Markdownの折りたたみ：<br>書く方法と、読む方法</h1>
+          <p class="guide-lead">READMEに折りたたみを追加したいなら、<code>&lt;details&gt;</code>と<code>&lt;summary&gt;</code>を使います。すでにある長い文書を原文を変えずに読みたいなら、読み手の表示を折りたたむ方法が向いています。</p>
+          <p class="guide-byline">wowMD 編集部 · <time datetime="2026-10-08">2026年10月8日</time></p>
+        </header>
+
+        <nav class="guide-toc" aria-label="この記事の目次">
+          <a href="#choose">目的に合う方法を選ぶ</a>
+          <a href="#write">details / summaryの書き方</a>
+          <a href="#read">原文を変えずに読む</a>
+          <a href="#troubleshooting">うまく折りたためないとき</a>
+        </nav>
+
+        <section id="choose">
+          <h2>折りたたみを「書く」のか、「読む」のか</h2>
+          <dl class="guide-choices">
+            <div><dt>自分のREADMEに折りたたみを追加したい</dt><dd><a href="#write">details / summaryを原文に追加する方法へ。</a>変更をコミットすると、GitHubで読む人にも折りたたみが表示されます。Chrome拡張は不要です。</dd></div>
+            <div><dt>他の人の長いREADMEを読みやすくしたい</dt><dd><a href="#read">wowMDで読み手の表示を整理する方法へ。</a>公開GitHub Markdownを、目次とH2セクションの折りたたみで読み進めます。リポジトリの編集権限は不要です。</dd></div>
+          </dl>
+        </section>
+
+        <section id="write">
+          <h2>details / summaryでREADMEを折りたたむ</h2>
+          <p><code>&lt;details&gt;</code>で閉じたい内容を囲み、<code>&lt;summary&gt;</code>にクリックして開くためのラベルを書きます。次の例をREADMEのMarkdownに貼り付け、GitHubのプレビューで確認できます。</p>
+          <pre aria-label="文章とコードを折りたたむMarkdownの例"><code>&lt;details&gt;
+&lt;summary&gt;セットアップの手順を表示&lt;/summary&gt;
+
+### セットアップ
+
+1. リポジトリを取得します。
+2. 依存パッケージをインストールします。
+
+```sh
+npm install
+```
+
+&lt;/details&gt;</code></pre>
+          <p><code>&lt;summary&gt;</code>の後と<code>&lt;/details&gt;</code>の前に空行を入れると、内側の見出し・リスト・コードをMarkdownとして書きやすくなります。ラベルは「詳細」よりも、開いたときに何が読めるかが分かる文章にしましょう。</p>
+          <div class="guide-preview">
+            <p>このページで開閉を試す</p>
+            <details>
+              <summary>セットアップの手順を表示</summary>
+              <h3>セットアップ</h3>
+              <ol><li>リポジトリを取得します。</li><li>依存パッケージをインストールします。</li></ol>
+              <pre><code>npm install</code></pre>
+            </details>
+          </div>
+          <p>最初から開いておく場合は、開始タグを<code>&lt;details open&gt;</code>にします。長いコードブロックも、上の例のようにブロック全体を囲めます。</p>
+          <p>これはREADMEの内容を変更する方法です。GitHub以外のMarkdownビューアではHTMLタグの扱いが異なる場合があるため、配布先でも表示を確認してください。</p>
+          <p class="guide-reference">参考：<a href="https://docs.github.com/ja/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections">GitHub公式ドキュメント「セクションを折りたたんで情報を整理する」</a></p>
+        </section>
+
+        <section id="read">
+          <h2>原文を変えずに、長いREADMEを折りたたんで読む</h2>
+          <p>他の人のREADMEを読むときは、原文にタグを追加できないこともあります。<a href="extension">wowMD Chrome拡張</a>は、対応する公開GitHub Markdownを読みやすいビューで開き、H2見出しごとに表示を折りたためます。</p>
+          <ol class="guide-steps">
+            <li><strong>wowMDをChromeに追加する。</strong><a href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">ChromeウェブストアのwowMDページ</a>からインストールします。</li>
+            <li><strong>公開GitHubの長いREADMEやMarkdownファイルを開く。</strong>対応する文書に「Better View」が表示されたらクリックします。すべてのページに表示されるボタンではなく、短い文書などでは表示されない場合があります。</li>
+            <li><strong>目次で章を選び、H2見出し横のボタンで開閉する。</strong>今は読まない章を閉じて、必要な部分に集中します。より広い画面で読みたいときは「Open full reader」を開きます。</li>
+          </ol>
+          <figure>
+            <a href="../assets/guides/extension-reader.png" aria-label="リーダーの実際のデモ画面を拡大する"><img src="../assets/guides/extension-reader.png" width="1600" height="860" loading="lazy" decoding="async" alt="公開GitHub READMEを開いたwowMDの全画面リーダー。左に目次、本文のH2見出し横に折りたたみボタンがある。"></a>
+            <figcaption>既存の製品デモからの実画面。左の目次で移動し、H2見出し横の小さなボタンで章を開閉します。画面の表示言語は英語です。<a href="extension#demo">操作デモを見る</a></figcaption>
+          </figure>
+          <p>折りたたみは読み手のビューに適用されます。GitHub上のMarkdownを変更したり、変更をコミットしたりすることはありません。READMEに含まれるコードは閲覧用に表示され、コードを実行する機能ではありません。</p>
+          <p>対応範囲は公開リポジトリのREADMEと<code>.md</code>・<code>.markdown</code>ファイルです。非公開リポジトリ、Issue、プルリクエスト、Wiki、GitHub以外のサイトは対象外です。ローカルファイルや注釈・エクスポートが必要な場合は、別の<a href="pro">wowMD Pro</a>を使います。</p>
+          <a class="button button-primary" href="extension">対応ページと拡張機能の詳細を見る</a>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>うまく折りたためないとき</h2>
+          <h3>detailsの中のコードや見出しが崩れる</h3>
+          <p>開始・終了タグが対になっているか、コードフェンスが閉じているか、タグの前後に空行があるかを確認します。コードフェンスの内側にdetailsタグを書くと、タグ自体がコードとして表示されるので、折りたたみにはなりません。</p>
+          <h3>「Better View」が表示されない</h3>
+          <p>拡張が有効か、公開リポジトリのREADMEまたはMarkdownファイルを開いているかを確認してください。短い文書や対応外のページでは表示されない場合があります。拡張のポップアップでも対応範囲を確認できます。</p>
+          <h3>wowMDで折りたたんだ状態は、他の人にも見える？</h3>
+          <p>他の人のGitHub表示は変わりません。READMEを読む全員に開閉できる区画を用意したいなら、<a href="#write">原文にdetails / summaryを書く方法</a>を選んでください。</p>
+        </section>
+
+        <footer class="guide-end">
+          <p>自分のREADMEを書くならdetails。長い公開READMEを読むなら読み手のビュー。目的に合う方法を選ぶのが、使いやすい折りたたみへの近道です。</p>
+          <a href="./">wowMD 日本語ホームへ戻る</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="../assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="フッター"><a href="privacy">プライバシー</a><a href="terms">利用規約</a><a href="support">サポート</a></nav>
+    </footer>
+    <script src="../script.js?v=20260730-open-source"></script>
+  </body>
+</html>

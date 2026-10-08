@@ -79,7 +79,7 @@
       }
     </script>
     <link rel="stylesheet" href="{{base}}assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{{base}}styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="{{base}}styles.css?v=20260730-open-source">{{guideStyles}}
   </head>
   <body class="site-v2 landing-v2">
     <header class="site-header v2-header">
@@ -232,7 +232,7 @@
         </div>
       </section>
 
-      <section class="home-faq" aria-labelledby="home-faq-title" itemscope itemtype="https://schema.org/FAQPage">
+{{foldingGuide}}      <section class="home-faq" aria-labelledby="home-faq-title" itemscope itemtype="https://schema.org/FAQPage">
         <h2 id="home-faq-title" data-i18n="landing.faqTitle">Frequently asked questions</h2>
         <div class="faq-list">
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqWhatQ">What is wowMD?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqWhatA">wowMD is a local-first review layer for long Markdown. You read with structure, judge passages with four review types, keep annotations anchored as files change, and export the result for people, Obsidian, backup, or AI — without modifying the original file.</p></div></div>

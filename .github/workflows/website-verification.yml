@@ -46,8 +46,8 @@ jobs:
       - name: Capture current app screenshots
         run: SHOTS_OUT=website/assets/shots SHOTS_LOCALES=en npm --prefix scripts run capture:shots
 
-      - name: Generate website pages
-        run: node website/scripts/build-i18n-pages.mjs
+      - name: Generate and verify localized website and SEO routes
+        run: npm --prefix website run verify
 
       - name: Verify website content and anchors
         run: npm --prefix scripts run verify:website

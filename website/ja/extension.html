@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>wowMD - GitHub Markdownを読みやすくするChrome拡張機能</title>
-    <meta name="description" content="長いGitHub Markdownページをナビゲート、スキャン、読みやすくするChrome拡張機能。開いて読むだけ。注釈とエクスポートはwowMD Proで。">
+    <title>GitHub Markdownを折りたたんで読むChrome拡張 | wowMD</title>
+    <meta name="description" content="公開GitHubのREADMEやMarkdownを、目次とH2セクションの折りたたみで読みやすく。wowMDは原文を変更せずに使える無料のChrome拡張です。対応ページと使い方を紹介します。">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#1e1e1c">
     <link rel="canonical" href="https://wowmd.app/ja/extension">
@@ -20,14 +20,14 @@
     <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="wowMD">
-    <meta property="og:title" content="wowMD - GitHub Markdownを読みやすくするChrome拡張機能">
-    <meta property="og:description" content="目次・折りたたみ・コードハイライト・表スクロールで長いGitHub Markdownを開いて読む。">
+    <meta property="og:title" content="GitHub Markdownを折りたたんで読むChrome拡張 | wowMD">
+    <meta property="og:description" content="目次とH2セクションの折りたたみで、長い公開GitHub READMEを原文を変えずに読む。対応ページと使い方を紹介します。">
     <meta property="og:url" content="https://wowmd.app/ja/extension">
     <meta property="og:image" content="https://wowmd.app/assets/hero-demo-poster.jpg">
     <meta property="og:image:alt" content="wowMD 拡張機能リーダープレビュー">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="wowMD - GitHub Markdownを読みやすくするChrome拡張機能">
-    <meta name="twitter:description" content="GitHub Markdown読書のみ。注釈やエクスポートは？wowMD Proを。">
+    <meta name="twitter:title" content="GitHub Markdownを折りたたんで読むChrome拡張 | wowMD">
+    <meta name="twitter:description" content="長い公開GitHub Markdownを、目次とH2セクションの折りたたみで読みやすく。原文を変えずに使えるChrome拡張です。">
     <meta name="twitter:image" content="https://wowmd.app/assets/hero-demo-poster.jpg">
     <script type="application/ld+json">
       {
@@ -37,7 +37,7 @@
         "name": "wowMD Chrome Extension",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome",
-        "description": "長いGitHub Markdownページをナビゲート、スキャン、読みやすくするChrome拡張機能。開いて読むだけ。注釈とエクスポートはwowMD Proで。",
+        "description": "公開GitHubのREADMEやMarkdownを、目次とH2セクションの折りたたみで読みやすく。wowMDは原文を変更せずに使える無料のChrome拡張です。対応ページと使い方を紹介します。",
         "url": "https://wowmd.app/ja/extension",
         "image": "https://wowmd.app/assets/hero-demo-poster.jpg",
         "isAccessibleForFree": true,
@@ -59,6 +59,7 @@
       }
     </script>
     <link rel="stylesheet" href="../styles.css?v=20260601-webapp-lang">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261008">
   </head>
   <body class="site-v2 extension-v2">
     <header class="site-header v2-header">
@@ -92,8 +93,8 @@
       <section class="hero extension-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="section-label">Chrome拡張機能</p>
-          <h1 id="hero-title">GitHub Markdownを、より読みやすく。</h1>
-          <p class="hero-subtitle">この拡張機能は、対応するGitHub Markdownページを、目次・折りたたみ・コード表示・スクロール可能な表を備えた、より落ち着いたリーダーで開きます。意図的に「開く・読む」だけに範囲を絞っています。</p>
+          <h1 id="hero-title">GitHub Markdownを、折りたたんで読む。</h1>
+          <p class="hero-subtitle">長いREADMEを、目次とH2セクションの折りたたみで読み進める。wowMDは対応する公開GitHub Markdownを読みやすいビューで開くChrome拡張です。原文を変更せず、コードや横長の表も読みやすく表示します。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">Chromeに追加</a>
             <a class="button button-secondary" href="pro">注釈が必要ですか？</a>
@@ -104,6 +105,17 @@
             <span>ドキュメントのアップロードなし</span>
           </div>
         </div>
+      </section>
+
+      <section class="section folding-howto" id="how-to-fold" aria-labelledby="folding-howto-title">
+        <h2 id="folding-howto-title">長いREADMEを折りたたんで読む手順</h2>
+        <ol>
+          <li><strong>wowMDをChromeに追加する。</strong>インストール後、公開GitHubリポジトリの長いREADMEやMarkdownファイルを開きます。</li>
+          <li><strong>「Better View」を開く。</strong>対応する文書に表示されるボタンから、目次と読みやすいビューに切り替えます。短い文書などではボタンが表示されない場合があります。</li>
+          <li><strong>H2見出し横の折りたたみボタンを使う。</strong>読まない章を閉じ、必要な章を開いて読み進めます。「Open full reader」から広い画面で読むこともできます。</li>
+        </ol>
+        <p>これは読み手の表示を整理する機能です。GitHub上の元ファイルを書き換えることはありません。</p>
+        <p><a href="github-markdown-folding">README自体に折りたたみを追加したい場合は、details / summaryの書き方を見る<span aria-hidden="true"> →</span></a></p>
       </section>
 
       <section class="demo-section" id="demo" aria-labelledby="demo-title">

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { guidePath, guideDate, guideStyles, landingGuide, extensionGuide } from "./ja-folding-guide.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const landingTemplatePath = path.join(root, "landing-template.html");
@@ -11,7 +12,13 @@ const termsTemplatePath = path.join(root, "terms-template.html");
 const supportTemplatePath = path.join(root, "support-template.html");
 const i18nDir = path.join(root, "i18n");
 const siteUrl = "https://wowmd.app";
-const sitemapLastmod = "2026-07-18";
+// Only publish dates for pages whose significant update is known. Unknown dates
+// are omitted instead of assigning a stale date or the current build time.
+const sitemapLastmods = new Map([
+  ["ja/", guideDate],
+  ["ja/extension", guideDate],
+  [guidePath, guideDate]
+]);
 
 const languages = [
   { code: "en", dir: "", flag: "gb.svg", name: "EN" },
@@ -167,6 +174,8 @@ const writePage = ({ code, dir, flag, name }, fileName = "index.html") => {
     lang: code,
     base,
     canonicalUrl,
+    guideStyles: code === "ja" && (isIndexPage || fileName === "extension.html") ? guideStyles : "",
+    foldingGuide: code === "ja" ? isIndexPage ? landingGuide : fileName === "extension.html" ? extensionGuide : "" : "",
     homeUrl: "./",
     extensionUrl: "extension",
     proUrl: "pro",
@@ -261,11 +270,21 @@ for (const language of languages) {
   writeSupportPage(language);
 }
 
+const guideTemplate = fs.readFileSync(path.join(root, "folding-guide-template.html"), "utf8");
+fs.writeFileSync(path.join(root, `${guidePath}.html`), applyTemplateVars(guideTemplate, {
+  canonicalUrl: `${siteUrl}/${guidePath}`,
+  guideDate
+}), "utf8");
+
+const lastmodFor = (loc) => {
+  const date = sitemapLastmods.get(loc.slice(siteUrl.length + 1));
+  return date ? `\n    <lastmod>${date}</lastmod>` : "";
+};
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${siteUrl}/app/</loc>
-    <lastmod>${sitemapLastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -278,10 +297,10 @@ ${languages
     { loc: `${siteUrl}/${pagePath(dir, "privacy.html")}`, priority: "0.6" },
     { loc: `${siteUrl}/${pagePath(dir, "terms.html")}`, priority: "0.6" }
   ])
+  .concat({ loc: `${siteUrl}/${guidePath}`, priority: "0.8" })
   .map(({ loc, priority }) => {
     return `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${sitemapLastmod}</lastmod>
+    <loc>${loc}</loc>${lastmodFor(loc)}
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -292,4 +311,4 @@ ${languages
 
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap, "utf8");
 
-console.log(`Generated ${languages.length * 6} localized pages.`);
+console.log(`Generated ${languages.length * 6} localized pages and 1 Japanese guide.`);
