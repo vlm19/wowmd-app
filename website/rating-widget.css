@@ -1,0 +1,101 @@
+/* Loaded in the shadow root and the document; the widget cannot restyle page controls. */
+:host {
+  all: initial;
+  position: fixed;
+  z-index: 40;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: block;
+  width: min(280px, calc(100vw - 32px));
+  color: #f4f2ea;
+  font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  --rating-bg: #2a2a28;
+  --rating-border: #65645b;
+  --rating-hover: #3b3b36;
+  --rating-focus: #c7c1ff;
+}
+:host([hidden]) { display: none; }
+:host([data-theme="light"]) {
+  color: #252520;
+  color-scheme: light;
+  --rating-bg: #fff;
+  --rating-border: #c6c5be;
+  --rating-hover: #efeeeb;
+  --rating-focus: #534ab7;
+}
+:host * { box-sizing: border-box; }
+:host section {
+  position: relative;
+  padding: 12px 14px;
+  border: 1px solid var(--rating-border);
+  border-radius: 12px;
+  background: var(--rating-bg);
+}
+:host p { margin: 0 24px 8px 0; font-weight: 500; }
+:host .choices { display: flex; gap: 8px; }
+:host .choices button { flex: 1; }
+:host button {
+  margin: 0;
+  padding: 5px 10px;
+  min-height: 36px;
+  border: 1px solid var(--rating-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:host button:hover { background: var(--rating-hover); }
+:host [data-rating="good"] { background: #163d32; border-color: #478c74; color: #b9f0da; }
+:host [data-rating="good"]:hover { background: #205440; }
+:host [data-rating="not_so_good"] { background: #48361b; border-color: #a88142; color: #f7d69a; }
+:host [data-rating="not_so_good"]:hover { background: #604623; }
+:host([data-theme="light"]) [data-rating="good"] { background: #e1f5ee; border-color: #6caa93; color: #0f624d; }
+:host([data-theme="light"]) [data-rating="good"]:hover { background: #c7ebdd; }
+:host([data-theme="light"]) [data-rating="not_so_good"] { background: #faeeda; border-color: #bc965b; color: #80500f; }
+:host([data-theme="light"]) [data-rating="not_so_good"]:hover { background: #f5dfb8; }
+:host button:focus-visible { outline: 2px solid var(--rating-focus); outline-offset: 3px; }
+:host .close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 10px;
+  border: 0;
+}
+:host svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+html.wowmd-rating-active {
+  --wowmd-rating-reserve: 130px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wowmd-rating-dock-bg, #1e1e1c);
+}
+.wowmd-rating-active body {
+  height: calc(100dvh - var(--wowmd-rating-reserve));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.wowmd-rating-active .reader-feedback-link { visibility: hidden; }
+.wowmd-rating-active .app { min-height: calc(100dvh - var(--wowmd-rating-reserve)); }
+@media (min-width: 1100px) {
+  /* The desktop reader scrolls inside a viewport-sized workspace. Give the
+     prompt its own strip instead of placing it over the document or notes. */
+  .wowmd-rating-active .workspace { height: calc(100dvh - 46px - var(--wowmd-rating-reserve)); }
+  .wowmd-rating-active .import-panel { min-height: calc(100dvh - 46px - var(--wowmd-rating-reserve)); }
+}
+@media (max-width: 600px) {
+  :host { right: max(12px, env(safe-area-inset-right)); width: min(280px, calc(100vw - 24px)); }
+  :host button { min-height: 44px; }
+  :host .close { width: 44px; height: 44px; top: 0; right: 0; padding: 14px; }
+  :host p { margin-right: 30px; }
+}
+@media print {
+  :host { display: none; }
+  html.wowmd-rating-active { height: auto; overflow: visible; }
+  .wowmd-rating-active body { height: auto; overflow: visible; }
+}

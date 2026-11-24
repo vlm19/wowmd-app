@@ -7,6 +7,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build-i18n-pages.mjs",
     "guard": "node scripts/guard-i18n.mjs",
     "guard:seo": "node scripts/guard-seo.mjs",

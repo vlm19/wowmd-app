@@ -1,0 +1,38 @@
+{
+  "en": {
+    "question": "How do you like wowMD?",
+    "good": "Good",
+    "notSoGood": "Not so good",
+    "dismiss": "Dismiss for now"
+  },
+  "zh": {
+    "question": "你觉得 wowMD 怎么样？",
+    "good": "不错",
+    "notSoGood": "不太好",
+    "dismiss": "暂时关闭"
+  },
+  "ja": {
+    "question": "wowMD はいかがですか？",
+    "good": "良い",
+    "notSoGood": "いまひとつ",
+    "dismiss": "今は閉じる"
+  },
+  "ko": {
+    "question": "wowMD, 어떠셨나요?",
+    "good": "좋아요",
+    "notSoGood": "아쉬워요",
+    "dismiss": "지금 닫기"
+  },
+  "de": {
+    "question": "Wie gefällt dir wowMD?",
+    "good": "Gut",
+    "notSoGood": "Nicht so gut",
+    "dismiss": "Vorerst schließen"
+  },
+  "fr": {
+    "question": "Que pensez-vous de wowMD ?",
+    "good": "Bien",
+    "notSoGood": "Pas très bien",
+    "dismiss": "Fermer pour le moment"
+  }
+}

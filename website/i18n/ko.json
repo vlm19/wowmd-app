@@ -356,7 +356,7 @@
   "nav.pricing": "가격",
   "privacyPage.label": "개인정보 처리방침",
   "privacyPage.title": "개인정보 처리방침",
-  "privacyPage.updated": "최종 업데이트: 2026년 6월 6일",
+  "privacyPage.updated": "최종 업데이트: 2026년 11월 24일",
   "privacyPage.intro": "wowMD는 공개 GitHub Markdown 페이지를 읽기 위한 로컬 우선 Chrome 확장 프로그램과 Markdown 파일을 검토, 주석 달기, 내보내기 위한 로컬 우선 webapp인 wowMD Pro를 포함합니다.",
   "privacyPage.summaryTitle": "간단 요약",
   "privacyPage.summaryBody": "wowMD는 Markdown 문서와 주석을 브라우저에 보관합니다. 웹사이트는 Google Analytics를 사용하며, 선택적으로 제출한 피드백은 wowMD로 전송됩니다. wowMD는 문서 또는 주석 데이터를 판매하지 않습니다.",
@@ -440,5 +440,11 @@
   "privacyPage.metaTitle": "wowMD 개인정보 처리방침",
   "privacyPage.metaDescription": "wowMD는 로컬 우선 Chrome 확장 프로그램 및 webapp입니다. 개인정보 수집, 문서 업로드, 추적이 없습니다. 주석과 내보내기는 항상 사용자가 시작하며 로컬에서 생성됩니다.",
   "termsPage.metaTitle": "wowMD 이용약관",
-  "termsPage.metaDescription": "wowMD 웹사이트, Chrome 확장 프로그램, wowMD Pro webapp 이용약관. 두 제품 모두 베타 기간 동안 무료입니다."
+  "termsPage.metaDescription": "wowMD 웹사이트, Chrome 확장 프로그램, wowMD Pro webapp 이용약관. 두 제품 모두 베타 기간 동안 무료입니다.",
+  "rating.question": "wowMD, 어떠셨나요?",
+  "rating.good": "좋아요",
+  "rating.notSoGood": "아쉬워요",
+  "rating.dismiss": "지금 닫기",
+  "privacyPage.ratingsTitle": "선택 사항인 간단 평가",
+  "privacyPage.ratingsBody": "선택 사항인 간단 평가를 보내면 선택한 답변, 인터페이스 언어, 공개 페이지 유형, 제출 시간이 Cloudflare D1에 저장됩니다. 매일 변경되는 IP 해시로 스팸을 제한합니다. 원본 IP 주소, 문서 ID, URL 매개변수, Markdown 본문, 주석은 평가와 함께 저장하지 않습니다. 이 브라우저는 제출한 평가를 기억하여 안내를 숨깁니다."
 }

@@ -356,7 +356,7 @@
   "nav.pricing": "定价",
   "privacyPage.label": "隐私政策",
   "privacyPage.title": "隐私政策",
-  "privacyPage.updated": "最后更新：2026年6月6日",
+  "privacyPage.updated": "最后更新：2026年11月24日",
   "privacyPage.intro": "wowMD 包括一个本地优先的 Chrome 扩展（用于阅读公开 GitHub Markdown 页面）和 wowMD Pro（一个本地优先的 webapp，用于审阅、标注和导出 Markdown 文件）。",
   "privacyPage.summaryTitle": "简要总结",
   "privacyPage.summaryBody": "wowMD 将 Markdown 文档和标注保留在你的浏览器中。网站使用 Google Analytics；你主动提交的反馈会发送给 wowMD。wowMD 不出售文档或标注数据。",
@@ -439,5 +439,11 @@
   "privacyPage.metaTitle": "wowMD 隐私政策",
   "privacyPage.metaDescription": "wowMD 是本地优先的 Chrome 扩展和 webapp。不收集个人信息，不上传文档，不追踪。标注和导出均由你主动发起并在本地生成。",
   "termsPage.metaTitle": "wowMD 条款与条件",
-  "termsPage.metaDescription": "使用 wowMD 网站、Chrome 扩展和 wowMD Pro webapp 的条款。两者在测试阶段均免费。"
+  "termsPage.metaDescription": "使用 wowMD 网站、Chrome 扩展和 wowMD Pro webapp 的条款。两者在测试阶段均免费。",
+  "rating.question": "你觉得 wowMD 怎么样？",
+  "rating.good": "不错",
+  "rating.notSoGood": "不太好",
+  "rating.dismiss": "暂时关闭",
+  "privacyPage.ratingsTitle": "可选的快捷评价",
+  "privacyPage.ratingsBody": "可选的快捷评价会将你的选择、界面语言、公开页面类别及提交时间发送到 Cloudflare D1。每日轮换的 IP 哈希用于限制垃圾提交；评价不保存原始 IP、文档 ID、URL 参数、Markdown 正文或批注。此浏览器会记住已提交的评价，让提示保持隐藏。"
 }

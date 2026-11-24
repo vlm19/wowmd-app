@@ -356,7 +356,7 @@
   "nav.pricing": "Pricing",
   "privacyPage.label": "Privacy Policy",
   "privacyPage.title": "Privacy Policy",
-  "privacyPage.updated": "Last updated: June 6, 2026",
+  "privacyPage.updated": "Last updated: November 24, 2026",
   "privacyPage.intro": "wowMD includes a local-first Chrome extension for reading public GitHub Markdown pages and wowMD Pro, a local-first webapp for reviewing, annotating, and exporting Markdown files.",
   "privacyPage.summaryTitle": "Plain summary",
   "privacyPage.summaryBody": "wowMD keeps Markdown documents and annotations in your browser. The website uses Google Analytics, and optional feedback is sent to wowMD. wowMD does not sell document or annotation data.",
@@ -439,5 +439,11 @@
   "privacyPage.metaTitle": "wowMD Privacy Policy",
   "privacyPage.metaDescription": "wowMD is a local-first Chrome extension and webapp. No personal data collection, no document uploads, no tracking. Annotations and exports are always initiated by you and generated locally.",
   "termsPage.metaTitle": "wowMD Terms and Conditions",
-  "termsPage.metaDescription": "Terms for using the wowMD website, Chrome extension, and wowMD Pro webapp. Both products are free during beta."
+  "termsPage.metaDescription": "Terms for using the wowMD website, Chrome extension, and wowMD Pro webapp. Both products are free during beta.",
+  "rating.question": "How do you like wowMD?",
+  "rating.good": "Good",
+  "rating.notSoGood": "Not so good",
+  "rating.dismiss": "Dismiss for now",
+  "privacyPage.ratingsTitle": "Optional quick ratings",
+  "privacyPage.ratingsBody": "Optional quick ratings send your choice, interface language, public page category, and submission time to Cloudflare D1. A daily rotating IP hash limits spam; raw IP addresses, document IDs, URL parameters, Markdown, and annotations are not stored with ratings. This browser remembers a submitted rating so the prompt stays hidden."
 }

@@ -356,7 +356,7 @@
   "nav.pricing": "価格",
   "privacyPage.label": "プライバシーポリシー",
   "privacyPage.title": "プライバシーポリシー",
-  "privacyPage.updated": "最終更新：2026年6月6日",
+  "privacyPage.updated": "最終更新：2026年11月24日",
   "privacyPage.intro": "wowMDには、公開GitHub Markdownページを読むためのローカル優先のChrome拡張機能と、Markdownファイルのレビュー・注釈・エクスポートを行うローカル優先のwebappであるwowMD Proが含まれます。",
   "privacyPage.summaryTitle": "簡潔な要約",
   "privacyPage.summaryBody": "wowMDはMarkdownドキュメントと注釈をブラウザ内に保持します。ウェブサイトはGoogle Analyticsを使用し、任意で送信されたフィードバックはwowMDに送られます。wowMDはドキュメントや注釈のデータを販売しません。",
@@ -440,5 +440,11 @@
   "privacyPage.metaTitle": "wowMD プライバシーポリシー",
   "privacyPage.metaDescription": "wowMDはローカル優先のChrome拡張機能およびwebappです。個人情報の収集、ドキュメントのアップロード、追跡はありません。注釈とエクスポートは常にあなたが開始し、ローカルで生成されます。",
   "termsPage.metaTitle": "wowMD 利用規約",
-  "termsPage.metaDescription": "wowMDウェブサイト、Chrome拡張機能、wowMD Pro webappの利用規約。両方ともベータ期間中は無料です。"
+  "termsPage.metaDescription": "wowMDウェブサイト、Chrome拡張機能、wowMD Pro webappの利用規約。両方ともベータ期間中は無料です。",
+  "rating.question": "wowMD はいかがですか？",
+  "rating.good": "良い",
+  "rating.notSoGood": "いまひとつ",
+  "rating.dismiss": "今は閉じる",
+  "privacyPage.ratingsTitle": "任意のクイック評価",
+  "privacyPage.ratingsBody": "任意のクイック評価では、選択、表示言語、公開ページの種類、送信時刻を Cloudflare D1 に送信します。毎日変わる IP ハッシュでスパムを制限します。生の IP アドレス、文書 ID、URL パラメータ、Markdown 本文、注釈は評価に保存しません。このブラウザは送信済みの評価を記憶し、案内を非表示にします。"
 }

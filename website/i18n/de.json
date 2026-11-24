@@ -356,7 +356,7 @@
   "nav.pricing": "Preise",
   "privacyPage.label": "Datenschutzerklärung",
   "privacyPage.title": "Datenschutzerklärung",
-  "privacyPage.updated": "Letztes Update: 6. Juni 2026",
+  "privacyPage.updated": "Letztes Update: 24. November 2026",
   "privacyPage.intro": "wowMD umfasst eine lokal ausgerichtete Chrome-Erweiterung zum Lesen öffentlicher GitHub-Markdown-Seiten und wowMD Pro, eine lokal ausgerichtete Webanwendung zum Überprüfen, Kommentieren und Exportieren von Markdown-Dateien.",
   "privacyPage.summaryTitle": "Kurzzusammenfassung",
   "privacyPage.summaryBody": "wowMD bewahrt Markdown-Dokumente und Anmerkungen in Ihrem Browser auf. Die Website verwendet Google Analytics, und freiwillig übermitteltes Feedback wird an wowMD gesendet. wowMD verkauft keine Dokument- oder Anmerkungsdaten.",
@@ -440,5 +440,11 @@
   "privacyPage.metaTitle": "wowMD Datenschutzerklärung",
   "privacyPage.metaDescription": "wowMD ist eine lokal ausgerichtete Chrome-Erweiterung und Webanwendung. Keine Erfassung personenbezogener Daten, keine Dokument-Uploads, kein Tracking. Anmerkungen und Exporte werden immer von Ihnen initiiert und lokal generiert.",
   "termsPage.metaTitle": "wowMD Nutzungsbedingungen",
-  "termsPage.metaDescription": "Nutzungsbedingungen für die wowMD-Website, Chrome-Erweiterung und wowMD Pro-Webanwendung. Beide sind während der Beta-Phase kostenlos."
+  "termsPage.metaDescription": "Nutzungsbedingungen für die wowMD-Website, Chrome-Erweiterung und wowMD Pro-Webanwendung. Beide sind während der Beta-Phase kostenlos.",
+  "rating.question": "Wie gefällt dir wowMD?",
+  "rating.good": "Gut",
+  "rating.notSoGood": "Nicht so gut",
+  "rating.dismiss": "Vorerst schließen",
+  "privacyPage.ratingsTitle": "Freiwillige Kurzbewertungen",
+  "privacyPage.ratingsBody": "Freiwillige Kurzbewertungen senden die Auswahl, Oberflächensprache, öffentliche Seitenkategorie und den Zeitpunkt an Cloudflare D1. Ein täglich wechselnder IP-Hash begrenzt Spam. Rohe IP-Adressen, Dokument-IDs, URL-Parameter, Markdown und Anmerkungen werden nicht mit Bewertungen gespeichert. Dieser Browser merkt sich eine abgegebene Bewertung und blendet die Frage dauerhaft aus."
 }

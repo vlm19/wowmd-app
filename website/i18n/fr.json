@@ -356,7 +356,7 @@
   "nav.pricing": "Tarifs",
   "privacyPage.label": "Politique de confidentialité",
   "privacyPage.title": "Politique de confidentialité",
-  "privacyPage.updated": "Dernière mise à jour : 6 juin 2026",
+  "privacyPage.updated": "Dernière mise à jour : 24 novembre 2026",
   "privacyPage.intro": "wowMD comprend une extension Chrome locale pour lire les pages Markdown GitHub publiques et wowMD Pro, une application web locale pour réviser, annoter et exporter des fichiers Markdown.",
   "privacyPage.summaryTitle": "Résumé simple",
   "privacyPage.summaryBody": "wowMD conserve les documents Markdown et les annotations dans votre navigateur. Le site utilise Google Analytics et les commentaires envoyés volontairement sont transmis à wowMD. wowMD ne vend pas les données de documents ou d'annotations.",
@@ -440,5 +440,11 @@
   "privacyPage.metaTitle": "wowMD Politique de confidentialité",
   "privacyPage.metaDescription": "wowMD est une extension Chrome et une application web locales. Aucune collecte de données personnelles, aucun téléchargement de documents, aucun suivi. Les annotations et exportations sont toujours initiées par vous et générées localement.",
   "termsPage.metaTitle": "wowMD Conditions d'utilisation",
-  "termsPage.metaDescription": "Conditions d'utilisation du site web wowMD, de l'extension Chrome et de l'application web wowMD Pro. Les deux sont gratuits pendant la bêta."
+  "termsPage.metaDescription": "Conditions d'utilisation du site web wowMD, de l'extension Chrome et de l'application web wowMD Pro. Les deux sont gratuits pendant la bêta.",
+  "rating.question": "Que pensez-vous de wowMD ?",
+  "rating.good": "Bien",
+  "rating.notSoGood": "Pas très bien",
+  "rating.dismiss": "Fermer pour le moment",
+  "privacyPage.ratingsTitle": "Avis rapides facultatifs",
+  "privacyPage.ratingsBody": "Les avis rapides facultatifs envoient votre choix, la langue de l’interface, la catégorie de page publique et l’heure d’envoi à Cloudflare D1. Un hachage IP renouvelé chaque jour limite le spam. Les adresses IP brutes, identifiants de documents, paramètres d’URL, textes Markdown et annotations ne sont pas enregistrés avec les avis. Ce navigateur mémorise un avis envoyé pour masquer la question."
 }

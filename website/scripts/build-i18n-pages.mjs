@@ -12,6 +12,8 @@ const termsTemplatePath = path.join(root, "terms-template.html");
 const supportTemplatePath = path.join(root, "support-template.html");
 const i18nDir = path.join(root, "i18n");
 const siteUrl = "https://wowmd.app";
+const withRatingWidget = (html) => html.replace("</body>",
+  '  <script src="/rating-widget.js?v=20261124" defer></script>\n  </body>');
 // Only publish dates for pages whose significant update is known. Unknown dates
 // are omitted instead of assigning a stale date or the current build time.
 const sitemapLastmods = new Map([
@@ -209,7 +211,7 @@ const writePage = ({ code, dir, flag, name }, fileName = "index.html") => {
   html = html.replaceAll(/ data-i18n="[^"]+"/g, "");
 
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(outputPath, html, "utf8");
+  fs.writeFileSync(outputPath, withRatingWidget(html), "utf8");
 };
 
 const writeSupportPage = ({ code, dir, flag, name }) => {
@@ -258,7 +260,7 @@ const writeSupportPage = ({ code, dir, flag, name }) => {
   html = html.replaceAll(/ data-i18n="[^"]+"/g, "");
 
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(outputPath, html, "utf8");
+  fs.writeFileSync(outputPath, withRatingWidget(html), "utf8");
 };
 
 for (const language of languages) {
@@ -271,10 +273,21 @@ for (const language of languages) {
 }
 
 const guideTemplate = fs.readFileSync(path.join(root, "folding-guide-template.html"), "utf8");
-fs.writeFileSync(path.join(root, `${guidePath}.html`), applyTemplateVars(guideTemplate, {
+fs.writeFileSync(path.join(root, `${guidePath}.html`), withRatingWidget(applyTemplateVars(guideTemplate, {
   canonicalUrl: `${siteUrl}/${guidePath}`,
   guideDate
-}), "utf8");
+})), "utf8");
+
+const ratingMessages = Object.fromEntries(languages.map(({ code }) => {
+  const data = JSON.parse(fs.readFileSync(path.join(i18nDir, `${code}.json`), "utf8"));
+  return [code, Object.fromEntries(["question", "good", "notSoGood", "dismiss"]
+    .map((key) => {
+      const value = data[`rating.${key}`];
+      if (typeof value !== "string" || !value.trim()) throw new Error(`Missing rating.${key} for ${code}`);
+      return [key, value];
+    }))];
+}));
+fs.writeFileSync(path.join(root, "rating-messages.json"), JSON.stringify(ratingMessages, null, 2) + "\n");
 
 const lastmodFor = (loc) => {
   const date = sitemapLastmods.get(loc.slice(siteUrl.length + 1));

@@ -194,6 +194,8 @@ Web 应用的 SPA 路由（`/import`、`/reader/*`）由 Pages Functions 提供�
 - 仅当用户明确导入经过白名单校验的 GitHub 原始链接时，才会请求 GitHub 内容。
 - 公开网站使用 Google Analytics；反馈表单会提交到由 Cloudflare D1 支持的
   Cloudflare Pages Functions。以已发布的[隐私政策](website/privacy.html)为准。
+- 官网和 Web 应用提供可选的六语言快捷评价：提交后在当前浏览器长期隐藏，评价经
+  `/api/ratings` 写入 D1。仅发送评价、语言和公开页面类别，不附带文档内容或标识。
 
 ### 仓库结构
 
@@ -248,6 +250,8 @@ python -m http.server 4174 --bind 127.0.0.1 --directory website
 - `wrangler.toml` 声明 Pages 项目与 D1 绑定（`DB`）；`website/schema.sql` 定义
   反馈数据表结构。
 - 反馈 API 路径：`/api/feedback`。
+- 快捷评价 API：`/api/ratings`；上线前须执行新增表迁移，步骤及统计 SQL 见
+  [快捷评价说明](website/docs/quick-ratings.md)。
 - `_redirects` 将 `/app/*`、`/import`、`/reader/*` 映射到应用外壳，并把旧的反馈
   链接重定向到支持页；`_headers` 应用 CSP、HSTS 等安全响应头。
 
