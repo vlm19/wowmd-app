@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>wowMD vs Plannotator, Obsidian &amp; GitHub PR Review — Markdown Review Tool Comparison</title>
+    <meta name="description" content="An honest comparison of Markdown reading and review tools: wowMD, Plannotator, Obsidian, Typora, and GitHub Pull Request review—plus when you should NOT use wowMD.">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/compare">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/compare">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/compare">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/compare">
+    <link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="wowMD vs Plannotator, Obsidian, Typora &amp; GitHub PR Review">
+    <meta property="og:description" content="An honest comparison of Markdown reading and review tools: wowMD, Plannotator, Obsidian, Typora, and GitHub Pull Request review—plus when you should NOT use wowMD.">
+    <meta property="og:url" content="https://wowmd.app/compare">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Comparison of wowMD Pro with Plannotator, Obsidian, and GitHub PR Review">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="wowMD vs Plannotator, Obsidian, Typora &amp; GitHub PR Review">
+    <meta name="twitter:description" content="An honest comparison of Markdown reading and review tools: wowMD, Plannotator, Obsidian, Typora, and GitHub Pull Request review—plus when you should NOT use wowMD.">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "wowMD vs Plannotator, Obsidian, Typora & GitHub PR Review",
+            "description": "An honest comparison of Markdown reading and review tools: wowMD, Plannotator, Obsidian, Typora, and GitHub Pull Request review—plus when you should NOT use wowMD.",
+            "mainEntityOfPage": "https://wowmd.app/compare",
+            "url": "https://wowmd.app/compare",
+            "inLanguage": "en",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "wowMD Pro",
+                "item": "https://wowmd.app/pro"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Tool Comparison",
+                "item": "https://wowmd.app/compare"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I use wowMD alongside Obsidian and Claude Code or Cursor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes—that is the primary workflow. Draft or generate Markdown with Claude Code, Cursor, or your editor, review it locally in wowMD Pro without touching the original, export Ticket JSON for AI revisions, and save a Reviewed Markdown copy into Obsidian."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is wowMD open source and free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The website and wowMD Pro web app are open source under the Apache-2.0 license on GitHub. The Chrome extension is free, and wowMD Pro is free during beta."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does wowMD have four specific review types instead of plain highlight colors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Generic colors lose meaning when you return a week later or hand notes to an AI. Typed marks (Clarify needed, Disputed, Important, Confirmed) encode explicit reviewer intent so both the Overall Review Map and Ticket JSON know what to fix, explain, or leave untouched."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">Skip to content</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD home"><img src="assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-pro" href="app/">Open App</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome Extension</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>Language:</span><strong>English</strong><a href="zh/compare" hreflang="zh">简体中文</a></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true"> / </span><a href="pro">wowMD Pro</a></nav>
+          <h1>wowMD vs Plannotator, Obsidian, Typora &amp; GitHub PR Review</h1>
+          <p class="guide-lead">Different Markdown tools solve different jobs. Editors help you write, PRs help teams merge code, and coding-agent hooks intercept agent plans in the terminal. Here is where wowMD fits—and when another tool is the better choice.</p>
+          <p class="guide-byline">wowMD Editorial · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="Short Answer">
+          <p class="guide-answer-label">Short Answer</p>
+          <p>wowMD is a browser-local, non-destructive Markdown review layer (Apache-2.0) built for reading long Markdown, recording four typed judgments (Clarify, Disputed, Important, Confirmed), tracking coverage with an Overall Review Map, keeping annotations anchored across versions, and exporting offline HTML, Obsidian Reviewed Markdown, or Ticket JSON for any AI tool—with zero installation or cloud upload.</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="Table of contents">
+          <a href="#matrix">Side-by-side comparison table</a>
+          <a href="#plannotator">wowMD vs Plannotator (AI plan &amp; spec review)</a>
+          <a href="#obsidian">wowMD vs Obsidian &amp; Typora (review layer vs editor)</a>
+          <a href="#github-pr">wowMD vs GitHub PR Review &amp; Google Docs</a>
+          <a href="#when-not">When you should NOT use wowMD</a>
+          <a href="#faq">Frequently asked questions</a>
+        </nav>
+
+        <section id="matrix">
+          <h2>Markdown review tools at a glance</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>wowMD Pro</th>
+                  <th>Plannotator</th>
+                  <th>Obsidian / Typora</th>
+                  <th>GitHub PR Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Primary job</td><td>Non-destructive Markdown review &amp; delivery layer</td><td>Interactive diff &amp; plan review hooked to coding agents</td><td>Authoring, note-taking &amp; knowledge management</td><td>Team code &amp; docs review on Git branches</td></tr>
+                <tr><td>Setup required</td><td>Zero install (runs locally in browser)</td><td>Local CLI / IDE hook installation</td><td>Desktop app install &amp; vault setup</td><td>Git repo, branch, commit &amp; push</td></tr>
+                <tr><td>Touches source file?</td><td>Never (non-destructive; exports separate copies)</td><td>Sends feedback loop to agent to edit</td><td>Direct file editing</td><td>Comments live on GitHub PR thread</td></tr>
+                <tr><td>Typed review semantics</td><td>4 types: Clarify, Disputed, Important, Confirmed</td><td>Inline comments, delete &amp; replace marks</td><td>Manual highlights / callouts / plugins</td><td>Approve, comment, request changes</td></tr>
+                <tr><td>Coverage overview</td><td>Overall Review Map (coverage &amp; risk focus)</td><td>Diff-focused view</td><td>None built-in</td><td>Viewed-file checkboxes</td></tr>
+                <tr><td>Cross-version survival</td><td>Automatic quote/context re-anchoring</td><td>Session/diff scoped</td><td>Manual</td><td>Outdated comment collapse on force-push</td></tr>
+                <tr><td>Deliverables</td><td>Offline HTML, Obsidian MD, Backup JSON, Ticket JSON</td><td>Structured feedback straight to CLI agent</td><td>Markdown / PDF export</td><td>PR thread on GitHub</td></tr>
+                <tr><td>Local-first privacy</td><td>100% browser-local, Apache-2.0 open source</td><td>Local agent workflow</td><td>Local files</td><td>Cloud-hosted (GitHub)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="plannotator">
+          <h2>wowMD vs Plannotator</h2>
+          <p><strong>Plannotator</strong> shines when you live inside a CLI coding agent (Claude Code, Codex, Cursor) and want an automatic hook that pauses execution so you can review a plan or diff before the agent proceeds.</p>
+          <p><strong>wowMD</strong> is model-agnostic and zero-install: open any local <code>.md</code> file (or public GitHub README) directly in your browser—even from ChatGPT web, Claude web, a teammate's spec, or an Obsidian folder. You get four semantic judgment types, an <strong>Overall Review Map</strong> to spot unreviewed sections, cross-version annotation survival across v1 → v2 → v3 drafts, plus <strong>offline HTML</strong> and <strong>Obsidian Reviewed Markdown</strong> exports alongside <strong>Ticket JSON</strong>.</p>
+        </section>
+
+        <section id="obsidian">
+          <h2>wowMD vs Obsidian and Typora</h2>
+          <p><strong>Obsidian</strong> and <strong>Typora</strong> are authoring environments. They are the right place to write, link, and organize your long-term notes. <strong>wowMD is intentionally not an editor</strong>: you use it when you want to read a dense external or AI-written Markdown document critically without mutating the source, and then export an Obsidian-ready reviewed copy into your vault.</p>
+        </section>
+
+        <section id="github-pr">
+          <h2>wowMD vs GitHub PR Review and Google Docs</h2>
+          <p>Opening a Git branch and Pull Request just to review an AI-generated spec, a local design doc, or a <code>SKILL.md</code> draft adds unnecessary Git noise. Copying Markdown into Google Docs destroys code formatting, tables, and round-trip Markdown fidelity. wowMD keeps everything in native Markdown locally in your browser and exports a clean single-file HTML artifact when non-technical stakeholders need to read your notes.</p>
+        </section>
+
+        <section id="when-not">
+          <h2>When you should NOT use wowMD</h2>
+          <p>We keep wowMD's scope sharp on purpose. Choose another tool if you need:</p>
+          <ul>
+            <li><strong>Direct prose writing or live Markdown editing:</strong> use Obsidian, Typora, or VS Code.</li>
+            <li><strong>Real-time multi-user collaborative commenting in the cloud:</strong> use Google Docs, Notion, or GitHub Pull Requests.</li>
+            <li><strong>Private GitHub repository browsing inside the Chrome extension:</strong> the wowMD extension only supports public GitHub README and <code>.md</code> pages.</li>
+            <li><strong>Built-in AI auto-rewriting or AI summarization:</strong> wowMD never calls an LLM on your files; AI revision happens only if you choose to export Ticket JSON to your own AI tool.</li>
+          </ul>
+        </section>
+
+        <section id="faq">
+          <h2>Frequently asked questions</h2>
+          <div class="guide-faq-item">
+            <h3>Can I use wowMD alongside Obsidian and Claude Code or Cursor?</h3>
+            <p>Yes—that is the primary workflow. Draft or generate Markdown with Claude Code, Cursor, or your editor, review it locally in wowMD Pro without touching the original, export Ticket JSON for AI revisions, and save a Reviewed Markdown copy into Obsidian.</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>Is wowMD open source and free?</h3>
+            <p>Yes. The website and wowMD Pro web app are open source under the Apache-2.0 license on GitHub. The Chrome extension is free, and wowMD Pro is free during beta.</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>Why does wowMD have four specific review types instead of plain highlight colors?</h3>
+            <p>Generic colors lose meaning when you return a week later or hand notes to an AI. Typed marks (Clarify needed, Disputed, Important, Confirmed) encode explicit reviewer intent so both the Overall Review Map and Ticket JSON know what to fix, explain, or leave untouched.</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">See the non-destructive review loop in action</h2>
+          <p>Open the bundled sample document or drag in your own local .md file—no install, no signup, 100% browser-local.</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="app/">Open wowMD Pro App</a>
+            <a class="button button-secondary" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">View Source on GitHub</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">Related guides &amp; comparisons</h2>
+          <div class="guide-related-list">
+            <a href="review-ai-markdown">How to Review AI-Generated Markdown</a>
+            <a href="markdown-viewer-online">Local Markdown Viewer Online (No Upload)</a>
+            <a href="obsidian-reviewed-markdown">Export Reviewed Markdown for Obsidian</a>
+            <a href="github-markdown-folding">GitHub Markdown Folding Guide</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">Back to wowMD home</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a class="support-link" href="support">Support</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

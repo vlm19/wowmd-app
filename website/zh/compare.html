@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>wowMD 对比 Plannotator、Obsidian、Typora 与 GitHub PR：Markdown 审阅工具怎么选</title>
+    <meta name="description" content="客观对比 wowMD、Plannotator、Obsidian、Typora 与 GitHub PR Review 在本地 Markdown 阅读、AI 计划审阅、批注锚定与导出交付上的差异，并明确说明什么时候不该用 wowMD。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/zh/compare">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/compare">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/compare">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/compare">
+    <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="wowMD 对比 Plannotator、Obsidian、Typora 与 GitHub PR Review">
+    <meta property="og:description" content="客观对比 wowMD、Plannotator、Obsidian、Typora 与 GitHub PR Review 在本地 Markdown 阅读、AI 计划审阅、批注锚定与导出交付上的差异，并明确说明什么时候不该用 wowMD。">
+    <meta property="og:url" content="https://wowmd.app/zh/compare">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="wowMD 与 Plannotator、Obsidian、GitHub PR Review 功能对比">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="wowMD 对比 Plannotator、Obsidian、Typora 与 GitHub PR Review">
+    <meta name="twitter:description" content="客观对比 wowMD、Plannotator、Obsidian、Typora 与 GitHub PR Review 在本地 Markdown 阅读、AI 计划审阅、批注锚定与导出交付上的差异，并明确说明什么时候不该用 wowMD。">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "wowMD 对比 Plannotator、Obsidian、Typora 与 GitHub PR Review",
+            "description": "客观对比 wowMD、Plannotator、Obsidian、Typora 与 GitHub PR Review 在本地 Markdown 阅读、AI 计划审阅、批注锚定与导出交付上的差异，并明确说明什么时候不该用 wowMD。",
+            "mainEntityOfPage": "https://wowmd.app/zh/compare",
+            "url": "https://wowmd.app/zh/compare",
+            "inLanguage": "zh",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/zh/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "wowMD Pro",
+                "item": "https://wowmd.app/zh/pro"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "工具对比",
+                "item": "https://wowmd.app/zh/compare"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "wowMD 可以和 Obsidian、Claude Code、Cursor 配合使用吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "完全可以，这正是 wowMD 的典型用法：用 AI 工具或编辑器生成草稿 -> 在 wowMD Pro 本地非破坏性审阅 -> 导出 Ticket JSON 让 AI 精准修订 -> 将最终审阅副本导出到 Obsidian 归档。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD 是开源和免费的吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "是的。网站与 wowMD Pro Web 应用均已在 GitHub 以 Apache-2.0 协议开源；Chrome 扩展免费，wowMD Pro 在 Beta 期间免费使用。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "为什么 wowMD 强调四种语义评审类型，而不是普通彩色高亮？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "普通颜色高亮在一周后很难回忆当时意图，也无法直接指挥 AI 改稿。四种语义类型（待澄清、有争议、重要、已确认）把审阅结论结构化，既能驱动总体审阅地图，也能让 Ticket JSON 明确告诉 AI 哪里该改、哪里该解释、哪里绝不能动。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">跳到正文</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD 首页"><img src="../assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-pro" href="../app/">打开应用</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome 扩展</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>语言：</span><a href="../compare" hreflang="en">English</a><strong>简体中文</strong></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">首页</a><span aria-hidden="true"> / </span><a href="pro">wowMD Pro</a></nav>
+          <h1>wowMD 对比 Plannotator、Obsidian、Typora 与 GitHub PR Review</h1>
+          <p class="guide-lead">不同的 Markdown 工具解决的是不同环节的问题：编辑器用来写作，GitHub PR 用来团队合并代码，CLI Hook 用来拦截终端 Agent 计划。下面这份对比帮你一眼判断 wowMD 适合什么场景，以及什么时候应该选别的工具。</p>
+          <p class="guide-byline">wowMD 编辑部 · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="简明结论">
+          <p class="guide-answer-label">简明结论</p>
+          <p>wowMD 是一款 Apache-2.0 开源、纯浏览器本地运行的非破坏性 Markdown 审阅层：无需安装或上传云端，即可阅读长文档、用 4 种语义类型（待澄清/有争议/重要/已确认）做标注、通过总体审阅地图查漏补缺、跨版本保留锚定，并按需导出离线 HTML、Obsidian 审阅副本或任意 AI 通用的 Ticket JSON 工单。</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="本文目录">
+          <a href="#matrix">核心能力横向对比表</a>
+          <a href="#plannotator">wowMD vs Plannotator（AI 计划与文档审阅）</a>
+          <a href="#obsidian">wowMD vs Obsidian / Typora（审阅层 vs 编辑器）</a>
+          <a href="#github-pr">wowMD vs GitHub PR Review / 飞书文档 / Google Docs</a>
+          <a href="#when-not">什么时候你不应该用 wowMD</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+
+        <section id="matrix">
+          <h2>主流 Markdown 阅读与审阅工具横向对比</h2>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>对比维度</th>
+                  <th>wowMD Pro</th>
+                  <th>Plannotator</th>
+                  <th>Obsidian / Typora</th>
+                  <th>GitHub PR Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>核心定位</td><td>非破坏性 Markdown 审阅与交付层</td><td>绑定 Coding Agent 的交互式计划/Diff 审阅</td><td>写作编辑与个人知识库管理</td><td>基于 Git 分支的团队代码与文档评审</td></tr>
+                <tr><td>使用门槛</td><td>零安装，浏览器本地直接打开</td><td>需配置本地 CLI / IDE Hook</td><td>需安装桌面客户端与配置库</td><td>需建分支、Commit、Push 并开 PR</td></tr>
+                <tr><td>是否修改原文件</td><td>绝不修改原文（导出独立副本）</td><td>将反馈回传 Agent 直接改写</td><td>直接编辑原文件</td><td>评论附着在 GitHub PR 页面</td></tr>
+                <tr><td>语义评审类型</td><td>4 种：待澄清、有争议、重要、已确认</td><td>行内评论、删除与替换标记</td><td>手动高亮或依赖社区插件</td><td>Comment / Approve / Request changes</td></tr>
+                <tr><td>审阅覆盖视图</td><td>总体审阅地图（覆盖度与风险焦点）</td><td>偏向 Diff 视图</td><td>无内置审阅覆盖统计</td><td>仅文件级已读勾选</td></tr>
+                <tr><td>跨版本批注存活</td><td>支持按引文与前后文自动重锚定</td><td>偏向单次会话 Diff</td><td>需手动维护</td><td>强推后旧评论容易折叠失效</td></tr>
+                <tr><td>导出与交付</td><td>离线 HTML、Obsidian MD、备份 JSON、Ticket JSON</td><td>结构化反馈直接回传 CLI Agent</td><td>Markdown / PDF 导出</td><td>留在 GitHub PR 线程内</td></tr>
+                <tr><td>隐私与开源</td><td>100% 浏览器本地，Apache-2.0 开源</td><td>本地 Agent 工作流</td><td>本地文件</td><td>云端托管（GitHub）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="plannotator">
+          <h2>wowMD vs Plannotator</h2>
+          <p><strong>Plannotator</strong> 非常适合深度绑定终端 Coding Agent（如 Claude Code、Codex、Cursor）的开发者，可以在 Agent 执行前通过本地 Hook 自动拉起计划/Diff 审批界面。</p>
+          <p><strong>wowMD</strong> 则强调<strong>零安装、不绑定特定 AI 平台、覆盖完整审阅交付链</strong>：无论是网页版 ChatGPT/Claude 生成的长 Spec、同事发来的本地 <code>.md</code> 方案，还是 GitHub 开源 README，拖进浏览器即可开始审阅。它额外提供<strong>总体审阅地图</strong>、多轮改稿的<strong>跨版本锚定存活</strong>，以及给人看的<strong>离线 HTML</strong>、给知识库的<strong>Obsidian 审阅副本</strong>和通用 <strong>Ticket JSON</strong>。</p>
+        </section>
+
+        <section id="obsidian">
+          <h2>wowMD vs Obsidian / Typora</h2>
+          <p><strong>Obsidian</strong> 和 <strong>Typora</strong> 是优秀的写作与知识管理工具；<strong>wowMD 刻意不做编辑器</strong>。它们是上下游互补关系：当你面对一份很长的外部文档或 AI 草稿、不想污染源文件时，先在 wowMD 里结构化阅读和批注，再把已审阅 Markdown 副本放进 Obsidian 长期沉淀。</p>
+        </section>
+
+        <section id="github-pr">
+          <h2>wowMD vs GitHub PR Review 与在线云文档</h2>
+          <p>为了一份临时 AI 设计方案或本地 <code>SKILL.md</code> 专门建分支提 PR 太重；把 Markdown 复制到 Google Docs / 飞书文档又会破坏代码块、表格和 Markdown 原生结构。wowMD 让你全程留在本地原生 Markdown 里完成审阅，需要发给非技术同事时再一键导出带目录与批注的单文件离线 HTML。</p>
+        </section>
+
+        <section id="when-not">
+          <h2>什么时候你不应该用 wowMD？</h2>
+          <p>我们坚持克制的产品边界。如果你需要以下能力，请选择更合适的工具：</p>
+          <ul>
+            <li><strong>直接撰写、大幅改写 Markdown 正文：</strong>用 Obsidian、Typora 或 VS Code。</li>
+            <li><strong>多人云端实时协同评论与审批流：</strong>用 GitHub Pull Requests、Notion 或在线协作文档。</li>
+            <li><strong>用 Chrome 扩展阅读私有 GitHub 仓库或 PR/Issue：</strong>wowMD 扩展目前仅支持公开 GitHub 仓库 README 和 <code>.md</code> 文件页。</li>
+            <li><strong>一键内置 AI 自动总结或自动重写：</strong>wowMD 不会在应用内对你的文档跑 AI；仅在你主动导出 Ticket JSON 给外部 AI 时才发生 AI 协作。</li>
+          </ul>
+        </section>
+
+        <section id="faq">
+          <h2>常见问题</h2>
+          <div class="guide-faq-item">
+            <h3>wowMD 可以和 Obsidian、Claude Code、Cursor 配合使用吗？</h3>
+            <p>完全可以，这正是 wowMD 的典型用法：用 AI 工具或编辑器生成草稿 -&gt; 在 wowMD Pro 本地非破坏性审阅 -&gt; 导出 Ticket JSON 让 AI 精准修订 -&gt; 将最终审阅副本导出到 Obsidian 归档。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>wowMD 是开源和免费的吗？</h3>
+            <p>是的。网站与 wowMD Pro Web 应用均已在 GitHub 以 Apache-2.0 协议开源；Chrome 扩展免费，wowMD Pro 在 Beta 期间免费使用。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>为什么 wowMD 强调四种语义评审类型，而不是普通彩色高亮？</h3>
+            <p>普通颜色高亮在一周后很难回忆当时意图，也无法直接指挥 AI 改稿。四种语义类型（待澄清、有争议、重要、已确认）把审阅结论结构化，既能驱动总体审阅地图，也能让 Ticket JSON 明确告诉 AI 哪里该改、哪里该解释、哪里绝不能动。</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">亲自试一试非破坏性 Markdown 审阅</h2>
+          <p>直接打开内置示例文档，或拖入你的本地 .md 文件——零安装、免注册、100% 浏览器本地处理。</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="../app/">打开 wowMD Pro 应用</a>
+            <a class="button button-secondary" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">在 GitHub 查看源码</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">相关指南与对比</h2>
+          <div class="guide-related-list">
+            <a href="review-ai-markdown">如何高效审阅 AI 生成的长 Markdown</a>
+            <a href="markdown-viewer-online">纯本地在线 Markdown 阅读器（零上传）</a>
+            <a href="obsidian-reviewed-markdown">导出适配 Obsidian Callouts 的审阅副本</a>
+            <a href="github-markdown-folding">GitHub Markdown 折叠指南</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">返回 wowMD 中文首页</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="../assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="页脚">
+        <a href="privacy">隐私政策</a>
+        <a href="terms">服务条款</a>
+        <a class="support-link" href="support">支持与反馈</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="../script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

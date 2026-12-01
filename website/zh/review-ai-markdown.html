@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>如何审阅 AI 生成的长 Markdown（Plan / Spec / SKILL.md）与 Ticket JSON 闭环 | wowMD</title>
+    <meta name="description" content="别再在聊天框里靠模糊提示词反复让 AI 改长文。用 wowMD Pro 本地标注 Claude Code / Cursor / Codex / ChatGPT 生成的 Markdown，导出结构化 Ticket JSON 工单让 AI 精准修订。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/zh/review-ai-markdown">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/review-ai-markdown">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/review-ai-markdown">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/review-ai-markdown">
+    <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="如何高效审阅 AI 生成的 Markdown 计划书、产品 Spec 与 Agent Skill">
+    <meta property="og:description" content="别再在聊天框里靠模糊提示词反复让 AI 改长文。用 wowMD Pro 本地标注 Claude Code / Cursor / Codex / ChatGPT 生成的 Markdown，导出结构化 Ticket JSON 工单让 AI 精准修订。">
+    <meta property="og:url" content="https://wowmd.app/zh/review-ai-markdown">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="wowMD Pro 类型化批注与面向 AI 的 Ticket JSON 工单导出">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="如何高效审阅 AI 生成的 Markdown 计划书、产品 Spec 与 Agent Skill">
+    <meta name="twitter:description" content="别再在聊天框里靠模糊提示词反复让 AI 改长文。用 wowMD Pro 本地标注 Claude Code / Cursor / Codex / ChatGPT 生成的 Markdown，导出结构化 Ticket JSON 工单让 AI 精准修订。">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "如何高效审阅 AI 生成的 Markdown 计划书、产品 Spec 与 Agent Skill",
+            "description": "别再在聊天框里靠模糊提示词反复让 AI 改长文。用 wowMD Pro 本地标注 Claude Code / Cursor / Codex / ChatGPT 生成的 Markdown，导出结构化 Ticket JSON 工单让 AI 精准修订。",
+            "mainEntityOfPage": "https://wowmd.app/zh/review-ai-markdown",
+            "url": "https://wowmd.app/zh/review-ai-markdown",
+            "inLanguage": "zh",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/zh/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "wowMD Pro",
+                "item": "https://wowmd.app/zh/pro"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "审阅 AI 生成的 Markdown",
+                "item": "https://wowmd.app/zh/review-ai-markdown"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "wowMD 会在后台调用大模型分析我的文档吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。wowMD 本身不包含任何内置 AI 分析或云端调用。是否导出 Ticket JSON 以及交给哪个外部 AI 工具，完全由你自主决定。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "AI 改完输出第二版 Markdown 后，我之前的批注会丢吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会轻易丢失。在 wowMD Pro 中打开更新后的文档时，系统会利用选中引文与前后文指纹自动跨版本重锚定，无法自动匹配的条目也可通过查找手动恢复。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD 和 Plannotator 有什么区别？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Plannotator 侧重通过本地 CLI Hook 深度嵌入终端 Coding Agent 的计划审批流程；wowMD 是零安装的纯浏览器本地审阅工作区，适配任意来源的 Markdown（含 Web 端 AI 输出、本地文档、GitHub README），并提供总体审阅地图、跨版本锚定、离线 HTML 和 Obsidian 导出。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">跳到正文</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD 首页"><img src="../assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-pro" href="../app/">打开应用</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome 扩展</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>语言：</span><a href="../review-ai-markdown" hreflang="en">English</a><strong>简体中文</strong></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">首页</a><span aria-hidden="true"> / </span><a href="pro">wowMD Pro</a></nav>
+          <h1>如何高效审阅 AI 生成的 Markdown 计划书、产品 Spec 与 Agent Skill</h1>
+          <p class="guide-lead">用 Claude Code、Cursor、Codex 或 ChatGPT 写出的 PLAN.md、技术设计文档、产品 Spec 和 SKILL.md 动辄两三千字。在对话框里一句句纠偏往往“改一处坏三处”。wowMD 把你的审阅判断沉淀为结构化工单，让 AI 精准返工。</p>
+          <p class="guide-byline">wowMD 编辑部 · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="简明结论">
+          <p class="guide-answer-label">简明结论</p>
+          <p>审阅 AI 生成的长 Markdown 最稳妥的做法是：把草稿拖入本地浏览器工具 wowMD Pro，用四种语义类型（待澄清、有争议、重要、已确认）逐段记录判断与替换建议，通过「总体审阅地图」检查覆盖率，最后导出 Ticket JSON 工单交给 Claude / ChatGPT / Cursor 执行精确修订——未标注与已确认区域保持原样不回退。</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="本文目录">
+          <a href="#problem">为什么直接在聊天框里改长 Markdown 容易越改越乱</a>
+          <a href="#loop">4 步建立 AI Markdown 精准审阅闭环</a>
+          <a href="#ticket">Ticket JSON 工单长什么样（附配套提示词）</a>
+          <a href="#skills">高频场景：迭代 Agent SKILL.md 与工作流指令</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+
+        <section id="problem">
+          <h2>为什么在聊天框里“口头审阅”长文档效率低？</h2>
+          <p>当 AI 输出一份 3,000 字的实现方案或需求文档时，你在对话框里输入「第三节太笼统、权限逻辑不对、但数据模型那段保留」，模型常常会顺手改写你本来已经认可的段落，或者漏掉藏在表格里的假设错误。</p>
+          <p>更可靠的协作方式是<strong>人负责精准判断，AI 负责机械修改</strong>：在不改动原文的前提下，把每处意见精准锚定到对应段落与上下文，导出结构化工单交回 AI。</p>
+        </section>
+
+        <section id="loop">
+          <h2>4 步走完 AI Markdown 审阅修订闭环</h2>
+          <ol class="guide-steps">
+            <li><strong>在 <a href="../app/">wowMD Pro</a> 中打开 AI 输出的 <code>.md</code> 草稿。</strong>用目录大纲俯瞰结构，折叠已看过的 H2 章节，用全文搜索快速定位核心接口或约束条件。</li>
+            <li><strong>用 4 种语义评审类型标记段落（而不只是换高亮颜色）：</strong>
+              <ul>
+                <li><strong>待澄清（Clarify needed）：</strong>表述模糊，需要补充说明但不要改掉原意。</li>
+                <li><strong>有争议（Disputed）：</strong>存在错误假设、遗漏边界条件或设计风险，需要修正。</li>
+                <li><strong>重要（Important）：</strong>不可妥协的架构约束或核心要点，必须保留并强调。</li>
+                <li><strong>已确认（Confirmed）：</strong>已人工核实无误，AI 修订时不得擅自改动。</li>
+              </ul>
+            </li>
+            <li><strong>用「总体审阅地图（Overall Review Map）」查漏补缺。</strong>一眼看清各章节审阅覆盖度、争议集中区与风险焦点，避免漏审关键模块。</li>
+            <li><strong>导出 Ticket JSON 交回 AI 改稿，再打开 v2 复审。</strong>新版本导入 wowMD Pro 后，原有标注会依据引用文本与前后文自动跨版本重锚定，让你聚焦验证改动结果。</li>
+          </ol>
+          <figure>
+            <img src="../assets/shots/annotate.webp" width="2560" height="1640" loading="lazy" decoding="async" alt="wowMD Pro 界面展示四种类型化高亮标注、批注侧栏与导出 Ticket JSON 按钮">
+            <figcaption>在 wowMD Pro 中用四种评审类型标注段落，附加审阅备注与可选的替换建议。</figcaption>
+          </figure>
+        </section>
+
+        <section id="ticket">
+          <h2>Ticket JSON 结构示例与配套修订提示词</h2>
+          <p>不同于用于数据恢复的备份 JSON，<strong>Ticket JSON</strong> 专为 AI 和编辑执行设计：包含完整文档快照、中英双语类型说明、<code>executionContract</code> 执行契约、已确认保护区，以及每条批注的 <code>headingPath</code>、<code>quote</code>、前后文和 <code>suggestedReplacement</code>。</p>
+          <pre aria-label="Ticket JSON 示例片段"><code>{
+  "type": "dispute",
+  "headingPath": ["架构设计", "数据存储"],
+  "quote": "默认将用户文件同步到云端对象存储。",
+  "note": "必须保持纯浏览器本地处理，移除云端存储假设。",
+  "suggestedReplacement": "本地文件仅在浏览器内存中解析，绝不上传服务器。"
+}</code></pre>
+          <p>导出后，直接复制 <a href="support#ticket">支持指南中的现成 Ticket JSON 提示词</a>，连同 JSON 一起粘贴给 Claude、ChatGPT、Codex 或 Cursor，即可让 AI 严格按工单逐条修改并输出变更清单。</p>
+        </section>
+
+        <section id="skills">
+          <h2>特别适合迭代 Agent <code>SKILL.md</code> 与提示词规范</h2>
+          <p>调试 Agent Skill 时，最怕修一个触发条件却把原本跑通的安全约束改坏。用 <strong>已确认 / 重要</strong> 锁定已验证规则，用 <strong>有争议 / 待澄清</strong> 标注工具冲突与模糊步骤，再通过 Ticket JSON 迭代，能让 Skill 调优变成可控、可追溯的工程闭环。</p>
+        </section>
+
+        <section id="faq">
+          <h2>常见问题</h2>
+          <div class="guide-faq-item">
+            <h3>wowMD 会在后台调用大模型分析我的文档吗？</h3>
+            <p>不会。wowMD 本身不包含任何内置 AI 分析或云端调用。是否导出 Ticket JSON 以及交给哪个外部 AI 工具，完全由你自主决定。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>AI 改完输出第二版 Markdown 后，我之前的批注会丢吗？</h3>
+            <p>不会轻易丢失。在 wowMD Pro 中打开更新后的文档时，系统会利用选中引文与前后文指纹自动跨版本重锚定，无法自动匹配的条目也可通过查找手动恢复。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>wowMD 和 Plannotator 有什么区别？</h3>
+            <p>Plannotator 侧重通过本地 CLI Hook 深度嵌入终端 Coding Agent 的计划审批流程；wowMD 是零安装的纯浏览器本地审阅工作区，适配任意来源的 Markdown（含 Web 端 AI 输出、本地文档、GitHub README），并提供总体审阅地图、跨版本锚定、离线 HTML 和 Obsidian 导出。</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">立刻体验 AI Markdown 审阅修订闭环</h2>
+          <p>拖入你刚生成的 PLAN.md、产品 Spec 或 SKILL.md，100% 本地运行，Beta 期间免费。</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="../app/">打开 wowMD Pro 应用</a>
+            <a class="button button-secondary" href="support#ticket">复制 Ticket JSON 提示词</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">相关指南与对比</h2>
+          <div class="guide-related-list">
+            <a href="compare">wowMD 对比 Plannotator / Obsidian / GitHub PR</a>
+            <a href="markdown-viewer-online">纯本地在线 Markdown 阅读器（零上传）</a>
+            <a href="obsidian-reviewed-markdown">导出适配 Obsidian Callouts 的审阅副本</a>
+            <a href="support#ticket">wowMD 支持指南与 Ticket JSON 提示词</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">返回 wowMD 中文首页</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="../assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="页脚">
+        <a href="privacy">隐私政策</a>
+        <a href="terms">服务条款</a>
+        <a class="support-link" href="support">支持与反馈</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="../script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

@@ -114,7 +114,7 @@
     if (/^\/app(?:\/|$)/.test(pathname)) return "/app";
     // Only known public routes are recorded, never arbitrary URLs or identifiers.
     const page = pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-    return /^\/(?:(?:zh|ja|ko|de|fr)(?:\/|$))?(?:pro|extension|support|privacy|terms|github-markdown-folding)?$/.test(page)
+    return /^\/(?:(?:zh|ja|ko|de|fr)(?:\/|$))?(?:pro|extension|support|privacy|terms|github-markdown-folding|markdown-viewer-online|review-ai-markdown|obsidian-reviewed-markdown|compare)?$/.test(page)
       ? page : "/other";
   };
   panel.querySelectorAll("[data-rating]").forEach((button) => {
@@ -152,7 +152,25 @@
   });
   // Keep persisted, unacknowledged votes hidden and retry on the next page load.
   if (state) { void submitPending(); return; }
-  const delay = new Promise((resolve) => setTimeout(resolve, 8000));
+  const isAppSurface = pageCategory().startsWith("/app");
+  const delay = isAppSurface
+    ? new Promise((resolve) => setTimeout(resolve, 8000))
+    : new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        window.removeEventListener("scroll", onScroll);
+        clearTimeout(timer);
+        resolve();
+      };
+      const onScroll = () => {
+        const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY / scrollable >= 0.4) finish();
+      };
+      const timer = setTimeout(finish, 25000);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    });
   Promise.all([delay, fetch(new URL("rating-messages.json?v=20261124", assetBase))
     .then((response) => { if (!response.ok) throw new Error("messages_unavailable"); return response.json(); })])
     .then(([, translations]) => { messages = translations; show(); })

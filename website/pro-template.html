@@ -23,48 +23,54 @@
     <meta property="og:title" data-i18n-content="pro.ogTitle" content="wowMD Pro - Review Markdown without touching the original">
     <meta property="og:description" data-i18n-content="pro.ogDescription" content="Four review types, Overall Review Map, Obsidian-ready reviewed Markdown, and precise handoff outputs.">
     <meta property="og:url" content="{{canonicalUrl}}">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ogImageAlt}}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" data-i18n-content="pro.twitterTitle" content="wowMD Pro - The Markdown review layer">
     <meta name="twitter:description" data-i18n-content="pro.twitterDescription" content="HTML for people. Reviewed Markdown for Obsidian. Backup JSON for yourself. Ticket JSON for AI.">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "@id": "https://wowmd.app/pro#software",
-        "name": "wowMD Pro",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Modern browser",
-        "description": "{{jsonDescription}}",
-        "url": "{{canonicalUrl}}",
-        "sameAs": "https://wowmd.app/app/",
-        "image": "https://wowmd.app/assets/shots/annotate.png",
-        "isAccessibleForFree": true,
-        "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
-        "featureList": [
-          "Local Markdown reader",
-          "Outline navigation and section folding",
-          "Typed review annotations",
-          "Suggested replacements",
-          "Cross-version annotation survival",
-          "Overall Review Map",
-          "Offline HTML export",
-          "Reviewed Markdown export",
-          "Backup JSON export",
-          "Ticket JSON export for optional AI handoff"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "description": "Free during beta"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://wowmd.app/pro#software",
+            "name": "wowMD Pro",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Modern browser",
+            "description": "{{jsonDescription}}",
+            "url": "{{canonicalUrl}}",
+            "sameAs": "https://wowmd.app/app/",
+            "image": "https://wowmd.app/assets/shots/annotate.png",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
+            "featureList": [
+              "Local Markdown reader",
+              "Outline navigation and section folding",
+              "Typed review annotations",
+              "Suggested replacements",
+              "Cross-version annotation survival",
+              "Overall Review Map",
+              "Offline HTML export",
+              "Reviewed Markdown export",
+              "Backup JSON export",
+              "Ticket JSON export for optional AI handoff"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "Free during beta"
+            }
+          }{{faqGraphEntry}}
+        ]
       }
     </script>
-    <link rel="stylesheet" href="{{base}}styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="{{base}}styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 pro-v2">
     <header class="site-header v2-header">
@@ -124,7 +130,7 @@
         </div>
         <figure class="shot-frame hero-shot">
           <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>spec.md - wowMD Pro</strong></div>
-          <img src="{{base}}assets/shots/annotate.png" alt="wowMD Pro showing typed highlights and the notes panel">
+          <img src="{{base}}assets/shots/annotate.webp" alt="wowMD Pro showing typed highlights and the notes panel" width="2560" height="1640" fetchpriority="high" decoding="async">
         </figure>
       </section>
 
@@ -134,7 +140,7 @@
           <h2 id="read-title" data-i18n="pro.readTitle">Read long Markdown without losing structure.</h2>
           <p class="section-subtitle" data-i18n="pro.readSubtitle">Open local .md or .markdown files, continue from the extension, then navigate with outline, folding, syntax-highlighted code, wide-table inner scroll, full-text search, themes, and adjustable font size.</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="{{base}}assets/shots/reader.png" alt="wowMD Pro reader with document outline, Markdown content, and notes panel"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="{{base}}assets/shots/reader.webp" alt="wowMD Pro reader with document outline, Markdown content, and notes panel" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2">
           <article><h3 data-i18n="pro.readOutlineTitle">Document outline</h3><p data-i18n="pro.readOutlineBody">Navigate by heading structure. The outline adapts to long section titles.</p></article>
           <article><h3 data-i18n="pro.readFoldTitle">Section folding</h3><p data-i18n="pro.readFoldBody">Collapse sections you have read and keep focus on the current passage.</p></article>
@@ -155,7 +161,7 @@
           <span class="type-chip important" data-i18n="pro.typeImportant">Important</span>
           <span class="type-chip confirmed" data-i18n="pro.typeConfirmed">Confirmed</span>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="{{base}}assets/shots/annotate.png" alt="Typed highlights in the document and notes panel with Export ticket option"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="{{base}}assets/shots/annotate.webp" alt="Typed highlights in the document and notes panel with Export ticket option" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2 compact">
           <article><h3 data-i18n="pro.annotateToolbarTitle">Floating selection toolbar</h3><p data-i18n="pro.annotateToolbarBody">Pick a review type or add a note with an optional suggested replacement.</p></article>
           <article><h3 data-i18n="pro.annotateFilterTitle">Notes panel filters</h3><p data-i18n="pro.annotateFilterBody">Filter by type, jump back to the passage, and keep the review organized.</p></article>
@@ -169,7 +175,7 @@
           <h2 id="map-title" data-i18n="pro.mapTitle">Understand review coverage and find where to focus next.</h2>
           <p class="section-subtitle" data-i18n="pro.mapSubtitle">The Overall Review Map combines section coverage, review confidence, risk focus, and typed annotations so you can strengthen the document where it needs attention.</p>
         </div>
-        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="{{base}}assets/shots/map.png" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention"></figure>
+        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="{{base}}assets/shots/map.webp" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention" width="2560" height="1640" loading="lazy" decoding="async"></figure>
       </section>
 
       <section class="section pro-section" id="deliver" aria-labelledby="deliver-title">
@@ -178,10 +184,10 @@
           <h2 id="deliver-title" data-i18n="pro.deliverTitle">Four outputs. Different audiences.</h2>
           <p class="section-subtitle" data-i18n="pro.deliverSubtitle">Share annotated reading with people, send reviewed Markdown to Obsidian, back up your annotations, or hand a precise work order to an AI or editor.</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="{{base}}assets/shots/export.png" alt="Export workspace with live HTML preview and include options"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="{{base}}assets/shots/export.webp" alt="Export workspace with live HTML preview and include options" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="export-trio">
           <article><span class="audience-tag people" data-i18n="pro.deliverHtmlFor">For people</span><h3 data-i18n="pro.deliverHtmlTitle">HTML export</h3><p data-i18n="pro.deliverHtmlBody">Self-contained single file preserving structure, outline, highlights, and notes. Offline-readable and opens in any browser.</p></article>
-          <article><span class="audience-tag people" data-i18n="pro.deliverObsidianFor">For Obsidian</span><h3 data-i18n="pro.deliverObsidianTitle">Reviewed Markdown</h3><p data-i18n="pro.deliverObsidianBody">A new .md copy with Obsidian-readable review callouts, wowMD tags, and review properties. It does not edit the original or apply suggested replacements.</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></article>
+          <article><span class="audience-tag people" data-i18n="pro.deliverObsidianFor">For Obsidian</span><h3 data-i18n="pro.deliverObsidianTitle">Reviewed Markdown</h3><p data-i18n="pro.deliverObsidianBody">A new .md copy with Obsidian-readable review callouts, wowMD tags, and review properties. It does not edit the original or apply suggested replacements.</p></article>
           <article><span class="audience-tag backup" data-i18n="pro.deliverBackupFor">For backup</span><h3 data-i18n="pro.deliverBackupTitle">Backup JSON</h3><p data-i18n="pro.deliverBackupBody">Raw annotations for backup or re-import. Your data remains portable and under your control.</p></article>
           <article class="ticket-card"><span class="audience-tag ai" data-i18n="pro.deliverTicketFor">For AI</span><h3 data-i18n="pro.deliverTicketTitle">Ticket JSON</h3><p data-i18n="pro.deliverTicketBody">Document snapshot, bilingual type legend, per-annotation section context, notes, and suggested replacements.</p><pre><code data-i18n="pro.deliverTicketExample">"type": "dispute"
 "headingPath": ["Architecture"]

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Markdown 折叠指南：details 写法与不改原文折叠阅读 | wowMD</title>
+    <meta name="description" content="用可运行示例讲解如何在 GitHub README 中使用 &lt;details&gt; 和 &lt;summary&gt; 折叠文字与代码块，以及如何在不修改仓库原文的前提下用 wowMD 扩展按 H2 章节折叠阅读长 Markdown。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/zh/github-markdown-folding">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/github-markdown-folding">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/github-markdown-folding">
+    <link rel="alternate" hreflang="ja" href="https://wowmd.app/ja/github-markdown-folding">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/github-markdown-folding">
+    <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="GitHub Markdown 折叠：如何用 details 写法，或在不改原文时折叠长 README">
+    <meta property="og:description" content="用可运行示例讲解如何在 GitHub README 中使用 &lt;details&gt; 和 &lt;summary&gt; 折叠文字与代码块，以及如何在不修改仓库原文的前提下用 wowMD 扩展按 H2 章节折叠阅读长 Markdown。">
+    <meta property="og:url" content="https://wowmd.app/zh/github-markdown-folding">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="wowMD 扩展在公开 GitHub README 上提供大纲与 H2 折叠按钮">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GitHub Markdown 折叠：如何用 details 写法，或在不改原文时折叠长 README">
+    <meta name="twitter:description" content="用可运行示例讲解如何在 GitHub README 中使用 &lt;details&gt; 和 &lt;summary&gt; 折叠文字与代码块，以及如何在不修改仓库原文的前提下用 wowMD 扩展按 H2 章节折叠阅读长 Markdown。">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "GitHub Markdown 折叠：如何用 details 写法，或在不改原文时折叠长 README",
+            "description": "用可运行示例讲解如何在 GitHub README 中使用 <details> 和 <summary> 折叠文字与代码块，以及如何在不修改仓库原文的前提下用 wowMD 扩展按 H2 章节折叠阅读长 Markdown。",
+            "mainEntityOfPage": "https://wowmd.app/zh/github-markdown-folding",
+            "url": "https://wowmd.app/zh/github-markdown-folding",
+            "inLanguage": "zh",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/zh/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Chrome 扩展",
+                "item": "https://wowmd.app/zh/extension"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "GitHub Markdown 折叠",
+                "item": "https://wowmd.app/zh/github-markdown-folding"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "为什么 <details> 里面的 Markdown 标题或代码块没有正确渲染？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "最常见原因是 </summary> 后面缺少空行，或者把 <details> 写进了代码块反引号内部。在 </summary> 后和 </details> 前各加一行空行即可恢复正常渲染。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "别人仓库的 README 特别长，没权限修改怎么折叠着看？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "使用 wowMD Chrome 扩展在本地阅读视图中按 H2 标题折叠章节，并配合自适应目录大纲快速跳转，完全不需要仓库写权限。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "在 wowMD 里折叠章节会影响其他人在 GitHub 上看到的样式吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。阅读器折叠仅作用于你自己的浏览器本地视图，绝不会修改或提交原仓库文件。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">跳到正文</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD 首页"><img src="../assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-pro" href="../app/">打开应用</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome 扩展</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>语言：</span><a href="../github-markdown-folding" hreflang="en">English</a><strong>简体中文</strong><a href="../ja/github-markdown-folding" hreflang="ja">日本語</a></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">首页</a><span aria-hidden="true"> / </span><a href="extension">Chrome 扩展</a></nav>
+          <h1>GitHub Markdown 折叠：如何用 details 写法，或在不改原文时折叠长 README</h1>
+          <p class="guide-lead">如果你想在自己的 README 里加入折叠块，使用 HTML 的 &lt;details&gt; 和 &lt;summary&gt; 标签即可；如果你想阅读别人的超长开源 README 却无法修改原文，直接在阅读器侧按 H2 章节折叠更高效。</p>
+          <p class="guide-byline">wowMD 编辑部 · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="简明结论">
+          <p class="guide-answer-label">简明结论</p>
+          <p>GitHub Flavored Markdown 原生支持 &lt;details&gt;&lt;summary&gt;标题&lt;/summary&gt; 写法（注意 &lt;/summary&gt; 后必须保留一个空行才能正确解析内部 Markdown）。若你只是阅读他人的长 README 且不想或不能修改仓库文件，免费的 Apache-2.0 开源插件 wowMD Chrome 扩展可在本地浏览器中直接提供目录大纲与 H2 章节折叠。</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="本文目录">
+          <a href="#choose">写折叠语法 vs 阅读器侧折叠，怎么选</a>
+          <a href="#write">用 details / summary 在 GitHub README 中写折叠块</a>
+          <a href="#read">不修改原文：折叠阅读任意公开 GitHub 长 README</a>
+          <a href="#troubleshooting">常见折叠失败原因与 FAQ</a>
+        </nav>
+
+        <section id="choose">
+          <h2>「写折叠」还是「折叠着读」？</h2>
+          <dl class="guide-choices">
+            <div><dt>你是仓库维护者，希望所有访问者都看到折叠区块</dt><dd><a href="#write">在 Markdown 原文中编写 <code>&lt;details&gt;</code> 与 <code>&lt;summary&gt;</code>。</a>提交后，GitHub 会为所有读者原生渲染折叠块，无需任何插件。</dd></div>
+            <div><dt>你在阅读别人写的超长 README 或技术文档</dt><dd><a href="#read">使用 wowMD 阅读器侧折叠。</a>打开公开 GitHub README 或 <code>.md</code> 文件即可获得左侧大纲与 H2 章节一键收起，不需要任何仓库编辑权限。</dd></div>
+          </dl>
+        </section>
+
+        <section id="write">
+          <h2>在 GitHub Markdown 中用 <code>&lt;details&gt;</code> 写折叠区块</h2>
+          <p>用 <code>&lt;details&gt;</code> 包裹需要收起的内容，用 <code>&lt;summary&gt;</code> 写点击展开的标题。关键细节：在 <code>&lt;/summary&gt;</code> 之后、<code>&lt;/details&gt;</code> 之前都<strong>保留一个空行</strong>，GitHub 才会把里面的标题、列表、表格和代码块按 Markdown 正常渲染。</p>
+          <pre aria-label="GitHub Markdown 折叠代码示例"><code>&lt;details&gt;
+&lt;summary&gt;展开安装步骤&lt;/summary&gt;
+
+### 安装步骤
+
+1. 克隆仓库到本地。
+2. 安装依赖：
+
+```bash
+npm install
+```
+
+&lt;/details&gt;</code></pre>
+          <div class="guide-preview">
+            <p>直接在当前页面点击测试折叠效果：</p>
+            <details>
+              <summary>展开安装步骤</summary>
+              <h3>安装步骤</h3>
+              <ol><li>克隆仓库到本地。</li><li>安装依赖：</li></ol>
+              <pre><code>npm install</code></pre>
+            </details>
+          </div>
+          <p>如果需要默认展开，把开始标签写成 <code>&lt;details open&gt;</code>。建议把 <code>&lt;summary&gt;</code> 写成明确说明（例如「展开 macOS 故障排查」），而不是笼统的「查看详情」。</p>
+          <p class="guide-reference">参考：<a href="https://docs.github.com/zh/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections" target="_blank" rel="noreferrer">GitHub 官方文档：通过折叠部分来组织信息</a></p>
+        </section>
+
+        <section id="read">
+          <h2>不改原文，直接折叠阅读长 GitHub README</h2>
+          <p>大多数开源项目 README、Changelog 和架构说明并不会为每个章节手动写 <code>&lt;details&gt;</code>。免费的 <a href="extension">wowMD Chrome 扩展</a> 可以把支持的公开 GitHub Markdown 页面切换成结构化阅读视图。</p>
+          <ol class="guide-steps">
+            <li><strong>安装 wowMD Chrome 扩展。</strong>前往 <a href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">Chrome 应用商店安装 wowMD</a>（开源免费，不上传任何文档数据）。</li>
+            <li><strong>打开任意公开 GitHub 仓库 README 或 <code>.md</code> 文件。</strong>在支持的长文档页面点击 <strong>Better View</strong> 进入阅读模式。</li>
+            <li><strong>左侧大纲跳转 + H2 章节折叠。</strong>将已读或暂不关心的 H2 章节收起，宽表格支持内部横向滚动，代码块高亮且支持一键复制。</li>
+          </ol>
+          <figure>
+            <img src="../assets/guides/extension-reader.webp" width="1600" height="860" loading="lazy" decoding="async" alt="wowMD 阅读器打开公开 GitHub README，左侧带目录大纲，正文 H2 标题旁带折叠按钮">
+            <figcaption>wowMD Chrome 扩展在不修改仓库文件的前提下，为公开 GitHub README 提供目录大纲与 H2 章节折叠。</figcaption>
+          </figure>
+          <p>边界说明：扩展专注公开 GitHub 仓库的 README 和 <code>.md</code> / <code>.markdown</code> 文件，不支持私有仓库、Issue、PR 或 Wiki。如果你需要打开本地 <code>.md</code> 文件、做类型化批注、跨版本锚定或导出，可以一键继续进入 <a href="pro">wowMD Pro</a>。</p>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>常见问题</h2>
+          <div class="guide-faq-item">
+            <h3>为什么 &lt;details&gt; 里面的 Markdown 标题或代码块没有正确渲染？</h3>
+            <p>最常见原因是 &lt;/summary&gt; 后面缺少空行，或者把 &lt;details&gt; 写进了代码块反引号内部。在 &lt;/summary&gt; 后和 &lt;/details&gt; 前各加一行空行即可恢复正常渲染。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>别人仓库的 README 特别长，没权限修改怎么折叠着看？</h3>
+            <p>使用 wowMD Chrome 扩展在本地阅读视图中按 H2 标题折叠章节，并配合自适应目录大纲快速跳转，完全不需要仓库写权限。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>在 wowMD 里折叠章节会影响其他人在 GitHub 上看到的样式吗？</h3>
+            <p>不会。阅读器折叠仅作用于你自己的浏览器本地视图，绝不会修改或提交原仓库文件。</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">更高效地阅读超长 GitHub README</h2>
+          <p>免费安装 Chrome 扩展获得目录大纲与章节折叠，或在 wowMD Pro 中打开本地 Markdown 进行深度审阅与导出。</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">添加至 Chrome</a>
+            <a class="button button-secondary" href="pro">了解 wowMD Pro</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">相关指南与对比</h2>
+          <div class="guide-related-list">
+            <a href="markdown-viewer-online">本地在线 Markdown 阅读器（零上传）</a>
+            <a href="review-ai-markdown">如何高效审阅 AI 生成的长 Markdown</a>
+            <a href="compare">wowMD 对比 Plannotator / Obsidian / GitHub PR</a>
+            <a href="extension">wowMD Chrome 扩展详情</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">返回 wowMD 中文首页</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="../assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="页脚">
+        <a href="privacy">隐私政策</a>
+        <a href="terms">服务条款</a>
+        <a class="support-link" href="support">支持与反馈</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="../script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

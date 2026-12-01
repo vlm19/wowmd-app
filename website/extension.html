@@ -58,7 +58,8 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20260601-webapp-lang">
+    <link rel="stylesheet" href="styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="assets/guides.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 extension-v2">
     <header class="site-header v2-header">
@@ -92,7 +93,7 @@
       <section class="hero extension-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="section-label">Chrome extension</p>
-          <h1 id="hero-title">GitHub Markdown,</h1>
+          <h1 id="hero-title">GitHub Markdown, made easier to read.</h1>
           <p class="hero-subtitle">The extension opens supported GitHub Markdown pages in a calmer reader with outline, folding, readable code, and scrollable tables. It is intentionally scoped to Open and Read only.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">Add to Chrome</a>
@@ -106,6 +107,11 @@
         </div>
       </section>
 
+      <section class="section folding-howto" id="how-to-fold" aria-labelledby="folding-howto-title">
+        <h2 id="folding-howto-title">How to fold long GitHub READMEs</h2>
+        <p>Want to collapse sections in your own README with <code>&lt;details&gt;</code>, or fold someone else's long GitHub Markdown without editing the repo? <a href="github-markdown-folding">Read the GitHub Markdown folding guide &rarr;</a></p>
+      </section>
+
       <section class="demo-section" id="demo" aria-labelledby="demo-title">
         <div class="section-heading">
           <p class="section-label">Demo</p>
@@ -113,7 +119,7 @@
         </div>
         <div class="video-shell" aria-label="wowMD product demo video">
           <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>github.com/openclaw/openclaw</strong></div>
-          <video class="demo-video" poster="assets/hero-demo-poster.jpg" autoplay muted loop playsinline controls>
+          <video class="demo-video" poster="assets/hero-demo-poster.jpg" preload="none" muted loop playsinline controls>
             <source src="assets/hero-demo.webm" type="video/webm">
             <source src="assets/hero-demo.mp4" type="video/mp4">
           </video>
@@ -151,7 +157,7 @@
             <h3>Not included in the extension</h3>
             <ul>
               <li><span class="xmark" aria-hidden="true"></span><span>Local files</span></li>
-              <li><span class="xmark" aria-hidden="true"></span><span>Annotations, Understanding Map, versions, or export</span></li>
+              <li><span class="xmark" aria-hidden="true"></span><span>Annotations, Overall Review Map, versions, or export</span></li>
               <li><span class="xmark" aria-hidden="true"></span><span>Issues, pull requests, wiki pages, or non-GitHub websites</span></li>
             </ul>
           </article>
@@ -174,7 +180,7 @@
         <div class="extension-pro-cta">
           <div>
             <p class="section-label">Need more?</p>
-            <h2 id="extension-pro-title">Need local files, typed annotations, the Understanding Map, or export?</h2>
+            <h2 id="extension-pro-title">Need local files, typed annotations, the Overall Review Map, or export?</h2>
             <p>wowMD Pro adds the full local-first review workflow. The extension stays focused on GitHub reading.</p>
           </div>
           <a class="button button-primary" href="pro">Explore wowMD Pro</a>
@@ -195,6 +201,6 @@
       </nav>
     </footer>
     <script src="script.js?v=20260601-rebuild"></script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>

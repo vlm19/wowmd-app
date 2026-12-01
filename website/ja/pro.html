@@ -23,48 +23,91 @@
     <meta property="og:title" content="wowMD Pro - 元の Markdown を変更せずにレビュー">
     <meta property="og:description" content="4 種類のレビュータイプ、総合レビューマップ、Obsidian 対応レビュー済み Markdown、明確な引き渡し成果物。">
     <meta property="og:url" content="https://wowmd.app/ja/pro">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="wowMD Pro 型付きハイライトとノートパネル">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="wowMD Pro - Markdownレビューレイヤー">
     <meta name="twitter:description" content="HTMLは人に。レビュー済みMarkdownはObsidianに。バックアップJSONは自分に。チケットJSONはAIに。">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "@id": "https://wowmd.app/pro#software",
-        "name": "wowMD Pro",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Modern browser",
-        "description": "構造化してMarkdownを読み、4つのレビュータイプで判断し、HTML・Obsidian対応のレビュー済みMarkdown・バックアップJSON・AI向けチケットJSONを届ける。ローカル優先・非破壊。",
-        "url": "https://wowmd.app/ja/pro",
-        "sameAs": "https://wowmd.app/app/",
-        "image": "https://wowmd.app/assets/shots/annotate.png",
-        "isAccessibleForFree": true,
-        "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
-        "featureList": [
-          "Local Markdown reader",
-          "Outline navigation and section folding",
-          "Typed review annotations",
-          "Suggested replacements",
-          "Cross-version annotation survival",
-          "Overall Review Map",
-          "Offline HTML export",
-          "Reviewed Markdown export",
-          "Backup JSON export",
-          "Ticket JSON export for optional AI handoff"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "description": "Free during beta"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://wowmd.app/pro#software",
+            "name": "wowMD Pro",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Modern browser",
+            "description": "構造化してMarkdownを読み、4つのレビュータイプで判断し、HTML・Obsidian対応のレビュー済みMarkdown・バックアップJSON・AI向けチケットJSONを届ける。ローカル優先・非破壊。",
+            "url": "https://wowmd.app/ja/pro",
+            "sameAs": "https://wowmd.app/app/",
+            "image": "https://wowmd.app/assets/shots/annotate.png",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
+            "featureList": [
+              "Local Markdown reader",
+              "Outline navigation and section folding",
+              "Typed review annotations",
+              "Suggested replacements",
+              "Cross-version annotation survival",
+              "Overall Review Map",
+              "Offline HTML export",
+              "Reviewed Markdown export",
+              "Backup JSON export",
+              "Ticket JSON export for optional AI handoff"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "Free during beta"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "データはアップロードされますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "いいえ。ファイル・注釈・バージョン・エクスポートは、エクスポートしたファイルを他に移動しない限り、ブラウザ内で処理されます。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Markdown→HTML変換ツールとどう違いますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "変換ツールはMarkdownを別の形式に変えるだけです。wowMD Proはレビューレイヤー：構造化して読み、4つのセマンティックタイプで判断し、HTMLを人に、チケットをAIに届ける。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "チケットとは何ですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "チケットは注釈から構築されたJSONの作業指示書：ドキュメントスナップショット・タイプ凡例・セクションコンテキスト・メモ・代替案。AIに貼り付けて、あなたの判断で文書を改訂させる。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMDはソースファイルを変更しますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "いいえ。レビューは非破壊的です。レビュー済みコピーの保存は別のMarkdownファイルを作成します。元ファイルの上書き、提案置換の適用、AIの呼び出しは行いません。"
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
-    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 pro-v2">
     <header class="site-header v2-header">
@@ -112,7 +155,7 @@
       <section class="pro-hero-v2" aria-labelledby="pro-title">
         <div class="pro-hero-copy">
           <p class="section-label">wowMD Pro - ベータ期間中無料</p>
-          <h1 id="pro-title">Markdown をレビュー。元の文書には触れません。</h1>
+          <h1 id="pro-title">長いMarkdownをローカルで注釈。元の文書には触れません。</h1>
           <p class="hero-subtitle">あらゆる Markdown を構造的に読み、4 種類のレビュータイプで判断を記録し、人、Obsidian、バックアップ、AI 支援修正に適した成果物を届けます。ローカルファーストで非破壊です。</p>
           <div class="hero-actions"><a class="button button-primary button-large" href="../app/">wowMD Proを開く</a></div>
           <div class="hero-badges" aria-label="Product facts">
@@ -124,7 +167,7 @@
         </div>
         <figure class="shot-frame hero-shot">
           <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>spec.md - wowMD Pro</strong></div>
-          <img src="../assets/shots/annotate.png" alt="wowMD Pro showing typed highlights and the notes panel">
+          <img src="../assets/shots/annotate.webp" alt="wowMD Pro showing typed highlights and the notes panel" width="2560" height="1640" fetchpriority="high" decoding="async">
         </figure>
       </section>
 
@@ -134,7 +177,7 @@
           <h2 id="read-title">構造を失わずに長いMarkdownを読む。</h2>
           <p class="section-subtitle">ローカルの.mdまたは.markdownファイルを開くか、拡張機能から続行し、目次・折りたたみ・シンタックスハイライト付きコード・ワイドテーブル内スクロール・全文検索・テーマ・調整可能なフォントサイズでナビゲート。</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="../assets/shots/reader.png" alt="wowMD Pro reader with document outline, Markdown content, and notes panel"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="../assets/shots/reader.webp" alt="wowMD Pro reader with document outline, Markdown content, and notes panel" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2">
           <article><h3>文書目次</h3><p>見出し構造で移動でき、長いセクション名に合わせてアウトライン幅が調整されます。</p></article>
           <article><h3>セクション折りたたみ</h3><p>読んだセクションを折りたたみ、現在のパッセージに集中。</p></article>
@@ -155,7 +198,7 @@
           <span class="type-chip important">重要</span>
           <span class="type-chip confirmed">確認済</span>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="../assets/shots/annotate.png" alt="Typed highlights in the document and notes panel with Export ticket option"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="../assets/shots/annotate.webp" alt="Typed highlights in the document and notes panel with Export ticket option" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2 compact">
           <article><h3>フローティング選択ツールバー</h3><p>レビュータイプを選ぶか、メモとオプションの代替案を追加。</p></article>
           <article><h3>ノートパネルフィルター</h3><p>タイプでフィルターし、パッセージに戻り、レビューを整理。</p></article>
@@ -169,7 +212,7 @@
           <h2 id="map-title">レビュー全体の進捗を把握し、次に注力すべき箇所を見つけます。</h2>
           <p class="section-subtitle">総合レビューマップは、セクション網羅率、レビュー確信度、リスク重点、タイプ別注釈を組み合わせ、注意が必要な箇所を強化できます。</p>
         </div>
-        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="../assets/shots/map.png" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention"></figure>
+        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="../assets/shots/map.webp" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention" width="2560" height="1640" loading="lazy" decoding="async"></figure>
       </section>
 
       <section class="section pro-section" id="deliver" aria-labelledby="deliver-title">
@@ -178,10 +221,10 @@
           <h2 id="deliver-title">4つの出力。異なるオーディエンス。</h2>
           <p class="section-subtitle">注釈付きの読書を人と共有し、レビュー済みMarkdownをObsidianへ送り、注釈をバックアップし、正確な作業指示をAIや編集者に渡す。</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="../assets/shots/export.png" alt="Export workspace with live HTML preview and include options"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="../assets/shots/export.webp" alt="Export workspace with live HTML preview and include options" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="export-trio">
           <article><span class="audience-tag people">人向け</span><h3>HTMLエクスポート</h3><p>構造・目次・ハイライト・メモを保持する自己完結型の単一ファイル。オフラインで読め、どのブラウザでも開ける。</p></article>
-          <article><span class="audience-tag people">Obsidian向け</span><h3>レビュー済みMarkdown</h3><p>Obsidianで読めるレビューcallout、wowMDタグ、レビューpropertiesを含む新しい.mdコピー。元ファイルは編集せず、提案置換も適用しません。</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></article>
+          <article><span class="audience-tag people">Obsidian向け</span><h3>レビュー済みMarkdown</h3><p>Obsidianで読めるレビューcallout、wowMDタグ、レビューpropertiesを含む新しい.mdコピー。元ファイルは編集せず、提案置換も適用しません。</p></article>
           <article><span class="audience-tag backup">バックアップ用</span><h3>バックアップJSON</h3><p>バックアップまたは再インポート用の生の注釈データ。データは移植可能で、あなたの管理下に。</p></article>
           <article class="ticket-card"><span class="audience-tag ai">AI向け</span><h3>チケットJSON</h3><p>ドキュメントスナップショット・バイリンガルタイプ凡例・注釈ごとのセクションコンテキスト・メモ・代替案。</p><pre><code>"type": "dispute"
 "headingPath": ["Architecture"]
@@ -251,11 +294,11 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="privacy">プライバシー</a>
         <a href="terms">利用規約</a>
-        <a class="support-link" href="../support">サポート</a>
+        <a class="support-link" href="support">サポート</a>
         <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </footer>
     <script src="../script.js?v=20260730-open-source"></script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>

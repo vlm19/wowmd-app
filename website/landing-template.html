@@ -23,12 +23,14 @@
     <meta property="og:title" data-i18n-content="landing.ogTitle" content="wowMD - A living review layer for your Markdown">
     <meta property="og:description" data-i18n-content="landing.ogDescription" content="Read with structure, judge with four review types, keep annotations alive across versions, then deliver HTML for people or a ticket for AI.">
     <meta property="og:url" content="{{canonicalUrl}}">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ogImageAlt}}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" data-i18n-content="landing.twitterTitle" content="wowMD - A living review layer for your Markdown">
+    <meta name="twitter:title" data-i18n-content="landing.twitterTitle" content="wowMD - Local-First Markdown Viewer & Review Workspace">
     <meta name="twitter:description" data-i18n-content="landing.twitterDescription" content="Read, judge with four review types, keep annotations across versions, export HTML or an AI ticket.">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,9 +61,9 @@
             "name": "wowMD Chrome Extension",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome",
-            "url": "https://wowmd.app/extension",
+            "url": "{{extensionCanonicalUrl}}",
             "isAccessibleForFree": true,
-            "description": "{{jsonDescription}}",
+            "description": "{{extensionJsonDescription}}",
             "featureList": ["GitHub Markdown reader", "Outline navigation", "Section folding", "Code highlighting", "Table scrolling"]
           },
           {
@@ -70,16 +72,16 @@
             "name": "wowMD Pro",
             "applicationCategory": "WebApplication",
             "operatingSystem": "Modern browser",
-            "url": "https://wowmd.app/app/",
+            "url": "{{proCanonicalUrl}}",
+            "sameAs": "https://wowmd.app/app/",
             "isAccessibleForFree": true,
-            "description": "{{jsonDescription}}",
-            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Understanding Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
-          }
+            "description": "{{proJsonDescription}}",
+            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Overall Review Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+          }{{faqGraphEntry}}
         ]
       }
     </script>
-    <link rel="stylesheet" href="{{base}}assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{{base}}styles.css?v=20260730-open-source">{{guideStyles}}
+    <link rel="stylesheet" href="{{base}}styles.css?v=20261201-seo-p0">{{guideStyles}}
   </head>
   <body class="site-v2 landing-v2">
     <header class="site-header v2-header">
@@ -121,6 +123,10 @@
       <section class="home-hero home-flow-hero" aria-labelledby="landing-title">
         <h1 id="landing-title"><span data-i18n="landing.titlePrefix">Review Markdown. </span><span class="home-hero-title-accent" data-i18n="landing.titleEmphasis">Never touch</span><span data-i18n="landing.titleSuffix"> the original.</span></h1>
         <p class="home-hero-sub" data-i18n="landing.subtitle">More than a reader, not an editor. Mark what matters, keep annotations anchored as files change, then deliver clean outputs for people, AI, or Obsidian.</p>
+        <div class="home-hero-actions">
+          <a class="button button-primary" href="{{appUrl}}" data-i18n="pro.openApp">Open wowMD Pro</a>
+          <a class="button button-secondary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer" data-i18n="extension.addChrome">Add to Chrome</a>
+        </div>
         <div class="hero-badges home-hero-badges" aria-label="Privacy facts">
           <span data-i18n="landing.badgeLocal">Local-first</span>
           <span data-i18n="landing.badgeNoUpload">Your Markdown is never uploaded</span>
@@ -141,13 +147,13 @@
             <div class="flow-stage-media">
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>github.com</strong></div>
-                <img src="{{base}}assets/shots/ext1.png" alt="GitHub Markdown source page" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="{{base}}assets/shots/ext1.webp" alt="GitHub Markdown source page" width="1886" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption data-i18n="landing.nativeGithubLabel">Native GitHub Markdown</figcaption>
               </figure>
               <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"></i>
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD reader</strong></div>
-                <img src="{{base}}assets/shots/ext2.png" alt="wowMD extension reader view" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="{{base}}assets/shots/ext2.webp" alt="wowMD extension reader view" width="1903" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption data-i18n="landing.structuredReaderLabel">Structured reader view</figcaption>
               </figure>
             </div>
@@ -232,6 +238,36 @@
         </div>
       </section>
 
+      <section class="home-usecases" aria-labelledby="home-usecases-title">
+        <div class="section-heading">
+          <p class="section-label" data-i18n="support.workflowsLabel">Typical workflows</p>
+          <h2 id="home-usecases-title" data-i18n="support.workflowsTitle">Choose the task. Follow the review path.</h2>
+          <p class="section-subtitle" data-i18n="support.workflowsBody">Each workflow connects a real source, the right review actions, where to focus, and the best delivery artifact.</p>
+        </div>
+        <div class="home-usecases-grid">
+          <article class="usecase-card">
+            <h3 data-i18n="support.scenarioSpecRole">Product manager reviewing an AI-written spec</h3>
+            <p data-i18n="support.scenarioSpecGoal">Turn vague or questionable content into an executable revision brief.</p>
+            <span class="usecase-outcome" data-i18n="support.scenarioSpecOutput">Ticket JSON</span>
+          </article>
+          <article class="usecase-card">
+            <h3 data-i18n="support.scenarioPlanRole">Engineer reviewing a technical implementation plan</h3>
+            <p data-i18n="support.scenarioPlanGoal">Tie architecture risks and corrections to exact source passages.</p>
+            <span class="usecase-outcome" data-i18n="support.scenarioPlanOutput">Ticket JSON + HTML</span>
+          </article>
+          <article class="usecase-card">
+            <h3 data-i18n="support.scenarioObsidianRole">Knowledge worker building an Obsidian knowledge base</h3>
+            <p data-i18n="support.scenarioObsidianGoal">Preserve personal judgments without changing the source document.</p>
+            <span class="usecase-outcome" data-i18n="support.scenarioObsidianOutput">Reviewed Markdown for Obsidian</span>
+          </article>
+          <article class="usecase-card">
+            <h3 data-i18n="support.scenarioSkillRole">Developer iterating an agent skill or workflow instruction</h3>
+            <p data-i18n="support.scenarioSkillGoal">Protect verified rules while correcting ambiguity, conflicts, and missing failure handling.</p>
+            <span class="usecase-outcome" data-i18n="support.scenarioSkillOutput">Ticket JSON + another review pass</span>
+          </article>
+        </div>
+      </section>
+
 {{foldingGuide}}      <section class="home-faq" aria-labelledby="home-faq-title" itemscope itemtype="https://schema.org/FAQPage">
         <h2 id="home-faq-title" data-i18n="landing.faqTitle">Frequently asked questions</h2>
         <div class="faq-list">
@@ -239,7 +275,7 @@
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqFreeQ">Is wowMD free?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqFreeA">Yes, during beta. The Chrome extension is free, and wowMD Pro is free while in beta.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqUploadQ">Is my Markdown uploaded to a server?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqUploadA">No. Local files are processed in your browser, annotations are stored in browser site data, and exports only happen when you choose them. wowMD never modifies or uploads the original file.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqDiffQ">What is the difference between the Chrome extension and wowMD Pro?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqDiffA">The extension turns public GitHub Markdown pages into a structured reader with outline, folding, code, and table support. wowMD Pro is the full review workspace for local Markdown files: typed annotations, notes, cross-version anchoring, an Overall Review Map, and four export formats.</p></div></div>
-          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqExportQ">What can wowMD Pro export?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqExportA">Four outputs for different readers: offline HTML for people, reviewed Markdown for Obsidian, Backup JSON for annotation backup and re-import, and Ticket JSON as a structured work order for an AI tool or editor.</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></div></div>
+          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqExportQ">What can wowMD Pro export?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqExportA">Four outputs for different readers: offline HTML for people, reviewed Markdown for Obsidian, Backup JSON for annotation backup and re-import, and Ticket JSON as a structured work order for an AI tool or editor.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name" data-i18n="landing.faqAiQ">Does wowMD use AI?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text" data-i18n="landing.faqAiA">wowMD does not run AI analysis on your documents. AI is optional and external: you can export a Ticket JSON and decide yourself whether to hand it to an AI tool for revision.</p></div></div>
         </div>
       </section>

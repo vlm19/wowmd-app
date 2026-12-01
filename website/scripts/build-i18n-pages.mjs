@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { guidePath, guideDate, guideStyles, landingGuide, extensionGuide } from "./ja-folding-guide.mjs";
+import { inlineTablerIcons } from "./inline-icons.mjs";
+import { buildAllGuides, landingGuidesHubHtml, extensionGuidePromoHtml } from "./build-guides.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const landingTemplatePath = path.join(root, "landing-template.html");
@@ -13,12 +15,35 @@ const supportTemplatePath = path.join(root, "support-template.html");
 const i18nDir = path.join(root, "i18n");
 const siteUrl = "https://wowmd.app";
 const withRatingWidget = (html) => html.replace("</body>",
-  '  <script src="/rating-widget.js?v=20261124" defer></script>\n  </body>');
+  '  <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>\n  </body>');
 // Only publish dates for pages whose significant update is known. Unknown dates
 // are omitted instead of assigning a stale date or the current build time.
+const p0SeoDate = "2026-12-01";
 const sitemapLastmods = new Map([
-  ["ja/", guideDate],
-  ["ja/extension", guideDate],
+  ["", p0SeoDate],
+  ["extension", p0SeoDate],
+  ["pro", p0SeoDate],
+  ["support", p0SeoDate],
+  ["zh/", p0SeoDate],
+  ["zh/extension", p0SeoDate],
+  ["zh/pro", p0SeoDate],
+  ["zh/support", p0SeoDate],
+  ["ja/", p0SeoDate],
+  ["ja/extension", p0SeoDate],
+  ["ja/pro", p0SeoDate],
+  ["ja/support", p0SeoDate],
+  ["ko/", p0SeoDate],
+  ["ko/extension", p0SeoDate],
+  ["ko/pro", p0SeoDate],
+  ["ko/support", p0SeoDate],
+  ["de/", p0SeoDate],
+  ["de/extension", p0SeoDate],
+  ["de/pro", p0SeoDate],
+  ["de/support", p0SeoDate],
+  ["fr/", p0SeoDate],
+  ["fr/extension", p0SeoDate],
+  ["fr/pro", p0SeoDate],
+  ["fr/support", p0SeoDate],
   [guidePath, guideDate]
 ]);
 
@@ -46,6 +71,52 @@ const escapeHtml = (value) =>
 
 const escapeAttr = (value) =>
   escapeHtml(value).replaceAll('"', "&quot;");
+
+const escapeJson = (value) =>
+  String(value).replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("\r", "").replaceAll("\n", "\\n");
+
+const buildFaqGraphEntry = (pairs, data) => {
+  if (!pairs?.length) return "";
+  const mainEntity = pairs
+    .map(([qKey, aKey]) => ({
+      "@type": "Question",
+      name: data[qKey],
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: data[aKey]
+      }
+    }))
+    .filter((item) => item.name && item.acceptedAnswer.text);
+  if (!mainEntity.length) return "";
+  const entry = {
+    "@type": "FAQPage",
+    mainEntity
+  };
+  return ",\n          " + JSON.stringify(entry, null, 2).replace(/\n/g, "\n          ");
+};
+
+const FAQ_PAIRS = {
+  "index.html": [
+    ["landing.faqWhatQ", "landing.faqWhatA"],
+    ["landing.faqFreeQ", "landing.faqFreeA"],
+    ["landing.faqUploadQ", "landing.faqUploadA"],
+    ["landing.faqDiffQ", "landing.faqDiffA"],
+    ["landing.faqExportQ", "landing.faqExportA"],
+    ["landing.faqAiQ", "landing.faqAiA"]
+  ],
+  "pro.html": [
+    ["pro.faqUploadQ", "pro.faqUploadA"],
+    ["pro.faqDiffQ", "pro.faqDiffA"],
+    ["pro.faqTicketQ", "pro.faqTicketA"],
+    ["pro.faqSourceQ", "pro.faqSourceA"]
+  ],
+  "support.html": [
+    ["support.faqReanchorQ", "support.faqReanchorA"],
+    ["support.faqUploadQ", "support.faqUploadA"],
+    ["support.faqStorageQ", "support.faqStorageA"],
+    ["support.faqJsonQ", "support.faqJsonA"]
+  ]
+};
 
 const replaceElementText = (html, key, value) => {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -110,7 +181,7 @@ const pagePath = (dir, fileName = "index.html") => {
   return `${prefix}${clean}`;
 };
 
-const supportUrlFor = (dir, code) => (code === "zh" || !dir ? "support" : "../support");
+const supportUrlFor = () => "support";
 
 const marketingPages = {
   "index.html": {
@@ -176,8 +247,20 @@ const writePage = ({ code, dir, flag, name }, fileName = "index.html") => {
     lang: code,
     base,
     canonicalUrl,
-    guideStyles: code === "ja" && (isIndexPage || fileName === "extension.html") ? guideStyles : "",
-    foldingGuide: code === "ja" ? isIndexPage ? landingGuide : fileName === "extension.html" ? extensionGuide : "" : "",
+    guideStyles:
+      code === "ja" && (isIndexPage || fileName === "extension.html")
+        ? guideStyles
+        : (code === "en" || code === "zh") && fileName === "extension.html"
+          ? `\n    <link rel="stylesheet" href="${base}assets/guides.css?v=20261201-seo-p0">`
+          : "",
+    foldingGuide:
+      code === "ja"
+        ? isIndexPage ? landingGuide : fileName === "extension.html" ? extensionGuide : ""
+        : isIndexPage
+          ? landingGuidesHubHtml(code)
+          : fileName === "extension.html"
+            ? extensionGuidePromoHtml(code)
+            : "",
     homeUrl: "./",
     extensionUrl: "extension",
     proUrl: "pro",
@@ -202,9 +285,15 @@ const writePage = ({ code, dir, flag, name }, fileName = "index.html") => {
     privacyMetaDescription: escapeAttr(metaDescription),
     termsMetaTitle: escapeAttr(metaTitle),
     termsMetaDescription: escapeAttr(metaDescription),
-    jsonDescription: String(metaDescription).replaceAll("\\", "\\\\").replaceAll('"', '\\"'),
+    jsonDescription: escapeJson(metaDescription),
+    extensionCanonicalUrl: `${siteUrl}/${pagePath(dir, "extension.html")}`,
+    proCanonicalUrl: `${siteUrl}/${pagePath(dir, "pro.html")}`,
+    extensionJsonDescription: escapeJson(data["extension.metaDescription"] || metaDescription),
+    proJsonDescription: escapeJson(data["pro.metaDescription"] || metaDescription),
+    faqGraphEntry: buildFaqGraphEntry(FAQ_PAIRS[fileName], data),
     schemaType: pageConfig?.type || "WebPage"
   });
+  html = inlineTablerIcons(html);
   html = setSelectedLanguage(html, code);
   html = html.replaceAll(/ data-i18n-content="[^"]+"/g, "");
   html = html.replaceAll(/ data-i18n-placeholder="[^"]+"/g, "");
@@ -245,7 +334,8 @@ const writeSupportPage = ({ code, dir, flag, name }) => {
     languageName: name,
     metaTitle: escapeAttr(metaTitle),
     metaDescription: escapeAttr(metaDescription),
-    jsonDescription: String(metaDescription).replaceAll("\\", "\\\\").replaceAll('"', '\\"'),
+    jsonDescription: escapeJson(metaDescription),
+    faqGraphEntry: buildFaqGraphEntry(FAQ_PAIRS["support.html"], data),
     ogImageAlt: escapeAttr(ogImageAlt),
     localeUrlEn: localeFileUrl(dir, "", "support.html"),
     localeUrlZh: localeFileUrl(dir, "zh", "support.html"),
@@ -254,6 +344,7 @@ const writeSupportPage = ({ code, dir, flag, name }) => {
     localeUrlDe: localeFileUrl(dir, "de", "support.html"),
     localeUrlFr: localeFileUrl(dir, "fr", "support.html")
   });
+  html = inlineTablerIcons(html);
   html = setSelectedLanguage(html, code);
   html = html.replaceAll(/ data-i18n-content="[^"]+"/g, "");
   html = html.replaceAll(/ data-i18n-placeholder="[^"]+"/g, "");
@@ -271,6 +362,9 @@ for (const language of languages) {
   writePage(language, "terms.html");
   writeSupportPage(language);
 }
+
+const generatedGuides = buildAllGuides(root, withRatingWidget);
+for (const g of generatedGuides) sitemapLastmods.set(g.path, g.date);
 
 const guideTemplate = fs.readFileSync(path.join(root, "folding-guide-template.html"), "utf8");
 fs.writeFileSync(path.join(root, `${guidePath}.html`), withRatingWidget(applyTemplateVars(guideTemplate, {
@@ -298,8 +392,9 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${siteUrl}/app/</loc>
+    <lastmod>${p0SeoDate}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.8</priority>
   </url>
 ${languages
   .flatMap(({ dir }) => [
@@ -310,7 +405,8 @@ ${languages
     { loc: `${siteUrl}/${pagePath(dir, "privacy.html")}`, priority: "0.6" },
     { loc: `${siteUrl}/${pagePath(dir, "terms.html")}`, priority: "0.6" }
   ])
-  .concat({ loc: `${siteUrl}/${guidePath}`, priority: "0.8" })
+  .concat(generatedGuides.map((g) => ({ loc: `${siteUrl}/${g.path}`, priority: "0.85" })))
+  .concat({ loc: `${siteUrl}/${guidePath}`, priority: "0.85" })
   .map(({ loc, priority }) => {
     return `  <url>
     <loc>${loc}</loc>${lastmodFor(loc)}
@@ -324,4 +420,4 @@ ${languages
 
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemap, "utf8");
 
-console.log(`Generated ${languages.length * 6} localized pages and 1 Japanese guide.`);
+console.log(`Generated ${languages.length * 6} localized pages and ${generatedGuides.length + 1} guides.`);

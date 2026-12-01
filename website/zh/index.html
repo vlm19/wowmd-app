@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>wowMD - 为你的 Markdown 而生的审阅层</title>
+    <title>wowMD - 本地优先的 Markdown 阅读与审阅工作区</title>
     <meta name="description" content="结构化阅读长 Markdown，用四种评审类型判断要点，让标注跨版本持续存活，再导出为给人看的 HTML 或给 AI 的工单。">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#1e1e1c">
@@ -20,15 +20,17 @@
     <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="wowMD">
-    <meta property="og:title" content="wowMD - 为你的 Markdown 而生的审阅层">
+    <meta property="og:title" content="wowMD - 本地优先的 Markdown 阅读与审阅工作区">
     <meta property="og:description" content="结构化阅读长 Markdown，用四种评审类型判断要点，让标注跨版本持续存活，再导出为给人看的 HTML 或给 AI 的工单。">
     <meta property="og:url" content="https://wowmd.app/zh/">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="wowMD 审阅工作区，显示类型化标注">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="wowMD - 为你的 Markdown 而生的审阅层">
+    <meta name="twitter:title" content="wowMD - 本地优先的 Markdown 阅读与审阅工作区">
     <meta name="twitter:description" content="结构化阅读长 Markdown，用四种评审类型判断要点，让标注跨版本持续存活，再导出为给人看的 HTML 或给 AI 的工单。">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,9 +61,9 @@
             "name": "wowMD Chrome Extension",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome",
-            "url": "https://wowmd.app/extension",
+            "url": "https://wowmd.app/zh/extension",
             "isAccessibleForFree": true,
-            "description": "结构化阅读长 Markdown，用四种评审类型判断要点，让标注跨版本持续存活，再导出为给人看的 HTML 或给 AI 的工单。",
+            "description": "一个让长篇 GitHub Markdown 页面更易导航、浏览和阅读的 Chrome 扩展。仅限打开和阅读；标注和导出在 wowMD Pro 中。",
             "featureList": ["GitHub Markdown reader", "Outline navigation", "Section folding", "Code highlighting", "Table scrolling"]
           },
           {
@@ -70,16 +72,69 @@
             "name": "wowMD Pro",
             "applicationCategory": "WebApplication",
             "operatingSystem": "Modern browser",
-            "url": "https://wowmd.app/app/",
+            "url": "https://wowmd.app/zh/pro",
+            "sameAs": "https://wowmd.app/app/",
             "isAccessibleForFree": true,
-            "description": "结构化阅读长 Markdown，用四种评审类型判断要点，让标注跨版本持续存活，再导出为给人看的 HTML 或给 AI 的工单。",
-            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Understanding Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+            "description": "结构化阅读 Markdown，用四种审阅类型判断，然后交付 HTML、Obsidian-ready 审阅版 Markdown、备份 JSON 或给 AI 的工单 JSON。本地优先，非破坏性。",
+            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Overall Review Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "wowMD 是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD 是一个本地优先的长 Markdown 审阅层。你用结构化方式阅读，用四种审阅类型判断段落，文件变化时批注保持锚定，然后把结果导出给人、Obsidian、备份或 AI——全程不修改原文件。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD 收费吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Beta 期间免费。Chrome 扩展免费，wowMD Pro 在 Beta 期间也免费。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "我的 Markdown 会被上传到服务器吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。本地文件在你的浏览器中处理，批注存储在浏览器站点数据中，导出只在你主动操作时发生。wowMD 从不修改或上传原文件。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Chrome 扩展和 wowMD Pro 有什么区别？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "扩展把公开的 GitHub Markdown 页面变成结构化阅读器，提供大纲、折叠、代码和表格支持。wowMD Pro 是面向本地 Markdown 文件的完整审阅工作区：类型化批注、笔记、跨版本锚定、Overall Review Map 和四种导出格式。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD Pro 可以导出什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "四种面向不同读者的输出：给人看的离线 HTML、给 Obsidian 的审阅版 Markdown、用于批注备份和重新导入的 Backup JSON，以及作为结构化工单交给 AI 工具或编辑的 Ticket JSON。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD 使用 AI 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD 不会对你的文档运行 AI 分析。AI 是可选且外部的：你可以导出 Ticket JSON，自己决定是否交给 AI 工具执行修改。"
+                }
+              }
+            ]
           }
         ]
       }
     </script>
-    <link rel="stylesheet" href="../assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 landing-v2">
     <header class="site-header v2-header">
@@ -121,6 +176,10 @@
       <section class="home-hero home-flow-hero" aria-labelledby="landing-title">
         <h1 id="landing-title"><span>审阅 Markdown。</span><span class="home-hero-title-accent">绝不触碰</span><span>原文。</span></h1>
         <p class="home-hero-sub">不止是阅读器，更不是编辑器。可以结构化标注，还能让标注随文件变更保持锚定，提供不同的输出，更适合人类阅读，AI处理或者适配Obsidian知识库。</p>
+        <div class="home-hero-actions">
+          <a class="button button-primary" href="../app/">打开 wowMD Pro</a>
+          <a class="button button-secondary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">添加至 Chrome</a>
+        </div>
         <div class="hero-badges home-hero-badges" aria-label="Privacy facts">
           <span>本地优先</span>
           <span>你的 Markdown 绝不上传</span>
@@ -130,7 +189,7 @@
       <section class="home-flow" aria-label="Markdown paths into wowMD">
         <div class="home-flow-row home-flow-row-github">
           <div class="flow-source-card">
-            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <i class="ti ti-brand-github" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></i>
             <strong>GitHub MDs</strong>
             <span>你已经在浏览器里阅读的 README 和仓库 Markdown。</span>
           </div>
@@ -141,13 +200,13 @@
             <div class="flow-stage-media">
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>github.com</strong></div>
-                <img src="../assets/shots/ext1.png" alt="GitHub Markdown source page" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext1.webp" alt="GitHub Markdown source page" width="1886" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>GitHub 原生 Markdown</figcaption>
               </figure>
-              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"></i>
+              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></i>
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD reader</strong></div>
-                <img src="../assets/shots/ext2.png" alt="wowMD extension reader view" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext2.webp" alt="wowMD extension reader view" width="1903" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>结构化阅读界面</figcaption>
               </figure>
             </div>
@@ -155,13 +214,13 @@
         </div>
 
         <div class="flow-down">
-          <i class="ti ti-arrow-down"></i>
+          <i class="ti ti-arrow-down" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></svg></i>
           <span>在 wowMD Pro 中审阅</span>
         </div>
 
         <div class="home-flow-row home-flow-row-local">
           <div class="flow-source-card">
-            <i class="ti ti-database" aria-hidden="true"></i>
+            <i class="ti ti-database" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg></i>
             <strong>本地 MDs</strong>
             <span>保存在你机器上的草稿、规格、文档和导出文件。</span>
           </div>
@@ -175,31 +234,31 @@
               <span class="aflow-tip" id="aflow-tip" hidden></span>
               <div class="aflow-row">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2"/></svg></i></span>
                   <span class="aflow-lab">Open</span>
                   <span class="aflow-data" hidden><b>打开</b><span>GitHub 或本地 .md</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#378ADD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M12 12h8"/><path d="M15 18h5"/><path d="M5 6v.01"/><path d="M8 12v.01"/><path d="M11 18v.01"/></svg></i></span>
                   <span class="aflow-lab">Read</span>
                   <span class="aflow-data" hidden><b>结构化阅读</b><span>大纲、折叠、搜索、代码、表格</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#1D9E75"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M12.5 5.5l4 4"/><path d="M4.5 13.5l4 4"/><path d="M21 15v4h-8l4 -4z"/></svg></i></span>
                   <span class="aflow-lab">Judge</span>
                   <span class="aflow-data" hidden><b>判断与标注</b><span>需澄清、存疑、重要、已确认</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#7F77DD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2"/><path d="M12 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></i></span>
                   <span class="aflow-lab">Anchor</span>
                   <span class="aflow-data" hidden><b>保持锚定</b><span>标注随源文件变更而存活</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#EF9F27"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg></i></span>
                   <span class="aflow-lab">Deliver</span>
                   <span class="aflow-data" hidden><b>交付</b><span>为下一位读者选择输出格式</span></span>
                 </button>
@@ -212,23 +271,65 @@
               </svg>
               <div class="aflow-outs">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></i></span>
                   <span class="aflow-lab">HTML</span>
                   <span class="aflow-data" hidden><b>HTML · 给人看</b><span>分享标注后的阅读成果。</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M7 15v-6l2 2l2 -2v6"/><path d="M14 13l2 2l2 -2m-2 2v-6"/></svg></i></span>
                   <span class="aflow-lab">MD</span>
                   <span class="aflow-data" hidden><b>评审 Markdown · 给 Obsidian</b><span>保存带评审 callout 的新 .md 副本。</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></i></span>
                   <span class="aflow-lab">JSON</span>
                   <span class="aflow-data" hidden><b>工单 JSON · 给 AI</b><span>将判断转化为可执行指令。</span></span>
                 </button>
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="home-usecases" aria-labelledby="home-usecases-title">
+        <div class="section-heading">
+          <p class="section-label">典型工作流</p>
+          <h2 id="home-usecases-title">选择任务，沿着审阅路径完成工作。</h2>
+          <p class="section-subtitle">每个工作流都连接真实输入、合适的审阅动作、关注重点和最佳交付产物。</p>
+        </div>
+        <div class="home-usecases-grid">
+          <article class="usecase-card">
+            <h3>产品经理审阅 AI 生成的产品规格</h3>
+            <p>把模糊或可疑内容转化为可执行的修订说明。</p>
+            <span class="usecase-outcome">Ticket JSON</span>
+          </article>
+          <article class="usecase-card">
+            <h3>工程师审阅技术实现方案</h3>
+            <p>把架构风险和修正意见绑定到准确原文。</p>
+            <span class="usecase-outcome">Ticket JSON + HTML</span>
+          </article>
+          <article class="usecase-card">
+            <h3>知识工作者构建 Obsidian 知识库</h3>
+            <p>保留个人判断，同时不改动原始文档。</p>
+            <span class="usecase-outcome">面向 Obsidian 的 Reviewed Markdown</span>
+          </article>
+          <article class="usecase-card">
+            <h3>开发者迭代 Agent Skill 或工作流指令</h3>
+            <p>保护已验证规则，同时修正歧义、冲突和缺失的失败处理。</p>
+            <span class="usecase-outcome">Ticket JSON + 下一轮审阅</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-guides-hub" aria-labelledby="home-guides-title">
+        <h2 id="home-guides-title">实用指南与工具对比</h2>
+        <p>围绕本地阅读、AI 计划审阅、Obsidian 导出与 GitHub README 折叠的完整操作方案。</p>
+        <div class="guides-hub-grid">
+          <a class="guides-hub-card" href="markdown-viewer-online"><strong>纯本地在线 Markdown 阅读器</strong><span>浏览器直接打开 .md 文件，绝不上传服务器。</span></a>
+          <a class="guides-hub-card" href="review-ai-markdown"><strong>如何审阅 AI 生成的长 Markdown</strong><span>用 4 种评审类型 + Ticket JSON 闭环精准返工。</span></a>
+          <a class="guides-hub-card" href="obsidian-reviewed-markdown"><strong>导出 Obsidian 审阅副本</strong><span>不改原文，生成原生 Callouts 与属性标签。</span></a>
+          <a class="guides-hub-card" href="github-markdown-folding"><strong>GitHub Markdown 折叠指南</strong><span>details 写法示例与不改原文 H2 折叠阅读。</span></a>
+          <a class="guides-hub-card" href="compare"><strong>wowMD 对比 Plannotator 与 Obsidian</strong><span>横向能力对比，以及什么时候不该用 wowMD。</span></a>
         </div>
       </section>
 
@@ -239,7 +340,7 @@
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD 收费吗？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Beta 期间免费。Chrome 扩展免费，wowMD Pro 在 Beta 期间也免费。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">我的 Markdown 会被上传到服务器吗？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">不会。本地文件在你的浏览器中处理，批注存储在浏览器站点数据中，导出只在你主动操作时发生。wowMD 从不修改或上传原文件。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Chrome 扩展和 wowMD Pro 有什么区别？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">扩展把公开的 GitHub Markdown 页面变成结构化阅读器，提供大纲、折叠、代码和表格支持。wowMD Pro 是面向本地 Markdown 文件的完整审阅工作区：类型化批注、笔记、跨版本锚定、Overall Review Map 和四种导出格式。</p></div></div>
-          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD Pro 可以导出什么？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">四种面向不同读者的输出：给人看的离线 HTML、给 Obsidian 的审阅版 Markdown、用于批注备份和重新导入的 Backup JSON，以及作为结构化工单交给 AI 工具或编辑的 Ticket JSON。</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></div></div>
+          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD Pro 可以导出什么？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">四种面向不同读者的输出：给人看的离线 HTML、给 Obsidian 的审阅版 Markdown、用于批注备份和重新导入的 Backup JSON，以及作为结构化工单交给 AI 工具或编辑的 Ticket JSON。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD 使用 AI 吗？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">wowMD 不会对你的文档运行 AI 分析。AI 是可选且外部的：你可以导出 Ticket JSON，自己决定是否交给 AI 工具执行修改。</p></div></div>
         </div>
       </section>
@@ -291,7 +392,7 @@
         });
       })();
     </script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>
 

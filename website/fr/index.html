@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>wowMD - Une couche de relecture vivante pour votre Markdown</title>
+    <title>wowMD - Lecteur Markdown local et espace de revue</title>
     <meta name="description" content="Lisez de longs Markdown avec structure, jugez l'essentiel avec quatre types de relecture, gardez les annotations vivantes d'une version à l'autre, puis exportez en HTML pour les humains ou en ticket pour une IA.">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#1e1e1c">
@@ -20,15 +20,17 @@
     <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="wowMD">
-    <meta property="og:title" content="wowMD - Une couche de relecture vivante pour votre Markdown">
+    <meta property="og:title" content="wowMD - Lecteur Markdown local et espace de revue">
     <meta property="og:description" content="Lisez de longs Markdown avec structure, jugez l'essentiel avec quatre types de relecture, gardez les annotations vivantes d'une version à l'autre, puis exportez en HTML pour les humains ou en ticket pour une IA.">
     <meta property="og:url" content="https://wowmd.app/fr/">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Espace de travail wowMD avec annotations typées">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="wowMD - Une couche de relecture vivante pour votre Markdown">
+    <meta name="twitter:title" content="wowMD - Lecteur Markdown local et espace de revue">
     <meta name="twitter:description" content="Lisez de longs Markdown avec structure, jugez l'essentiel avec quatre types de relecture, gardez les annotations vivantes d'une version à l'autre, puis exportez en HTML pour les humains ou en ticket pour une IA.">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,9 +61,9 @@
             "name": "wowMD Chrome Extension",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome",
-            "url": "https://wowmd.app/extension",
+            "url": "https://wowmd.app/fr/extension",
             "isAccessibleForFree": true,
-            "description": "Lisez de longs Markdown avec structure, jugez l'essentiel avec quatre types de relecture, gardez les annotations vivantes d'une version à l'autre, puis exportez en HTML pour les humains ou en ticket pour une IA.",
+            "description": "Une extension Chrome qui rend les longues pages GitHub Markdown plus faciles à naviguer, parcourir et lire. Ouvrir et lire uniquement ; les annotations et l'export se font dans wowMD Pro.",
             "featureList": ["GitHub Markdown reader", "Outline navigation", "Section folding", "Code highlighting", "Table scrolling"]
           },
           {
@@ -70,16 +72,69 @@
             "name": "wowMD Pro",
             "applicationCategory": "WebApplication",
             "operatingSystem": "Modern browser",
-            "url": "https://wowmd.app/app/",
+            "url": "https://wowmd.app/fr/pro",
+            "sameAs": "https://wowmd.app/app/",
             "isAccessibleForFree": true,
-            "description": "Lisez de longs Markdown avec structure, jugez l'essentiel avec quatre types de relecture, gardez les annotations vivantes d'une version à l'autre, puis exportez en HTML pour les humains ou en ticket pour une IA.",
-            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Understanding Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+            "description": "Lisez du Markdown avec structure, jugez avec quatre types de relecture, et livrez du HTML, du Markdown révisé prêt pour Obsidian, un Backup JSON ou un Ticket JSON comme ordre de travail pour l'IA. Local avant tout et non destructif.",
+            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Overall Review Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Qu'est-ce que wowMD ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD est une couche de révision locale pour les longs documents Markdown. Vous lisez avec structure, jugez les passages avec quatre types de révision, les annotations restent ancrées quand le fichier change, puis vous exportez le résultat pour des personnes, Obsidian, une sauvegarde ou une IA — sans modifier le fichier original."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD est-il gratuit ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Oui, pendant la bêta. L'extension Chrome est gratuite, et wowMD Pro est gratuit pendant la bêta."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mon Markdown est-il envoyé sur un serveur ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. Les fichiers locaux sont traités dans votre navigateur, les annotations sont stockées dans les données de site du navigateur, et les exports n'ont lieu que lorsque vous les lancez. wowMD ne modifie ni ne téléverse jamais le fichier original."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quelle est la différence entre l'extension Chrome et wowMD Pro ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "L'extension transforme les pages Markdown publiques de GitHub en un lecteur structuré avec plan, pliage, code et tableaux. wowMD Pro est l'espace de révision complet pour les fichiers Markdown locaux : annotations typées, notes, ancrage entre versions, Overall Review Map et quatre formats d'export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Que peut exporter wowMD Pro ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Quatre sorties selon le lecteur : HTML hors ligne pour les personnes, Markdown révisé pour Obsidian, Backup JSON pour sauvegarder et réimporter les annotations, et Ticket JSON comme ordre de travail structuré pour un outil IA ou un éditeur."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD utilise-t-il l'IA ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD n'exécute aucune analyse IA sur vos documents. L'IA est optionnelle et externe : vous pouvez exporter un Ticket JSON et décider vous-même de le confier à un outil IA pour révision."
+                }
+              }
+            ]
           }
         ]
       }
     </script>
-    <link rel="stylesheet" href="../assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 landing-v2">
     <header class="site-header v2-header">
@@ -121,6 +176,10 @@
       <section class="home-hero home-flow-hero" aria-labelledby="landing-title">
         <h1 id="landing-title"><span>Relisez le Markdown. </span><span class="home-hero-title-accent">Ne touchez jamais</span><span> à l'original.</span></h1>
         <p class="home-hero-sub">Plus qu'un lecteur, pas un éditeur. Marquez ce qui compte, gardez les annotations ancrées quand les fichiers changent, puis livrez des sorties propres pour les humains, l'IA ou Obsidian.</p>
+        <div class="home-hero-actions">
+          <a class="button button-primary" href="../app/">Ouvrir wowMD Pro</a>
+          <a class="button button-secondary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">Ajouter à Chrome</a>
+        </div>
         <div class="hero-badges home-hero-badges" aria-label="Privacy facts">
           <span>Local-first</span>
           <span>Votre Markdown n'est jamais téléversé</span>
@@ -130,7 +189,7 @@
       <section class="home-flow" aria-label="Markdown paths into wowMD">
         <div class="home-flow-row home-flow-row-github">
           <div class="flow-source-card">
-            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <i class="ti ti-brand-github" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></i>
             <strong>GitHub MDs</strong>
             <span>README et Markdown de dépôt que vous lisez déjà dans le navigateur.</span>
           </div>
@@ -141,13 +200,13 @@
             <div class="flow-stage-media">
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>github.com</strong></div>
-                <img src="../assets/shots/ext1.png" alt="GitHub Markdown source page" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext1.webp" alt="GitHub Markdown source page" width="1886" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>Markdown GitHub natif</figcaption>
               </figure>
-              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"></i>
+              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></i>
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD reader</strong></div>
-                <img src="../assets/shots/ext2.png" alt="wowMD extension reader view" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext2.webp" alt="wowMD extension reader view" width="1903" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>Vue de lecture structurée</figcaption>
               </figure>
             </div>
@@ -155,13 +214,13 @@
         </div>
 
         <div class="flow-down">
-          <i class="ti ti-arrow-down"></i>
+          <i class="ti ti-arrow-down" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></svg></i>
           <span>Continuer dans wowMD Pro</span>
         </div>
 
         <div class="home-flow-row home-flow-row-local">
           <div class="flow-source-card">
-            <i class="ti ti-database" aria-hidden="true"></i>
+            <i class="ti ti-database" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg></i>
             <strong>Local MDs</strong>
             <span>Brouillons, spécifications, docs et exports gardés sur votre machine.</span>
           </div>
@@ -175,31 +234,31 @@
               <span class="aflow-tip" id="aflow-tip" hidden></span>
               <div class="aflow-row">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2"/></svg></i></span>
                   <span class="aflow-lab">Open</span>
                   <span class="aflow-data" hidden><b>Ouvrir</b><span>GitHub ou .md local</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#378ADD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M12 12h8"/><path d="M15 18h5"/><path d="M5 6v.01"/><path d="M8 12v.01"/><path d="M11 18v.01"/></svg></i></span>
                   <span class="aflow-lab">Read</span>
                   <span class="aflow-data" hidden><b>Lire avec structure</b><span>Plan, pliage, recherche, code, tableaux</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#1D9E75"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M12.5 5.5l4 4"/><path d="M4.5 13.5l4 4"/><path d="M21 15v4h-8l4 -4z"/></svg></i></span>
                   <span class="aflow-lab">Judge</span>
                   <span class="aflow-data" hidden><b>Juger et annoter</b><span>À clarifier, Contesté, Important, Confirmé</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#7F77DD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2"/><path d="M12 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></i></span>
                   <span class="aflow-lab">Anchor</span>
                   <span class="aflow-data" hidden><b>Rester ancré</b><span>Les marques survivent aux changements de source</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#EF9F27"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg></i></span>
                   <span class="aflow-lab">Deliver</span>
                   <span class="aflow-data" hidden><b>Livrer</b><span>Choisissez la sortie pour le prochain lecteur</span></span>
                 </button>
@@ -212,22 +271,52 @@
               </svg>
               <div class="aflow-outs">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></i></span>
                   <span class="aflow-lab">HTML</span>
                   <span class="aflow-data" hidden><b>HTML · pour les humains</b><span>Partagez une lecture annotée.</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M7 15v-6l2 2l2 -2v6"/><path d="M14 13l2 2l2 -2m-2 2v-6"/></svg></i></span>
                   <span class="aflow-lab">MD</span>
                   <span class="aflow-data" hidden><b>Markdown relu · pour Obsidian</b><span>Enregistrez une nouvelle copie .md avec des callouts de relecture.</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></i></span>
                   <span class="aflow-lab">JSON</span>
                   <span class="aflow-data" hidden><b>Ticket JSON · pour l'IA</b><span>Transformez vos jugements en instructions.</span></span>
                 </button>
               </div>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-usecases" aria-labelledby="home-usecases-title">
+        <div class="section-heading">
+          <p class="section-label">Flux typiques</p>
+          <h2 id="home-usecases-title">Choisissez la tâche. Suivez le parcours de relecture.</h2>
+          <p class="section-subtitle">Chaque flux relie une source réelle, les bonnes actions de relecture, les points d’attention et le meilleur livrable.</p>
+        </div>
+        <div class="home-usecases-grid">
+          <article class="usecase-card">
+            <h3>Chef de produit relisant une spécification écrite par IA</h3>
+            <p>Transformer les passages vagues ou discutables en consignes de révision exécutables.</p>
+            <span class="usecase-outcome">Ticket JSON</span>
+          </article>
+          <article class="usecase-card">
+            <h3>Ingénieur relisant un plan d’implémentation technique</h3>
+            <p>Relier risques d’architecture et corrections aux passages sources exacts.</p>
+            <span class="usecase-outcome">Ticket JSON + HTML</span>
+          </article>
+          <article class="usecase-card">
+            <h3>Professionnel construisant une base de connaissances Obsidian</h3>
+            <p>Préserver ses jugements sans modifier le document source.</p>
+            <span class="usecase-outcome">Reviewed Markdown pour Obsidian</span>
+          </article>
+          <article class="usecase-card">
+            <h3>Développeur améliorant un Agent Skill ou une instruction de workflow</h3>
+            <p>Protéger les règles validées tout en corrigeant ambiguïtés, conflits et gestion d’échec manquante.</p>
+            <span class="usecase-outcome">Ticket JSON + nouvelle passe de relecture</span>
           </article>
         </div>
       </section>
@@ -239,7 +328,7 @@
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD est-il gratuit ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Oui, pendant la bêta. L'extension Chrome est gratuite, et wowMD Pro est gratuit pendant la bêta.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Mon Markdown est-il envoyé sur un serveur ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Non. Les fichiers locaux sont traités dans votre navigateur, les annotations sont stockées dans les données de site du navigateur, et les exports n'ont lieu que lorsque vous les lancez. wowMD ne modifie ni ne téléverse jamais le fichier original.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Quelle est la différence entre l'extension Chrome et wowMD Pro ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">L'extension transforme les pages Markdown publiques de GitHub en un lecteur structuré avec plan, pliage, code et tableaux. wowMD Pro est l'espace de révision complet pour les fichiers Markdown locaux : annotations typées, notes, ancrage entre versions, Overall Review Map et quatre formats d'export.</p></div></div>
-          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Que peut exporter wowMD Pro ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Quatre sorties selon le lecteur : HTML hors ligne pour les personnes, Markdown révisé pour Obsidian, Backup JSON pour sauvegarder et réimporter les annotations, et Ticket JSON comme ordre de travail structuré pour un outil IA ou un éditeur.</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></div></div>
+          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Que peut exporter wowMD Pro ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Quatre sorties selon le lecteur : HTML hors ligne pour les personnes, Markdown révisé pour Obsidian, Backup JSON pour sauvegarder et réimporter les annotations, et Ticket JSON comme ordre de travail structuré pour un outil IA ou un éditeur.</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD utilise-t-il l'IA ?</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">wowMD n'exécute aucune analyse IA sur vos documents. L'IA est optionnelle et externe : vous pouvez exporter un Ticket JSON et décider vous-même de le confier à un outil IA pour révision.</p></div></div>
         </div>
       </section>
@@ -252,7 +341,7 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="privacy">Confidentialité</a>
         <a href="terms">Conditions</a>
-        <a class="support-link" href="../support">Support</a>
+        <a class="support-link" href="support">Support</a>
         <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </footer>
@@ -291,7 +380,7 @@
         });
       })();
     </script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>
 

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>不改原文标注 Markdown 并导出 Obsidian Callouts 审阅副本 | wowMD</title>
+    <meta name="description" content="在浏览器本地阅读和标注长 Markdown，保持源文件完全不变，一键导出带 Obsidian 原生 Callouts、标签与 Frontmatter 属性的全新 .md 审阅副本。">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/zh/obsidian-reviewed-markdown">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/obsidian-reviewed-markdown">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/obsidian-reviewed-markdown">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/obsidian-reviewed-markdown">
+    <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="不破坏原文件：为长 Markdown 做批注并导出 Obsidian 审阅副本">
+    <meta property="og:description" content="在浏览器本地阅读和标注长 Markdown，保持源文件完全不变，一键导出带 Obsidian 原生 Callouts、标签与 Frontmatter 属性的全新 .md 审阅副本。">
+    <meta property="og:url" content="https://wowmd.app/zh/obsidian-reviewed-markdown">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="wowMD Pro 导出适配 Obsidian 的已审阅 Markdown 副本">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="不破坏原文件：为长 Markdown 做批注并导出 Obsidian 审阅副本">
+    <meta name="twitter:description" content="在浏览器本地阅读和标注长 Markdown，保持源文件完全不变，一键导出带 Obsidian 原生 Callouts、标签与 Frontmatter 属性的全新 .md 审阅副本。">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "不破坏原文件：为长 Markdown 做批注并导出 Obsidian 审阅副本",
+            "description": "在浏览器本地阅读和标注长 Markdown，保持源文件完全不变，一键导出带 Obsidian 原生 Callouts、标签与 Frontmatter 属性的全新 .md 审阅副本。",
+            "mainEntityOfPage": "https://wowmd.app/zh/obsidian-reviewed-markdown",
+            "url": "https://wowmd.app/zh/obsidian-reviewed-markdown",
+            "inLanguage": "zh",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/zh/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "wowMD Pro",
+                "item": "https://wowmd.app/zh/pro"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Obsidian 审阅副本导出",
+                "item": "https://wowmd.app/zh/obsidian-reviewed-markdown"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "在 Obsidian 里查看 wowMD 导出的审阅副本需要装插件吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不需要。导出的文件采用 Obsidian 原生支持的 Callout 语法、标准标签与 YAML Frontmatter 属性，开箱即用。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "保存审阅副本会覆盖我原来的 Markdown 文件吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不会。wowMD 严格遵循非破坏性原则，永远生成一个新的 .md 文件，绝不回写原文件。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD 是要替代 Obsidian 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不是。Obsidian 负责长期知识库管理与写作；wowMD 负责在入库前对长 Markdown 进行结构化精读与类型化审阅。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="../assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">跳到正文</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD 首页"><img src="../assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-pro" href="../app/">打开应用</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome 扩展</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>语言：</span><a href="../obsidian-reviewed-markdown" hreflang="en">English</a><strong>简体中文</strong></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">首页</a><span aria-hidden="true"> / </span><a href="pro">wowMD Pro</a></nav>
+          <h1>不破坏原文件：为长 Markdown 做批注并导出 Obsidian 审阅副本</h1>
+          <p class="guide-lead">把长篇研究报告、开源文档或 AI 整理的资料放进 Obsidian 知识库时，直接在原文里改字很容易混淆“原作者写了什么”和“我自己的判断”。wowMD 帮你把审阅层独立出来，再输出干净的 Obsidian 审阅副本。</p>
+          <p class="guide-byline">wowMD 编辑部 · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="简明结论">
+          <p class="guide-answer-label">简明结论</p>
+          <p>在 wowMD Pro 中打开本地 Markdown 后，你可以用四种语义类型（待澄清、有争议、重要、已确认）做划词批注，然后一键导出全新的「已审阅 Markdown（Reviewed Markdown）」文件——自动生成 Obsidian 原生可读的段落级 Callouts、wowMD 标签和 Frontmatter 属性，且绝不覆盖原文件、无需安装任何 Obsidian 第三方插件。</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="本文目录">
+          <a href="#why">为什么把“审阅层”和 Obsidian 原文件分开更好</a>
+          <a href="#output">导出的 Obsidian 审阅副本包含哪些内容</a>
+          <a href="#steps">4 步把审阅结果沉淀到 Obsidian 知识库</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+
+        <section id="why">
+          <h2>为什么要做“非破坏性审阅”再入库 Obsidian？</h2>
+          <p>Obsidian 是顶级的双链知识库与写作工具，但当你精读一份 4,000 字的外部文档或技术方案时，边读边改原文件会让原文与批注混在一起，日后回看既难溯源也不敢直接引用。</p>
+          <p>wowMD 充当 Obsidian 之前的<strong>专用审阅层</strong>：你先结构化精读、记录四种类型化判断、用总体审阅地图核对重点，最后只把清晰的审阅副本放进 Vault。</p>
+        </section>
+
+        <section id="output">
+          <h2>Obsidian 审阅副本（Reviewed Markdown）包含什么？</h2>
+          <ul>
+            <li><strong>绝不改动源文件：</strong>始终生成一份新的 <code>.md</code> 副本，原文件字节级不变。</li>
+            <li><strong>原生 Obsidian Callouts：</strong>四种评审类型的标注与笔记自动转换为 Obsidian 原生 Callout 区块，无需安装额外社区插件即可优雅渲染。</li>
+            <li><strong>内置审阅标签与属性：</strong>自动写入 Frontmatter 属性与 wowMD 标签，方便在 Obsidian 搜索、Dataview 或属性视图中快速聚合筛选。</li>
+            <li><strong>零黑盒改写：</strong>导出过程不会擅自应用替换建议，也不会调用 AI 改写你的文本。</li>
+          </ul>
+          <figure>
+            <img src="../assets/shots/export.webp" width="2560" height="1640" loading="lazy" decoding="async" alt="wowMD Pro 导出工作区，支持 HTML、Obsidian 已审阅 Markdown、备份 JSON 与 Ticket JSON">
+            <figcaption>在 wowMD Pro 导出工作区按目标读者选择输出：给 Obsidian 选已审阅 Markdown，给人看选离线 HTML，给 AI 选 Ticket JSON。</figcaption>
+          </figure>
+        </section>
+
+        <section id="steps">
+          <h2>4 步完成从本地 Markdown 到 Obsidian 知识库</h2>
+          <ol class="guide-steps">
+            <li><strong>在 <a href="../app/">wowMD Pro</a> 打开本地 <code>.md</code> 文件</strong>（或从 Chrome 扩展把公开 GitHub README 带入 Pro）。</li>
+            <li><strong>划选关键段落并打上语义标记：</strong>核心观点标「重要」、疑问标「待澄清」、存疑论断标「有争议」、已验证结论标「已确认」。</li>
+            <li><strong>保存审阅副本 / 导出已审阅 Markdown。</strong>立即获得一份带 Callouts 与审阅属性的独立 <code>.md</code> 文件。</li>
+            <li><strong>将新副本移入 Obsidian Vault。</strong>在 Obsidian 阅读模式与实时预览中直接呈现清晰标注与可检索标签。</li>
+          </ol>
+        </section>
+
+        <section id="faq">
+          <h2>常见问题</h2>
+          <div class="guide-faq-item">
+            <h3>在 Obsidian 里查看 wowMD 导出的审阅副本需要装插件吗？</h3>
+            <p>不需要。导出的文件采用 Obsidian 原生支持的 Callout 语法、标准标签与 YAML Frontmatter 属性，开箱即用。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>保存审阅副本会覆盖我原来的 Markdown 文件吗？</h3>
+            <p>不会。wowMD 严格遵循非破坏性原则，永远生成一个新的 .md 文件，绝不回写原文件。</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>wowMD 是要替代 Obsidian 吗？</h3>
+            <p>不是。Obsidian 负责长期知识库管理与写作；wowMD 负责在入库前对长 Markdown 进行结构化精读与类型化审阅。</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">为你的 Obsidian 知识库审阅下一份长文档</h2>
+          <p>无需安装与注册，直接在浏览器本地打开 .md 文件，体验非破坏性标注与 Obsidian 副本导出。</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="../app/">打开 wowMD Pro 应用</a>
+            <a class="button button-secondary" href="compare">对比 wowMD 与 Obsidian</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">相关指南与对比</h2>
+          <div class="guide-related-list">
+            <a href="compare">wowMD 对比 Plannotator / Obsidian / GitHub PR</a>
+            <a href="markdown-viewer-online">纯本地在线 Markdown 阅读器（零上传）</a>
+            <a href="review-ai-markdown">如何高效审阅 AI 生成的 Markdown</a>
+            <a href="pro">探索 wowMD Pro 完整功能</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">返回 wowMD 中文首页</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="../assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="页脚">
+        <a href="privacy">隐私政策</a>
+        <a href="terms">服务条款</a>
+        <a class="support-link" href="support">支持与反馈</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="../script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

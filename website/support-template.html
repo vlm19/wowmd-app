@@ -22,25 +22,30 @@
     <meta property="og:title" data-i18n-content="support.ogTitle" content="wowMD Support - Guide and feedback">
     <meta property="og:description" data-i18n-content="support.ogDescription" content="Learn typed review, re-anchoring, Obsidian-ready reviewed Markdown, Ticket JSON, reader controls, export, settings, and troubleshooting.">
     <meta property="og:url" content="{{canonicalUrl}}">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/map.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ogImageAlt}}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" data-i18n-content="support.twitterTitle" content="wowMD Support - Guide and feedback">
     <meta name="twitter:description" data-i18n-content="support.twitterDescription" content="Typed review, cross-version survival, reviewed Markdown for Obsidian, and Ticket JSON explained.">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/map.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "{{metaTitle}}",
-        "description": "{{jsonDescription}}",
-        "url": "{{canonicalUrl}}",
-        "inLanguage": "{{lang}}",
-        "isPartOf": { "@id": "https://wowmd.app/#website" }
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "name": "{{metaTitle}}",
+            "description": "{{jsonDescription}}",
+            "url": "{{canonicalUrl}}",
+            "inLanguage": "{{lang}}",
+            "isPartOf": { "@id": "https://wowmd.app/#website" }
+          }{{faqGraphEntry}}
+        ]
       }
     </script>
-    <link rel="stylesheet" href="{{base}}assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="{{base}}styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="{{base}}styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 support-v2">
     <header class="site-header v2-header">
@@ -112,7 +117,7 @@
             <p data-i18n="support.openSafety"><strong>Source-safe review</strong> happens in the browser and never writes back to the original. Save reviewed copy creates a separate Obsidian-ready .md successor and carries annotations forward.</p>
             <p data-i18n="support.openVersions"><strong>Version history</strong> lets you reopen browser-local successors created from the current document lineage.</p>
           </div>
-          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Version history</strong></div><img src="{{base}}assets/shots/versions.png" alt="Version history explaining reviewed copies and source-safe successors"></figure>
+          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Version history</strong></div><img src="{{base}}assets/shots/versions.webp" alt="Version history explaining reviewed copies and source-safe successors" width="2560" height="2040" loading="lazy" decoding="async"></figure>
         </section>
 
         <section class="doc-section" id="typed-review">
@@ -238,7 +243,7 @@ Ticket JSON:
 
         <section class="doc-section" id="reader">
           <h2 data-i18n="support.readerTitle">Reader</h2>
-          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Reader</strong></div><img src="{{base}}assets/shots/reader.png" alt="wowMD reader with outline, Markdown document, and notes panel"></figure>
+          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Reader</strong></div><img src="{{base}}assets/shots/reader.webp" alt="wowMD reader with outline, Markdown document, and notes panel" width="2560" height="1640" loading="lazy" decoding="async"></figure>
           <div class="reference-list">
             <p data-i18n="support.readerOutline"><strong>Outline</strong> adapts to long heading titles, tracks your scroll position, and jumps to headings.</p>
             <p data-i18n="support.readerFold"><strong>Fold</strong> collapses sections you have already reviewed.</p>
@@ -249,7 +254,7 @@ Ticket JSON:
 
         <section class="doc-section" id="annotate">
           <h2 data-i18n="support.annotateTitle">Annotate</h2>
-          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Annotate</strong></div><img src="{{base}}assets/shots/annotate.png" alt="Typed review highlights and notes panel with ticket export"></figure>
+          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Annotate</strong></div><img src="{{base}}assets/shots/annotate.webp" alt="Typed review highlights and notes panel with ticket export" width="2560" height="1640" loading="lazy" decoding="async"></figure>
           <div class="reference-list">
             <p data-i18n="support.annotateToolbar"><strong>Selection toolbar</strong> appears after text selection so you can choose a review type.</p>
             <p data-i18n="support.annotateNotes"><strong>Notes</strong> stay linked to the passage and can include a suggested replacement without changing the source.</p>
@@ -260,12 +265,12 @@ Ticket JSON:
         <section class="doc-section" id="map">
           <h2 data-i18n="support.mapTitle">Overall Review Map</h2>
           <p data-i18n="support.mapBody">See section coverage, review confidence, risk focus, typed annotation distribution, and the sections that need attention next.</p>
-          <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Overall Review Map</strong></div><img src="{{base}}assets/shots/map.png" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention"></figure>
+          <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Overall Review Map</strong></div><img src="{{base}}assets/shots/map.webp" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         </section>
 
         <section class="doc-section" id="export">
           <h2 data-i18n="support.exportTitle">Export</h2>
-          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Export</strong></div><img src="{{base}}assets/shots/export.png" alt="Export workspace with HTML preview and include options"></figure>
+          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Export</strong></div><img src="{{base}}assets/shots/export.webp" alt="Export workspace with HTML preview and include options" width="2560" height="1640" loading="lazy" decoding="async"></figure>
           <div class="reference-list">
             <p data-i18n="support.exportHtml"><strong>HTML export</strong> is for people: one offline-readable file with structure, highlights, and notes.</p>
             <p data-i18n="support.exportObsidian"><strong>Reviewed Markdown</strong> is for Obsidian: a new .md copy with review callouts, tags, and properties. It does not edit the original or apply suggested replacements.</p>
@@ -276,7 +281,7 @@ Ticket JSON:
 
         <section class="doc-section" id="settings">
           <h2 data-i18n="support.settingsTitle">Settings</h2>
-          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Settings</strong></div><img src="{{base}}assets/shots/settings.png" alt="Settings panel with notes panel and annotation display preferences"></figure>
+          <figure class="shot-frame support-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>Settings</strong></div><img src="{{base}}assets/shots/settings.webp" alt="Settings panel with notes panel and annotation display preferences" width="2560" height="1640" loading="lazy" decoding="async"></figure>
           <div class="reference-list">
             <p data-i18n="support.settingsTheme">Choose whether the Notes panel slides out on demand or stays visible as a sidebar.</p>
             <p data-i18n="support.settingsExport">Choose light highlights or underline plus margin notes for annotation display.</p>

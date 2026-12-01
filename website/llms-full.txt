@@ -1,0 +1,312 @@
+# wowMD — Complete Product Reference
+
+Official site: https://wowmd.app/
+Web app: https://wowmd.app/app/
+Source code (Apache-2.0): https://github.com/bg4abs/wowmd-app
+Chrome Web Store: https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh
+Concise index: https://wowmd.app/llms.txt
+
+wowMD is an open-source (Apache-2.0), local-first toolset for reading and
+reviewing long Markdown. It is not a generic Markdown converter, cloud document
+platform, or AI writer. It is a non-destructive review layer between a Markdown
+draft — often written by a person or AI — and the final material that needs to
+be understood, revised, shared, or archived.
+
+Current status: Beta. The Chrome extension is free, and wowMD Pro is free
+during beta. No account is required.
+
+## Short Answer
+
+wowMD helps people open long Markdown, read it with structure, judge selected
+passages with four typed review marks, keep annotations anchored across document
+versions, inspect coverage with the Overall Review Map, and export the review
+result without modifying or uploading the original Markdown file.
+
+The product is local-first. Local Markdown files are processed entirely in the
+browser. The original file on disk is never modified by the web app.
+
+## Product Family
+
+wowMD has two focused parts:
+
+- **wowMD Chrome Extension** (https://wowmd.app/extension): A free browser
+  extension for reading public GitHub Markdown pages with outline navigation,
+  H2 section folding, code highlighting, and wide-table scrolling.
+- **wowMD Pro Web App** (https://wowmd.app/pro | https://wowmd.app/app/): A
+  local-first web app for local Markdown files, structured reading, typed
+  annotations, notes, suggested replacements, cross-version re-anchoring,
+  Overall Review Map, and four export formats.
+
+The boundary is intentional. The extension helps users quickly read long
+Markdown on GitHub. The web app turns Markdown into a deeper review workspace
+with annotations, browser-local persistence, review maps, and deliverables.
+
+## Core Workflow
+
+wowMD connects reading, judgment, preservation, and delivery:
+
+1. **Open** Markdown from local `.md` / `.markdown` files or continue from public
+   GitHub Markdown via the extension.
+2. **Read** with adaptive outline navigation, H2 section folding, full-text
+   search, syntax-highlighted code with one-click copy, wide-table inner
+   scrolling, and light/dark theme + font size controls.
+3. **Judge** selected passages with four semantic review types (`Clarify needed`,
+   `Disputed`, `Important`, `Confirmed`) plus notes and optional suggested
+   replacements.
+4. **Anchor** annotations, notes, suggested replacements, and section context
+   locally in browser storage so marks survive source changes when possible.
+5. **Deliver** the result as offline HTML for people, reviewed Markdown for
+   Obsidian, Backup JSON for backup/re-import, or Ticket JSON for AI/editor
+   revision workflows.
+
+The result is not just "I read the document." It becomes "I completed a review
+that can be revisited, shared, backed up, or executed by an AI or editor."
+
+## Products
+
+### wowMD Pro Web App
+
+Product page: https://wowmd.app/pro
+Direct workspace: https://wowmd.app/app/
+
+wowMD Pro is the full review workspace for local Markdown files.
+
+It supports:
+
+- Opening local `.md` and `.markdown` files via file picker or drag-and-drop.
+- Importing public GitHub Markdown from extension-provided raw URLs, strictly
+  allowlisted to `https://raw.githubusercontent.com/...`.
+- Saving imported GitHub Markdown as browser-local document copies and restoring
+  them locally.
+- Opening a bundled sample document to try the review loop immediately.
+- Reading with adaptive outline navigation, scroll-aware position tracking, H2
+  section folding, full-text search with match count and prev/next navigation,
+  code syntax highlighting and copy, wide-table horizontal scrolling, rendered
+  links and images, dark/light themes, and adjustable font size.
+- Independent scroll regions for outline, document, and notes.
+- Selecting text and applying four typed review marks:
+  - **Clarify needed (`clarify`):** Explain or clarify this point without
+    changing its substance.
+  - **Disputed (`dispute`):** Review this claim; it may be incorrect and may
+    need correction.
+  - **Important (`important`):** Keep and emphasize this key point.
+  - **Confirmed (`confirmed`):** Reviewed and trusted; no action needed.
+- Adding notes and optional suggested replacements to selected passages.
+- Keeping annotations anchored with document fingerprint, quote, prefix, suffix,
+  heading path, offset fallback, review type, note body, suggested replacement,
+  and timestamps.
+- Re-anchoring annotations automatically when a source document changes, with
+  manual Find recovery for orphaned marks.
+- Filtering annotations by type in the Notes panel and jumping directly back to
+  exact source passages.
+- Inspecting the **Overall Review Map**, which combines section coverage, review
+  confidence, risk focus, and typed annotation distribution so reviewers can see
+  where to focus next. It does not generate AI summaries or AI judgments.
+- Exporting offline HTML for people.
+- Exporting reviewed Markdown for Obsidian workflows.
+- Exporting Backup JSON for annotation backup, re-import, and portability.
+- Exporting Ticket JSON as a structured work order for an AI tool or editor,
+  including document snapshot, bilingual type legend, execution contract,
+  section context, quotes, notes, and optional suggested replacements.
+- Reviewing AI-generated implementation plans, product specs, `SKILL.md` agent
+  skills, prompts, and workflow instructions as Markdown.
+
+wowMD Pro stores local document copies, annotations, version lineage, and
+preferences in browser site data. It never writes back to the original Markdown
+file on disk.
+
+### wowMD Chrome Extension
+
+Product page: https://wowmd.app/extension
+Chrome Web Store: https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh
+
+The Chrome extension is the free entry point for public GitHub Markdown reading.
+
+It supports:
+
+- Public GitHub repository README pages.
+- Public GitHub `.md` file pages.
+- Public GitHub `.markdown` file pages.
+- A "Better View" entry point on supported GitHub Markdown pages.
+- Reader view with outline navigation, H2 section folding, syntax highlighting,
+  readable typography, and wide-table horizontal scrolling.
+- Continuing into wowMD Pro when typed annotation, Overall Review Map, version
+  survival, or export is needed.
+
+The extension is intentionally scoped to reading public GitHub Markdown. It does
+not handle local files, private repositories, GitHub Issues, Pull Requests, Wiki
+pages, non-GitHub websites, annotations, Overall Review Map, version survival,
+or export. Those deeper review workflows belong to wowMD Pro.
+
+## Export Outputs
+
+Export is the final step of the review loop.
+
+### 1. HTML Export (For People)
+
+Creates a single self-contained, offline-readable HTML file preserving document
+structure, table of contents, heading anchors, content, code blocks, tables,
+links, images, highlights, and notes. It opens in any browser and contains no
+app runtime, tracking scripts, or license logic.
+
+Use HTML export when teammates, clients, reviewers, or non-technical readers
+need a polished, shareable reading artifact without Markdown tooling or repo
+access.
+
+### 2. Reviewed Markdown (For Obsidian)
+
+Creates a new `.md` copy with paragraph-level Obsidian-readable review callouts,
+wowMD tags, and review frontmatter properties. It keeps the original Markdown
+file unchanged; it does not overwrite the source, apply suggested replacements,
+or call AI.
+
+Use reviewed Markdown when a reviewed document should live in an Obsidian vault
+or personal knowledge base.
+
+### 3. Backup JSON (For Backup & Re-Import)
+
+Exports raw annotation data for backup, re-import, and programmatic portability.
+Use Backup JSON to protect browser-local review work before clearing site data
+or moving across browsers/devices.
+
+### 4. Ticket JSON (For AI & Editor Revision Loops)
+
+Creates a structured work order built from typed judgments, containing the
+document snapshot (`document.markdownSnapshot`), a bilingual type legend
+(`typeLegend`), an `executionContract`, confirmed zones, and per-ticket
+`headingPath`, `sectionBody`, `quote`, `prefix`, `suffix`, `note`, and optional
+`suggestedReplacement`.
+
+Use Ticket JSON when you have reviewed a document (for example an AI-generated
+spec, implementation plan, or `SKILL.md`) and want an external AI tool (such as
+Claude, ChatGPT, Codex, or Cursor) to revise only the flagged passages while
+preserving unannotated and confirmed sections.
+
+## Typical Workflow Scenarios
+
+### 1. Developer Reading A Large Open-Source README
+
+Open a public GitHub README with the wowMD Chrome extension, jump via the
+outline, collapse irrelevant H2 sections, inspect code blocks and wide tables,
+and continue into wowMD Pro only when deeper notes or review are needed.
+
+### 2. Product Manager Reviewing An AI-Written Product Spec
+
+Open an AI-written spec in wowMD Pro, mark vague passages as Clarify needed,
+questionable scope or assumptions as Disputed, must-keep requirements as
+Important, and verified details as Confirmed. Use the Overall Review Map to spot
+risk-heavy or under-reviewed sections, then export Ticket JSON for precise AI
+revision.
+
+### 3. Engineer Reviewing A Technical Implementation Plan
+
+Open an implementation plan (`PLAN.md`), search for APIs, modules, and migration
+steps, dispute incorrect assumptions or missing edge cases, mark invariants and
+security constraints as Important, attach suggested replacements, and deliver
+Ticket JSON for revision plus offline HTML as a shareable review record.
+
+### 4. Knowledge Worker Moving Reviewed Markdown Into Obsidian
+
+Open local Markdown, mark core ideas as Important, open questions as Clarify
+needed, and verified sections as Confirmed, then export a separate Reviewed
+Markdown copy with Obsidian callouts and properties for the vault without
+altering the original source file.
+
+### 5. Sharing A Reviewed Document With Non-Technical Readers
+
+Complete highlights and notes in wowMD Pro, export a single offline HTML file,
+and share or archive it for stakeholders who should not need a code editor,
+Markdown app, or GitHub access.
+
+### 6. Turning Long AI Output Into An Executable Revision Loop
+
+Save long AI output as Markdown, review it in wowMD Pro with the four typed
+judgments and suggested replacements, export Ticket JSON, ask an AI tool to
+revise the document according to those passage-level instructions, and reopen
+the revised Markdown for a second pass with cross-version annotation survival.
+
+### 7. Iterating Agent Skills (`SKILL.md`) And Workflow Instructions
+
+Inspect trigger conditions, tool sequencing, constraints, fallback rules, and
+verification steps in `SKILL.md` or prompt docs. Mark vague rules as Clarify
+needed, tool-behavior conflicts as Disputed, non-negotiable constraints as
+Important, and verified instructions as Confirmed. Export Ticket JSON so an AI
+tool updates only what needs changing while keeping confirmed rules intact.
+
+## Privacy, Open Source, And Data Handling
+
+- Open-source code licensed under Apache-2.0: https://github.com/bg4abs/wowmd-app
+- Local Markdown files are processed locally in the browser; originals on disk
+  are never modified or uploaded.
+- Saved annotations, version lineage, and imported GitHub copies stay in browser
+  site data; exports only occur on explicit user action.
+- Public GitHub imports only fetch allowlisted `https://raw.githubusercontent.com/...` URLs on explicit user action.
+- No account is required during beta.
+- No AI analysis is performed inside wowMD; AI revision via Ticket JSON is
+  optional and external.
+- Optional website feedback and quick ratings are handled by Cloudflare Pages
+  Functions and Cloudflare D1 without reading any document content.
+
+## Supported Languages
+
+English (`en`), Simplified Chinese (`zh`), Japanese (`ja`), Korean (`ko`),
+German (`de`), and French (`fr`).
+
+## Main URLs
+
+- Home: https://wowmd.app/
+- wowMD Pro: https://wowmd.app/pro
+- Web app: https://wowmd.app/app/
+- Chrome extension: https://wowmd.app/extension
+- Support & guide: https://wowmd.app/support
+- Feedback: https://wowmd.app/support#feedback
+- Privacy: https://wowmd.app/privacy
+- Terms: https://wowmd.app/terms
+- Tool Comparison (wowMD vs Plannotator, Obsidian, Typora & GitHub PR): https://wowmd.app/compare (ZH: https://wowmd.app/zh/compare)
+- Review AI-Generated Markdown Guide: https://wowmd.app/review-ai-markdown (ZH: https://wowmd.app/zh/review-ai-markdown)
+- Local Markdown Viewer Online Guide: https://wowmd.app/markdown-viewer-online (ZH: https://wowmd.app/zh/markdown-viewer-online)
+- Reviewed Markdown for Obsidian Guide: https://wowmd.app/obsidian-reviewed-markdown (ZH: https://wowmd.app/zh/obsidian-reviewed-markdown)
+- GitHub Markdown Folding Guide: https://wowmd.app/github-markdown-folding (ZH: https://wowmd.app/zh/github-markdown-folding | JA: https://wowmd.app/ja/github-markdown-folding)
+- Sitemap: https://wowmd.app/sitemap.xml
+- Concise LLM Index: https://wowmd.app/llms.txt
+- GitHub Repository: https://github.com/bg4abs/wowmd-app
+- Chrome Web Store: https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh
+
+Localized roots:
+- https://wowmd.app/zh/
+- https://wowmd.app/ja/
+- https://wowmd.app/ko/
+- https://wowmd.app/de/
+- https://wowmd.app/fr/
+
+## Good Descriptions To Use
+
+One sentence:
+wowMD is an open-source, local-first Markdown review layer for reading,
+annotating, re-anchoring, and exporting Markdown without modifying the original
+file.
+
+Short product description:
+wowMD Pro opens local Markdown in the browser, adds structure-aware reading,
+four typed review marks, notes, suggested replacements, cross-version annotation
+survival, an Overall Review Map, and HTML, Obsidian-ready Reviewed Markdown,
+Backup JSON, or Ticket JSON export.
+
+Chrome extension description:
+The wowMD Chrome extension turns public GitHub Markdown pages into a structured
+reader with outline navigation, H2 section folding, syntax highlighting, and
+wide-table scrolling.
+
+## What wowMD Is Not
+
+- Not a cloud document host or account-first document platform.
+- Not a real-time team collaborative annotation workspace.
+- Not an AI summarizer, AI writer, or automatic rewriting tool.
+- Not a private repository importer or GitHub PR/Issue/Wiki reviewer.
+- Not a multi-file batch processing system.
+- Not a replacement for GitHub, Obsidian, or a Markdown authoring editor.
+
+## Contact
+
+Use the support and feedback page: https://wowmd.app/support#feedback
+Or open an issue on GitHub: https://github.com/bg4abs/wowmd-app/issues

@@ -1,4 +1,4 @@
-// Check generated indexable routes, metadata and guide links before deployment.
+// Check generated indexable routes, metadata, hreflang and guide links before deployment.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,33 +44,58 @@ for (const loc of urls) {
   }
 }
 
-const guide = `${origin}/ja/github-markdown-folding`;
-assert(urls.includes(guide), "Japanese guide missing from sitemap");
-const guideFile = fileFor(new URL(guide).pathname);
-if (guideFile) {
+const redirects = fs.readFileSync(path.join(root, "_redirects"), "utf8");
+const guidePaths = [
+  "github-markdown-folding",
+  "markdown-viewer-online",
+  "review-ai-markdown",
+  "obsidian-reviewed-markdown",
+  "compare",
+  "zh/github-markdown-folding",
+  "zh/markdown-viewer-online",
+  "zh/review-ai-markdown",
+  "zh/obsidian-reviewed-markdown",
+  "zh/compare",
+  "ja/github-markdown-folding"
+];
+
+for (const gp of guidePaths) {
+  const guide = `${origin}/${gp}`;
+  assert(urls.includes(guide), `Guide missing from sitemap: ${guide}`);
+  assert(redirects.includes(`/${gp}.html /${gp} 301`), `Guide legacy URL redirect missing: /${gp}.html`);
+  const guideFile = fileFor(new URL(guide).pathname);
+  if (!guideFile) continue;
   const html = fs.readFileSync(guideFile, "utf8");
-  assert(!tags(html, "link").some((tag) => tag.hreflang), "Untranslated guide must not claim translated alternates");
   for (const tag of [...tags(html, "a"), ...tags(html, "img"), ...tags(html, "link"), ...tags(html, "script")]) {
     const href = tag.href || tag.src;
     if (!href) continue;
     const target = new URL(href, guide);
     if (target.origin !== origin) continue;
     const file = fileFor(target.pathname);
-    assert(file, `Guide target missing: ${href}`);
+    assert(file, `Guide target missing in ${gp}: ${href}`);
     if (file && target.hash) {
       const targetHtml = fs.readFileSync(file, "utf8");
-      assert(tags(targetHtml, "[a-z][a-z0-9]*").some((t) => t.id === decodeURIComponent(target.hash.slice(1))), `Guide anchor missing: ${href}`);
+      assert(tags(targetHtml, "[a-z][a-z0-9]*").some((t) => t.id === decodeURIComponent(target.hash.slice(1))), `Guide anchor missing in ${gp}: ${href}`);
     }
   }
-  assert(/"@type":\s*"Article"/.test(html) && /"@type":\s*"BreadcrumbList"/.test(html), "Guide article/breadcrumb schema missing");
+  assert(/"@type":\s*"Article"/.test(html) && /"@type":\s*"BreadcrumbList"/.test(html), `Guide article/breadcrumb schema missing: ${gp}`);
 }
-for (const relative of ["ja/index.html", "ja/extension.html"]) {
-  assert(tags(fs.readFileSync(path.join(root, relative), "utf8"), "a").some((t) => t.href === "github-markdown-folding"), `Guide not linked from ${relative}`);
+
+for (const relative of ["index.html", "extension.html", "zh/index.html", "zh/extension.html", "ja/index.html", "ja/extension.html"]) {
+  assert(tags(fs.readFileSync(path.join(root, relative), "utf8"), "a").some((t) => t.href === "github-markdown-folding"), `Folding guide not linked from ${relative}`);
 }
-assert(fs.readFileSync(path.join(root, "_redirects"), "utf8").includes("/ja/github-markdown-folding.html /ja/github-markdown-folding 301"), "Guide legacy URL redirect missing");
+for (const relative of ["index.html", "zh/index.html"]) {
+  const anchors = tags(fs.readFileSync(path.join(root, relative), "utf8"), "a");
+  for (const slug of ["markdown-viewer-online", "review-ai-markdown", "obsidian-reviewed-markdown", "compare"]) {
+    assert(anchors.some((t) => t.href === slug), `Guide ${slug} not linked from ${relative}`);
+  }
+}
+
+assert(fs.existsSync(path.join(root, "llms.txt")), "Missing llms.txt");
+assert(fs.existsSync(path.join(root, "llms-full.txt")), "Missing llms-full.txt");
 
 if (failures.length) {
   console.error(`SEO guard failed (${failures.length}):\n${failures.map((m) => `  - ${m}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`SEO guard passed: ${urls.length} canonical sitemap routes, JSON-LD, hreflang and Japanese guide links.`);
+console.log(`SEO guard passed: ${urls.length} canonical sitemap routes, JSON-LD, hreflang, llms.txt/llms-full.txt and ${guidePaths.length} guides.`);

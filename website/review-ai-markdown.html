@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to Review AI-Generated Markdown (Plans, Specs &amp; SKILL.md) | wowMD</title>
+    <meta name="description" content="Stop rewriting long Claude Code, Cursor, Codex, or ChatGPT Markdown drafts by hand. Annotate passages with four typed review marks and export a structured Ticket JSON work order for precise AI revision.">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#1e1e1c">
+    <link rel="canonical" href="https://wowmd.app/review-ai-markdown">
+    <link rel="alternate" hreflang="en" href="https://wowmd.app/review-ai-markdown">
+    <link rel="alternate" hreflang="zh" href="https://wowmd.app/zh/review-ai-markdown">
+    <link rel="alternate" hreflang="x-default" href="https://wowmd.app/review-ai-markdown">
+    <link rel="icon" href="assets/brand/logo-mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="wowMD">
+    <meta property="og:title" content="How to Review AI-Generated Markdown Plans, Specs, and Agent Skills">
+    <meta property="og:description" content="Stop rewriting long Claude Code, Cursor, Codex, or ChatGPT Markdown drafts by hand. Annotate passages with four typed review marks and export a structured Ticket JSON work order for precise AI revision.">
+    <meta property="og:url" content="https://wowmd.app/review-ai-markdown">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="wowMD Pro typed annotations and Ticket JSON export for AI revision">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Review AI-Generated Markdown Plans, Specs, and Agent Skills">
+    <meta name="twitter:description" content="Stop rewriting long Claude Code, Cursor, Codex, or ChatGPT Markdown drafts by hand. Annotate passages with four typed review marks and export a structured Ticket JSON work order for precise AI revision.">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZ25XTQKXS"></script>
+    <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config','G-DZ25XTQKXS');</script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to Review AI-Generated Markdown Plans, Specs, and Agent Skills",
+            "description": "Stop rewriting long Claude Code, Cursor, Codex, or ChatGPT Markdown drafts by hand. Annotate passages with four typed review marks and export a structured Ticket JSON work order for precise AI revision.",
+            "mainEntityOfPage": "https://wowmd.app/review-ai-markdown",
+            "url": "https://wowmd.app/review-ai-markdown",
+            "inLanguage": "en",
+            "datePublished": "2026-12-01",
+            "dateModified": "2026-12-01",
+            "image": "https://wowmd.app/assets/og-card.jpg",
+            "author": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "wowMD",
+              "url": "https://wowmd.app/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wowmd.app/assets/brand/logo-mark.svg"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "wowMD",
+                "item": "https://wowmd.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "wowMD Pro",
+                "item": "https://wowmd.app/pro"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Review AI-Generated Markdown",
+                "item": "https://wowmd.app/review-ai-markdown"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does wowMD send my documents to an LLM automatically?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. wowMD runs zero AI analysis inside the app. Your files stay 100% local in the browser, and exporting Ticket JSON to an external AI tool is an explicit, optional step you control."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my annotations after the AI generates a revised version?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When you open the revised Markdown file in wowMD Pro, cross-version re-anchoring matches quotes and surrounding prefix/suffix context to keep your review marks attached to the right passages."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is wowMD different from Plannotator?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Plannotator focuses on CLI hooks integrated directly into coding-agent sessions. wowMD is a zero-install, browser-local review workspace for any Markdown file—supporting four typed review judgments, an Overall Review Map, cross-version anchoring, offline HTML export, Obsidian Reviewed Markdown, and Ticket JSON that works with any AI tool."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css?v=20261201-seo-p0">
+    <link rel="stylesheet" href="assets/guides.css?v=20261201-seo-p0">
+  </head>
+  <body class="site-v2 guide-page">
+    <a class="guide-skip" href="#guide-content">Skip to content</a>
+    <header class="site-header v2-header">
+      <a class="logo-link" href="./" aria-label="wowMD home"><img src="assets/brand/logo-lockup-outlined.svg" alt="wowMD" width="130" height="32"></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-pro" href="app/">Open App</a>
+        <a href="pro">wowMD Pro</a>
+        <a href="extension">Chrome Extension</a>
+      </nav>
+    </header>
+    <main id="guide-content" class="guide-main">
+      <article>
+        <header class="guide-heading">
+          <div class="guide-lang-bar" aria-label="Language versions"><span>Language:</span><strong>English</strong><a href="zh/review-ai-markdown" hreflang="zh">简体中文</a></div>
+          <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true"> / </span><a href="pro">wowMD Pro</a></nav>
+          <h1>How to Review AI-Generated Markdown Plans, Specs, and Agent Skills</h1>
+          <p class="guide-lead">AI coding agents and LLMs routinely output 1,500–5,000 word PLAN.md files, product specs, architecture RFCs, and SKILL.md instructions. Reviewing them inside a chat box leads to vague prompts and accidental regressions. wowMD turns human judgment into a structured revision loop.</p>
+          <p class="guide-byline">wowMD Editorial · <time datetime="2026-12-01">2026-12-01</time></p>
+        </header>
+
+        <aside class="guide-answer-box" aria-label="Short Answer">
+          <p class="guide-answer-label">Short Answer</p>
+          <p>To review AI-generated Markdown reliably, open the draft locally in wowMD Pro, mark passages with four typed judgments (Clarify needed, Disputed, Important, Confirmed), inspect coverage on the Overall Review Map, and export a Ticket JSON work order. Feed that Ticket JSON back to Claude, ChatGPT, Codex, or Cursor so the model edits only flagged passages while preserving confirmed sections.</p>
+        </aside>
+
+        <nav class="guide-toc" aria-label="Table of contents">
+          <a href="#problem">Why chat-based feedback breaks on long AI Markdown</a>
+          <a href="#loop">The 4-step structured AI review loop</a>
+          <a href="#ticket">What Ticket JSON looks like (and the revision prompt)</a>
+          <a href="#skills">Iterating agent SKILL.md &amp; workflow instructions</a>
+          <a href="#faq">Frequently asked questions</a>
+        </nav>
+
+        <section id="problem">
+          <h2>Why reviewing long AI Markdown in chat fails</h2>
+          <p>When an AI agent writes a long implementation plan or product spec, giving feedback in chat usually means typing vague instructions like <em>"fix section 3, keep the auth rules, clarify the migration step."</em> The model frequently drops unmentioned details, rewrites paragraphs you already approved, or misses subtle assumptions buried halfway down the file.</p>
+          <p>The fix is separating <strong>human judgment</strong> from <strong>mechanical editing</strong>: you record exact passage-level judgments without mutating the draft, then hand the AI a deterministic work order.</p>
+        </section>
+
+        <section id="loop">
+          <h2>The 4-step structured AI Markdown review loop</h2>
+          <ol class="guide-steps">
+            <li><strong>Open the AI draft locally in <a href="app/">wowMD Pro</a>.</strong> Read with the outline, collapse irrelevant H2 sections, and search for critical APIs, constraints, or edge cases.</li>
+            <li><strong>Apply four semantic review types—not generic highlight colors:</strong>
+              <ul>
+                <li><strong>Clarify needed:</strong> Explain this point more clearly without changing its substance.</li>
+                <li><strong>Disputed:</strong> Flag a wrong assumption, missing edge case, or risky design choice.</li>
+                <li><strong>Important:</strong> Mark non-negotiable invariants or requirements the AI must preserve.</li>
+                <li><strong>Confirmed:</strong> Mark verified passages as trusted so the AI leaves them untouched.</li>
+              </ul>
+            </li>
+            <li><strong>Check the Overall Review Map.</strong> See section coverage, review confidence, and risk hotspots so you do not ship a plan with unreviewed sections.</li>
+            <li><strong>Export Ticket JSON and run a targeted AI revision pass.</strong> When the AI outputs v2, reopen it in wowMD Pro—annotations automatically re-anchor across versions so you can verify fixes instead of re-reading from scratch.</li>
+          </ol>
+          <figure>
+            <img src="assets/shots/annotate.webp" width="2560" height="1640" loading="lazy" decoding="async" alt="wowMD Pro workspace showing typed annotations (Clarify, Disputed, Important, Confirmed) and Ticket JSON export">
+            <figcaption>Passage-level typed review marks with notes and optional suggested replacements in wowMD Pro.</figcaption>
+          </figure>
+        </section>
+
+        <section id="ticket">
+          <h2>Ticket JSON + reusable AI revision prompt</h2>
+          <p>Unlike a raw backup file, <strong>Ticket JSON</strong> bundles the full document snapshot, a bilingual type legend, an <code>executionContract</code>, confirmed zones, and every annotation's exact <code>headingPath</code>, <code>quote</code>, <code>prefix</code>/<code>suffix</code> context, reviewer <code>note</code>, and optional <code>suggestedReplacement</code>.</p>
+          <pre aria-label="Example Ticket JSON snippet"><code>{
+  "type": "dispute",
+  "headingPath": ["Architecture", "Data Storage"],
+  "quote": "Store user files in a shared cloud bucket by default.",
+  "note": "Must remain browser-local; remove cloud bucket assumption.",
+  "suggestedReplacement": "Process local files in browser memory without server upload."
+}</code></pre>
+          <p>Paste the exported Ticket JSON into Claude, ChatGPT, Codex, or Cursor using the ready-made <a href="support#ticket">Ticket JSON revision prompt</a> in our Support Guide. The AI revises only flagged passages and prints a change list keyed by ticket ID.</p>
+        </section>
+
+        <section id="skills">
+          <h2>Especially effective for agent <code>SKILL.md</code> and prompt specs</h2>
+          <p>When iterating agent skills, system prompts, or coding-agent rules, accidental regressions break working behavior. Marking verified constraints as <strong>Confirmed</strong> or <strong>Important</strong> while flagging ambiguous triggers as <strong>Clarify needed</strong> and tool-behavior conflicts as <strong>Disputed</strong> lets you tighten instructions over multiple passes safely.</p>
+        </section>
+
+        <section id="faq">
+          <h2>Frequently asked questions</h2>
+          <div class="guide-faq-item">
+            <h3>Does wowMD send my documents to an LLM automatically?</h3>
+            <p>No. wowMD runs zero AI analysis inside the app. Your files stay 100% local in the browser, and exporting Ticket JSON to an external AI tool is an explicit, optional step you control.</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>What happens to my annotations after the AI generates a revised version?</h3>
+            <p>When you open the revised Markdown file in wowMD Pro, cross-version re-anchoring matches quotes and surrounding prefix/suffix context to keep your review marks attached to the right passages.</p>
+          </div>
+          <div class="guide-faq-item">
+            <h3>How is wowMD different from Plannotator?</h3>
+            <p>Plannotator focuses on CLI hooks integrated directly into coding-agent sessions. wowMD is a zero-install, browser-local review workspace for any Markdown file—supporting four typed review judgments, an Overall Review Map, cross-version anchoring, offline HTML export, Obsidian Reviewed Markdown, and Ticket JSON that works with any AI tool.</p>
+          </div>
+        </section>
+
+        <section class="guide-cta-box" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">Try the AI Markdown review loop</h2>
+          <p>Open an AI-written spec, plan, or SKILL.md locally in wowMD Pro—or explore the bundled sample document.</p>
+          <div class="guide-cta-actions">
+            <a class="button button-primary" href="app/">Open wowMD Pro App</a>
+            <a class="button button-secondary" href="support#ticket">Read Ticket JSON Prompt</a>
+          </div>
+        </section>
+
+        <section class="guide-related" aria-labelledby="guide-related-title">
+          <h2 id="guide-related-title">Related guides &amp; comparisons</h2>
+          <div class="guide-related-list">
+            <a href="compare">wowMD vs Plannotator, Obsidian &amp; GitHub PR Review</a>
+            <a href="markdown-viewer-online">Local Markdown Viewer Online (No Upload)</a>
+            <a href="obsidian-reviewed-markdown">Export Reviewed Markdown for Obsidian</a>
+            <a href="support#ticket">wowMD Support &amp; Ticket JSON Prompt</a>
+          </div>
+        </section>
+
+        <footer class="guide-end">
+          <a href="./">Back to wowMD home</a>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="assets/brand/logo-wordmark-outlined.svg" alt="wowMD" width="88" height="24"></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a class="support-link" href="support">Support</a>
+        <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </footer>
+    <script src="script.js?v=20260730-open-source"></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
+  </body>
+</html>

@@ -6,10 +6,11 @@
 
 ### What it is
 
-wowMD is a local-first Markdown reader and review workspace. This repository
-contains the public website, the wowMD Pro web app, Cloudflare Pages Functions,
-and the generated `/app/` deployment output. The product is in beta and is free
-during beta.
+wowMD is an open-source (Apache-2.0), local-first Markdown viewer and non-destructive review workspace. This repository contains the public website (`https://wowmd.app/`), the wowMD Pro web app (`https://wowmd.app/app/`), Cloudflare Pages Functions, and the generated `/app/` deployment output. The Chrome extension is free, and wowMD Pro is free during beta.
+
+- **Web App:** [https://wowmd.app/app/](https://wowmd.app/app/)
+- **Chrome Extension:** [Chrome Web Store](https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh) · [Details](https://wowmd.app/extension)
+- **Guides & Comparisons:** [Local Markdown Viewer Online](https://wowmd.app/markdown-viewer-online) · [Review AI-Generated Markdown](https://wowmd.app/review-ai-markdown) · [Reviewed Markdown for Obsidian](https://wowmd.app/obsidian-reviewed-markdown) · [GitHub Markdown Folding](https://wowmd.app/github-markdown-folding) · [wowMD vs Plannotator & Obsidian](https://wowmd.app/compare)
 
 ### Open source and trademarks
 

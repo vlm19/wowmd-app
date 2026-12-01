@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>wowMD - あなたの Markdown のためのレビューレイヤー</title>
+    <title>wowMD - ローカル完結のMarkdownリーダー・レビューワークスペース</title>
     <meta name="description" content="長い Markdown を構造化して読み、4 つのレビュータイプで要点を判断し、注釈をバージョンをまたいで生かし、人向けの HTML や AI 向けのチケットとして書き出します。">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#1e1e1c">
@@ -20,15 +20,17 @@
     <link rel="icon" href="../assets/brand/logo-mark.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="wowMD">
-    <meta property="og:title" content="wowMD - あなたの Markdown のためのレビューレイヤー">
+    <meta property="og:title" content="wowMD - ローカル完結のMarkdownリーダー・レビューワークスペース">
     <meta property="og:description" content="長い Markdown を構造化して読み、4 つのレビュータイプで要点を判断し、注釈をバージョンをまたいで生かし、人向けの HTML や AI 向けのチケットとして書き出します。">
     <meta property="og:url" content="https://wowmd.app/ja/">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="wowMD レビューワークスペース、型付き注釈を表示">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="wowMD - あなたの Markdown のためのレビューレイヤー">
+    <meta name="twitter:title" content="wowMD - ローカル完結のMarkdownリーダー・レビューワークスペース">
     <meta name="twitter:description" content="長い Markdown を構造化して読み、4 つのレビュータイプで要点を判断し、注釈をバージョンをまたいで生かし、人向けの HTML や AI 向けのチケットとして書き出します。">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,9 +61,9 @@
             "name": "wowMD Chrome Extension",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome",
-            "url": "https://wowmd.app/extension",
+            "url": "https://wowmd.app/ja/extension",
             "isAccessibleForFree": true,
-            "description": "長い Markdown を構造化して読み、4 つのレビュータイプで要点を判断し、注釈をバージョンをまたいで生かし、人向けの HTML や AI 向けのチケットとして書き出します。",
+            "description": "公開GitHubのREADMEやMarkdownを、目次とH2セクションの折りたたみで読みやすく。wowMDは原文を変更せずに使える無料のChrome拡張です。対応ページと使い方を紹介します。",
             "featureList": ["GitHub Markdown reader", "Outline navigation", "Section folding", "Code highlighting", "Table scrolling"]
           },
           {
@@ -70,16 +72,69 @@
             "name": "wowMD Pro",
             "applicationCategory": "WebApplication",
             "operatingSystem": "Modern browser",
-            "url": "https://wowmd.app/app/",
+            "url": "https://wowmd.app/ja/pro",
+            "sameAs": "https://wowmd.app/app/",
             "isAccessibleForFree": true,
-            "description": "長い Markdown を構造化して読み、4 つのレビュータイプで要点を判断し、注釈をバージョンをまたいで生かし、人向けの HTML や AI 向けのチケットとして書き出します。",
-            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Understanding Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+            "description": "構造化してMarkdownを読み、4つのレビュータイプで判断し、HTML・Obsidian対応のレビュー済みMarkdown・バックアップJSON・AI向けチケットJSONを届ける。ローカル優先・非破壊。",
+            "featureList": ["Local Markdown reader", "Typed review annotations", "Cross-version re-anchoring", "Overall Review Map", "HTML export", "Reviewed Markdown export", "Ticket JSON export"]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "wowMD とは？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD はローカルファーストの長文 Markdown レビューレイヤーです。構造化された読書、4 つのレビュータイプによる判断、ファイル変更をまたぐアンカー維持、そして人・Obsidian・バックアップ・AI へのエクスポート。元のファイルは一切変更しません。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD は無料ですか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "はい、ベータ期間中は無料です。Chrome 拡張は無料で、wowMD Pro もベータ期間中は無料です。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Markdown はサーバーにアップロードされますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "いいえ。ローカルファイルはブラウザ内で処理され、注釈はブラウザのサイトデータに保存され、エクスポートはあなたが選んだ時だけ実行されます。wowMD が元ファイルを変更・アップロードすることはありません。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Chrome 拡張と wowMD Pro の違いは？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "拡張は公開 GitHub Markdown ページをアウトライン・折りたたみ・コード・テーブル対応の構造化リーダーに変えます。wowMD Pro はローカル Markdown ファイル向けの完全なレビューワークスペースで、型付き注釈、ノート、バージョンまたぎのアンカー、Overall Review Map、4 つのエクスポート形式を備えています。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD Pro は何をエクスポートできますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "読者別の 4 つの出力：人向けのオフライン HTML、Obsidian 向けのレビュー済み Markdown、注釈のバックアップと再インポート用の Backup JSON、AI ツールや編集者への構造化ワークオーダーである Ticket JSON です。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "wowMD は AI を使いますか？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "wowMD はドキュメントに対して AI 分析を実行しません。AI は任意かつ外部です：Ticket JSON をエクスポートし、AI ツールに渡すかどうかはあなたが決めます。"
+                }
+              }
+            ]
           }
         ]
       }
     </script>
-    <link rel="stylesheet" href="../assets/icons/tabler-icons.min.css">
-    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
     <link rel="stylesheet" href="../assets/guides.css?v=20261008">
   </head>
   <body class="site-v2 landing-v2">
@@ -122,6 +177,10 @@
       <section class="home-hero home-flow-hero" aria-labelledby="landing-title">
         <h1 id="landing-title"><span>Markdown をレビュー。</span><span class="home-hero-title-accent">元の文書には触れません</span><span></span></h1>
         <p class="home-hero-sub">リーダーでもエディターでもありません。構造的な注釈を付け、ファイル変更後も注釈を維持し、人による読書・AI 処理・Obsidian ナレッジベースに適した出力を提供します。</p>
+        <div class="home-hero-actions">
+          <a class="button button-primary" href="../app/">wowMD Proを開く</a>
+          <a class="button button-secondary" href="https://chromewebstore.google.com/detail/wowmd/lphibgbpadkfdmhilejjcomoomgkkjmh" target="_blank" rel="noreferrer">Chromeに追加</a>
+        </div>
         <div class="hero-badges home-hero-badges" aria-label="Privacy facts">
           <span>ローカル優先</span>
           <span>Markdown のアップロードなし</span>
@@ -131,7 +190,7 @@
       <section class="home-flow" aria-label="Markdown paths into wowMD">
         <div class="home-flow-row home-flow-row-github">
           <div class="flow-source-card">
-            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <i class="ti ti-brand-github" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></i>
             <strong>GitHub MDs</strong>
             <span>ブラウザで読んでいる README やリポジトリ内の Markdown。</span>
           </div>
@@ -142,13 +201,13 @@
             <div class="flow-stage-media">
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>github.com</strong></div>
-                <img src="../assets/shots/ext1.png" alt="GitHub Markdown source page" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext1.webp" alt="GitHub Markdown source page" width="1886" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>GitHub 標準の Markdown</figcaption>
               </figure>
-              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"></i>
+              <i class="ti ti-arrow-right flow-stage-icon" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></svg></i>
               <figure class="flow-shot flow-shot-compact">
                 <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD reader</strong></div>
-                <img src="../assets/shots/ext2.png" alt="wowMD extension reader view" loading="lazy" role="button" tabindex="0" data-zoom-image>
+                <img src="../assets/shots/ext2.webp" alt="wowMD extension reader view" width="1903" height="842" loading="lazy" decoding="async" role="button" tabindex="0" data-zoom-image>
                 <figcaption>構造化された読書ビュー</figcaption>
               </figure>
             </div>
@@ -156,13 +215,13 @@
         </div>
 
         <div class="flow-down">
-          <i class="ti ti-arrow-down"></i>
+          <i class="ti ti-arrow-down" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></svg></i>
           <span>wowMD Pro でレビュー</span>
         </div>
 
         <div class="home-flow-row home-flow-row-local">
           <div class="flow-source-card">
-            <i class="ti ti-database" aria-hidden="true"></i>
+            <i class="ti ti-database" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg></i>
             <strong>Local MDs</strong>
             <span>自分のマシンに置いた下書き、仕様書、ドキュメント、エクスポート。</span>
           </div>
@@ -176,31 +235,31 @@
               <span class="aflow-tip" id="aflow-tip" hidden></span>
               <div class="aflow-row">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#85B7EB,#185FA5)"><i class="ti ti-folder-open" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2"/></svg></i></span>
                   <span class="aflow-lab">Open</span>
                   <span class="aflow-data" hidden><b>開く</b><span>GitHubまたはローカル.md</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#378ADD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#5DCAA5,#0F6E56)"><i class="ti ti-list-tree" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M12 12h8"/><path d="M15 18h5"/><path d="M5 6v.01"/><path d="M8 12v.01"/><path d="M11 18v.01"/></svg></i></span>
                   <span class="aflow-lab">Read</span>
                   <span class="aflow-data" hidden><b>構造化して読む</b><span>目次・折りたたみ・検索・コード・表</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#1D9E75"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#AFA9EC,#534AB7)"><i class="ti ti-highlight" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M12.5 5.5l4 4"/><path d="M4.5 13.5l4 4"/><path d="M21 15v4h-8l4 -4z"/></svg></i></span>
                   <span class="aflow-lab">Judge</span>
                   <span class="aflow-data" hidden><b>判断して注釈</b><span>要確認・疑問あり・重要・確認済</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#7F77DD"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#FAC775,#BA7517)"><i class="ti ti-anchor" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2"/><path d="M12 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></i></span>
                   <span class="aflow-lab">Anchor</span>
                   <span class="aflow-data" hidden><b>アンカーを維持</b><span>ソース変更後もマークが生き残る</span></span>
                 </button>
                 <span class="aflow-conn" style="--a:#EF9F27"></span>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#F0997B,#993C1D)"><i class="ti ti-send" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg></i></span>
                   <span class="aflow-lab">Deliver</span>
                   <span class="aflow-data" hidden><b>届ける</b><span>次の読者のために出力を選ぶ</span></span>
                 </button>
@@ -213,22 +272,52 @@
               </svg>
               <div class="aflow-outs">
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#97C459,#3B6D11)"><i class="ti ti-users" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></i></span>
                   <span class="aflow-lab">HTML</span>
                   <span class="aflow-data" hidden><b>HTML · 人向け</b><span>注釈付きの読書を共有。</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#7EC6D8,#1D6675)"><i class="ti ti-markdown" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M7 15v-6l2 2l2 -2v6"/><path d="M14 13l2 2l2 -2m-2 2v-6"/></svg></i></span>
                   <span class="aflow-lab">MD</span>
                   <span class="aflow-data" hidden><b>レビュー済み Markdown · Obsidian 向け</b><span>レビュー callout 付きの新しい .md コピーを保存。</span></span>
                 </button>
                 <button class="aflow-node" type="button">
-                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"></i></span>
+                  <span class="aflow-badge" style="background:radial-gradient(circle at 33% 28%,#888780,#444441)"><i class="ti ti-robot" aria-hidden="true"><svg class="ti-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></svg></i></span>
                   <span class="aflow-lab">JSON</span>
                   <span class="aflow-data" hidden><b>チケット JSON · AI 向け</b><span>判断を指示に変換。</span></span>
                 </button>
               </div>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-usecases" aria-labelledby="home-usecases-title">
+        <div class="section-heading">
+          <p class="section-label">代表的なワークフロー</p>
+          <h2 id="home-usecases-title">タスクを選び、レビュー経路をたどる。</h2>
+          <p class="section-subtitle">各ワークフローは、実際の入力、適切なレビュー操作、注目箇所、最適な成果物をつなぎます。</p>
+        </div>
+        <div class="home-usecases-grid">
+          <article class="usecase-card">
+            <h3>AI 作成の仕様書をレビューするプロダクトマネージャー</h3>
+            <p>曖昧または疑わしい内容を実行可能な改訂指示に変えます。</p>
+            <span class="usecase-outcome">Ticket JSON</span>
+          </article>
+          <article class="usecase-card">
+            <h3>技術実装計画をレビューするエンジニア</h3>
+            <p>アーキテクチャ上のリスクと修正を正確な原文に結び付けます。</p>
+            <span class="usecase-outcome">Ticket JSON + HTML</span>
+          </article>
+          <article class="usecase-card">
+            <h3>Obsidian 知識ベースを作るナレッジワーカー</h3>
+            <p>原文を変更せずに個人の判断を残します。</p>
+            <span class="usecase-outcome">Obsidian 向け Reviewed Markdown</span>
+          </article>
+          <article class="usecase-card">
+            <h3>Agent Skill やワークフロー指示を改善する開発者</h3>
+            <p>検証済みルールを守りながら、曖昧さ、競合、不足する失敗処理を修正します。</p>
+            <span class="usecase-outcome">Ticket JSON + 次のレビューパス</span>
           </article>
         </div>
       </section>
@@ -246,7 +335,7 @@
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD は無料ですか？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">はい、ベータ期間中は無料です。Chrome 拡張は無料で、wowMD Pro もベータ期間中は無料です。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Markdown はサーバーにアップロードされますか？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">いいえ。ローカルファイルはブラウザ内で処理され、注釈はブラウザのサイトデータに保存され、エクスポートはあなたが選んだ時だけ実行されます。wowMD が元ファイルを変更・アップロードすることはありません。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">Chrome 拡張と wowMD Pro の違いは？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">拡張は公開 GitHub Markdown ページをアウトライン・折りたたみ・コード・テーブル対応の構造化リーダーに変えます。wowMD Pro はローカル Markdown ファイル向けの完全なレビューワークスペースで、型付き注釈、ノート、バージョンまたぎのアンカー、Overall Review Map、4 つのエクスポート形式を備えています。</p></div></div>
-          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD Pro は何をエクスポートできますか？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">読者別の 4 つの出力：人向けのオフライン HTML、Obsidian 向けのレビュー済み Markdown、注釈のバックアップと再インポート用の Backup JSON、AI ツールや編集者への構造化ワークオーダーである Ticket JSON です。</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></div></div>
+          <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD Pro は何をエクスポートできますか？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">読者別の 4 つの出力：人向けのオフライン HTML、Obsidian 向けのレビュー済み Markdown、注釈のバックアップと再インポート用の Backup JSON、AI ツールや編集者への構造化ワークオーダーである Ticket JSON です。</p></div></div>
           <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><button class="faq-question" type="button" itemprop="name">wowMD は AI を使いますか？</button><div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">wowMD はドキュメントに対して AI 分析を実行しません。AI は任意かつ外部です：Ticket JSON をエクスポートし、AI ツールに渡すかどうかはあなたが決めます。</p></div></div>
         </div>
       </section>
@@ -259,7 +348,7 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="privacy">プライバシー</a>
         <a href="terms">利用規約</a>
-        <a class="support-link" href="../support">サポート</a>
+        <a class="support-link" href="support">サポート</a>
         <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </footer>
@@ -298,7 +387,7 @@
         });
       })();
     </script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>
 

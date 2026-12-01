@@ -23,48 +23,91 @@
     <meta property="og:title" content="wowMD Pro - Markdown prüfen, ohne das Original zu verändern">
     <meta property="og:description" content="Vier Review-Typen, Gesamt-Review-Karte, Obsidian-fertiges geprüftes Markdown und klare Übergabeformate.">
     <meta property="og:url" content="https://wowmd.app/de/pro">
-    <meta property="og:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta property="og:image" content="https://wowmd.app/assets/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="wowMD Pro typisierte Hervorhebungen und Notizen-Panel">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="wowMD Pro - Die Markdown-Review-Ebene">
     <meta name="twitter:description" content="HTML für Menschen. Geprüftes Markdown für Obsidian. Backup JSON für Sie selbst. Ticket JSON für KI.">
-    <meta name="twitter:image" content="https://wowmd.app/assets/shots/annotate.png">
+    <meta name="twitter:image" content="https://wowmd.app/assets/og-card.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "@id": "https://wowmd.app/pro#software",
-        "name": "wowMD Pro",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Modern browser",
-        "description": "Lesen Sie Markdown strukturiert, beurteilen Sie mit vier Review-Typen und liefern Sie HTML, Obsidian-taugliches geprüftes Markdown, Backup JSON oder einen Ticket-JSON-Arbeitsauftrag für KI. Lokal zuerst und zerstörungsfrei.",
-        "url": "https://wowmd.app/de/pro",
-        "sameAs": "https://wowmd.app/app/",
-        "image": "https://wowmd.app/assets/shots/annotate.png",
-        "isAccessibleForFree": true,
-        "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
-        "featureList": [
-          "Local Markdown reader",
-          "Outline navigation and section folding",
-          "Typed review annotations",
-          "Suggested replacements",
-          "Cross-version annotation survival",
-          "Overall Review Map",
-          "Offline HTML export",
-          "Reviewed Markdown export",
-          "Backup JSON export",
-          "Ticket JSON export for optional AI handoff"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "description": "Free during beta"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://wowmd.app/pro#software",
+            "name": "wowMD Pro",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Modern browser",
+            "description": "Lesen Sie Markdown strukturiert, beurteilen Sie mit vier Review-Typen und liefern Sie HTML, Obsidian-taugliches geprüftes Markdown, Backup JSON oder einen Ticket-JSON-Arbeitsauftrag für KI. Lokal zuerst und zerstörungsfrei.",
+            "url": "https://wowmd.app/de/pro",
+            "sameAs": "https://wowmd.app/app/",
+            "image": "https://wowmd.app/assets/shots/annotate.png",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh", "ja", "ko", "de", "fr"],
+            "featureList": [
+              "Local Markdown reader",
+              "Outline navigation and section folding",
+              "Typed review annotations",
+              "Suggested replacements",
+              "Cross-version annotation survival",
+              "Overall Review Map",
+              "Offline HTML export",
+              "Reviewed Markdown export",
+              "Backup JSON export",
+              "Ticket JSON export for optional AI handoff"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "description": "Free during beta"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Werden meine Daten hochgeladen?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nein. Dateien, Kommentare, Versionen und Exporte werden in Ihrem Browser verarbeitet, es sei denn, Sie entscheiden sich, eine exportierte Datei woanders hin zu verschieben."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Wie unterscheidet sich das von einem Markdown-zu-HTML-Konverter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ein Konverter wandelt Markdown nur in ein anderes Format um. wowMD Pro ist eine Review-Ebene: strukturiert lesen, mit vier semantischen Typen beurteilen, dann HTML für Menschen oder ein Ticket ausliefern, das eine KI ausführen kann."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Was ist ein Ticket?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ein Ticket ist ein JSON-Arbeitsauftrag, der aus Ihren Kommentaren erstellt wird: Dokument-Snapshot, Typenlegende, Abschnittskontext, Notiz und Ersetzungsvorschlag. Fügen Sie es in eine KI ein, um das Dokument gemäß Ihrer Beurteilung zu überarbeiten."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Ändert wowMD meine Quelldatei?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nein. Die Review ist zerstörungsfrei. Geprüfte Kopie speichern erstellt eine separate Markdown-Datei; es überschreibt die Quelle nicht, wendet keine Ersetzungsvorschläge an und ruft keine KI auf."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
-    <link rel="stylesheet" href="../styles.css?v=20260730-open-source">
+    <link rel="stylesheet" href="../styles.css?v=20261201-seo-p0">
   </head>
   <body class="site-v2 pro-v2">
     <header class="site-header v2-header">
@@ -112,7 +155,7 @@
       <section class="pro-hero-v2" aria-labelledby="pro-title">
         <div class="pro-hero-copy">
           <p class="section-label">wowMD Pro - Kostenlos in der Beta</p>
-          <h1 id="pro-title">Markdown prüfen. Das Original bleibt unberührt.</h1>
+          <h1 id="pro-title">Lange Markdown-Dateien lokal annotieren. Das Original bleibt unberührt.</h1>
           <p class="hero-subtitle">Lesen Sie jedes Markdown strukturiert, halten Sie Ihr Urteil mit vier Review-Typen fest und liefern Sie das passende Ergebnis für Menschen, Obsidian, Backups oder KI-gestützte Überarbeitung. Local-first und nicht-destruktiv.</p>
           <div class="hero-actions"><a class="button button-primary button-large" href="../app/">wowMD Pro öffnen</a></div>
           <div class="hero-badges" aria-label="Product facts">
@@ -124,7 +167,7 @@
         </div>
         <figure class="shot-frame hero-shot">
           <div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>spec.md - wowMD Pro</strong></div>
-          <img src="../assets/shots/annotate.png" alt="wowMD Pro showing typed highlights and the notes panel">
+          <img src="../assets/shots/annotate.webp" alt="wowMD Pro showing typed highlights and the notes panel" width="2560" height="1640" fetchpriority="high" decoding="async">
         </figure>
       </section>
 
@@ -134,7 +177,7 @@
           <h2 id="read-title">Langes Markdown lesen, ohne die Struktur zu verlieren.</h2>
           <p class="section-subtitle">Öffnen Sie lokale .md- oder .markdown-Dateien, setzen Sie von der Erweiterung aus fort und navigieren Sie dann mit Gliederung, Faltung, syntaxhervorgehobenem Code, innerem Scrollen für breite Tabellen, Volltextsuche, Themes und einstellbarer Schriftgröße.</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="../assets/shots/reader.png" alt="wowMD Pro reader with document outline, Markdown content, and notes panel"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - reader</strong></div><img src="../assets/shots/reader.webp" alt="wowMD Pro reader with document outline, Markdown content, and notes panel" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2">
           <article><h3>Dokumentengliederung</h3><p>Navigieren Sie nach Überschriftenstruktur. Die Gliederung passt sich langen Abschnittstiteln an.</p></article>
           <article><h3>Abschnittsfaltung</h3><p>Klappen Sie bereits gelesene Abschnitte ein und bleiben Sie beim aktuellen Abschnitt fokussiert.</p></article>
@@ -155,7 +198,7 @@
           <span class="type-chip important">Wichtig</span>
           <span class="type-chip confirmed">Bestätigt</span>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="../assets/shots/annotate.png" alt="Typed highlights in the document and notes panel with Export ticket option"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - typed highlights</strong></div><img src="../assets/shots/annotate.webp" alt="Typed highlights in the document and notes panel with Export ticket option" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="feature-grid-v2 compact">
           <article><h3>Schwebende Auswahl-Werkzeugleiste</h3><p>Wählen Sie einen Review-Typ oder fügen Sie eine Notiz mit optionalem Ersetzungsvorschlag hinzu.</p></article>
           <article><h3>Filter im Notizen-Panel</h3><p>Filtern Sie nach Typ, springen Sie zurück zum Abschnitt und halten Sie die Review organisiert.</p></article>
@@ -169,7 +212,7 @@
           <h2 id="map-title">Verstehen Sie den Review-Fortschritt und finden Sie den nächsten Fokus.</h2>
           <p class="section-subtitle">Die Gesamt-Review-Karte verbindet Abschnittsabdeckung, Review-Sicherheit, Risikofokus und typisierte Anmerkungen, damit Sie gezielt Bereiche mit Handlungsbedarf stärken.</p>
         </div>
-        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="../assets/shots/map.png" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention"></figure>
+        <figure class="shot-frame narrow-shot"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - Overall Review Map</strong></div><img src="../assets/shots/map.webp" alt="Overall Review Map showing coverage, review confidence, risk focus, and sections needing attention" width="2560" height="1640" loading="lazy" decoding="async"></figure>
       </section>
 
       <section class="section pro-section" id="deliver" aria-labelledby="deliver-title">
@@ -178,10 +221,10 @@
           <h2 id="deliver-title">Vier Ausgaben. Unterschiedliche Zielgruppen.</h2>
           <p class="section-subtitle">Teilen Sie kommentierte Lektüre mit Menschen, senden Sie geprüftes Markdown an Obsidian, sichern Sie Ihre Kommentare oder übergeben Sie einen präzisen Arbeitsauftrag an eine KI oder einen Redakteur.</p>
         </div>
-        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="../assets/shots/export.png" alt="Export workspace with live HTML preview and include options"></figure>
+        <figure class="shot-frame"><div class="browser-bar"><span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span><strong>wowMD Pro - export workspace</strong></div><img src="../assets/shots/export.webp" alt="Export workspace with live HTML preview and include options" width="2560" height="1640" loading="lazy" decoding="async"></figure>
         <div class="export-trio">
           <article><span class="audience-tag people">Für Menschen</span><h3>HTML-Export</h3><p>Eigenständige Einzeldatei, die Struktur, Gliederung, Markierungen und Notizen bewahrt. Offline lesbar und in jedem Browser zu öffnen.</p></article>
-          <article><span class="audience-tag people">Für Obsidian</span><h3>Geprüftes Markdown</h3><p>Eine neue .md-Kopie mit Obsidian-lesbaren Review-Callouts, wowMD-Tags und Review-Properties. Sie bearbeitet das Original nicht und wendet keine Ersetzungsvorschläge an.</p> <a href="https://obsidian.md/" target="_blank" rel="noreferrer">Obsidian</a></article>
+          <article><span class="audience-tag people">Für Obsidian</span><h3>Geprüftes Markdown</h3><p>Eine neue .md-Kopie mit Obsidian-lesbaren Review-Callouts, wowMD-Tags und Review-Properties. Sie bearbeitet das Original nicht und wendet keine Ersetzungsvorschläge an.</p></article>
           <article><span class="audience-tag backup">Für Backup</span><h3>Backup JSON</h3><p>Rohe Kommentardaten für Backup oder erneuten Import. Ihre Daten bleiben portabel und unter Ihrer Kontrolle.</p></article>
           <article class="ticket-card"><span class="audience-tag ai">Für KI</span><h3>Ticket JSON</h3><p>Dokument-Snapshot, zweisprachige Typenlegende, Abschnittskontext pro Kommentar, Notizen und Ersetzungsvorschläge.</p><pre><code>"type": "dispute"
 "headingPath": ["Architektur"]
@@ -251,11 +294,11 @@ Prompt: Überarbeiten Sie das gesamte Dokument gemäß diesen Tickets.</code></p
       <nav class="footer-links" aria-label="Footer">
         <a href="privacy">Datenschutz</a>
         <a href="terms">AGB</a>
-        <a class="support-link" href="../support">Support</a>
+        <a class="support-link" href="support">Support</a>
         <a class="footer-github" href="https://github.com/bg4abs/wowmd-app" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </footer>
     <script src="../script.js?v=20260730-open-source"></script>
-    <script src="/rating-widget.js?v=20261124" defer></script>
+    <script src="/rating-widget.js?v=20261201-seo-p0" defer></script>
   </body>
 </html>
