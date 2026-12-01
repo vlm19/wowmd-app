@@ -20,6 +20,7 @@ import {
   type AnnotationType,
 } from './annotations'
 import { buildCleanHtmlExport, downloadTextFile, safeExportFilename } from './exportHtml'
+import { sanitizeGitHubPageUrl } from './importService'
 import { injectH2Foldable } from './fold'
 import {
   createTranslator,
@@ -813,10 +814,11 @@ function App() {
                         <div>
                           <p className="eyebrow">{t('currentDocument')}</p>
                           <h2>{document.name}</h2>
-                          {typeof document.source === 'object' && document.source?.sourceUrl ? (
+                          {typeof document.source === 'object' &&
+                          sanitizeGitHubPageUrl((document.source as { sourceUrl?: string }).sourceUrl) ? (
                             <a
                               className="document-source-link"
-                              href={(document.source as { sourceUrl: string }).sourceUrl}
+                              href={sanitizeGitHubPageUrl((document.source as { sourceUrl?: string }).sourceUrl)}
                               target="_blank"
                               rel="noopener noreferrer"
                             >

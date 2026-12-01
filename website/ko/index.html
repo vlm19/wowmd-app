@@ -364,7 +364,10 @@
         function show(n) {
           var d = n.querySelector('.aflow-data');
           if (!d) return;
-          tip.innerHTML = '<b>' + d.querySelector('b').textContent + '</b>' + d.querySelector('span').textContent;
+          tip.textContent = '';
+          var titleEl = document.createElement('b');
+          titleEl.textContent = d.querySelector('b').textContent;
+          tip.append(titleEl, document.createTextNode(d.querySelector('span').textContent));
           tip.hidden = false;
           tip.classList.add('on');
           place(n);

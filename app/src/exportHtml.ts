@@ -68,6 +68,24 @@ const themeVars = {
   },
 }
 
+const allowedAnnotationColors = new Set([
+  'yellow',
+  'blue',
+  'green',
+  'rose',
+  'violet',
+  'amber',
+])
+
+function safeAnnotationColor(color: string) {
+  return allowedAnnotationColors.has(color) ? color : 'yellow'
+}
+
+function safeHeadingLevel(level: number) {
+  const n = Math.trunc(Number(level))
+  return Number.isFinite(n) && n >= 1 && n <= 6 ? n : 2
+}
+
 export function buildCleanHtmlExport(input: HtmlExportInput) {
   const vars = themeVars[input.theme]
   const includeToc = input.includeToc ?? true
@@ -82,7 +100,7 @@ export function buildCleanHtmlExport(input: HtmlExportInput) {
         <ol>
           ${exportedAnnotations
             .map(
-              (annotation) => `<li class="note note-${annotation.color}">
+              (annotation) => `<li class="note note-${safeAnnotationColor(annotation.color)}">
                 <a class="note-locate" href="#annotation-${escapeAttr(annotation.id)}" aria-label="${escapeAttr(input.labels.jumpToHighlight)}"><span></span></a>
                 <a class="note-body" href="#annotation-${escapeAttr(annotation.id)}" aria-label="${escapeAttr(input.labels.jumpToHighlight)}">
                   <span class="note-kind">${escapeHtml(annotation.note ? input.labels.note : input.labels.highlight)}</span>
@@ -102,7 +120,7 @@ export function buildCleanHtmlExport(input: HtmlExportInput) {
           ${input.toc
             .map(
               (item) =>
-                `<li style="--level:${item.level}"><a href="#${escapeAttr(item.id)}">${escapeHtml(item.text)}</a></li>`,
+                `<li style="--level:${safeHeadingLevel(item.level)}"><a href="#${escapeAttr(item.id)}">${escapeHtml(item.text)}</a></li>`,
             )
             .join('\n')}
         </ol>
@@ -649,6 +667,20 @@ export function buildCleanHtmlExport(input: HtmlExportInput) {
           target.classList.remove('wowmd-highlight-located');
         }, 900);
         history.replaceState(null, '', '#' + encodeURIComponent(id));
+      });
+
+      function scrollActiveSearchHit() {
+        var activeHit = document.querySelector('.wowmd-search-hit.active');
+        if (activeHit && activeHit.scrollIntoView) {
+          activeHit.scrollIntoView({ block: 'center' });
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', scrollActiveSearchHit);
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.type === 'wowmd-scroll-active-hit') {
+          scrollActiveSearchHit();
+        }
       });
     </script>
   </body>

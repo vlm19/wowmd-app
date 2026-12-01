@@ -31,6 +31,24 @@ export class ImportError extends Error {
 }
 
 const importTimeoutMs = 10000
+const maxRemoteMarkdownBytes = 10 * 1024 * 1024
+
+export function sanitizeGitHubPageUrl(value: string | null | undefined) {
+  const trimmed = value?.trim()
+  if (!trimmed) return ''
+  try {
+    const url = new URL(trimmed)
+    if (
+      url.protocol === 'https:' &&
+      (url.hostname === 'github.com' || url.hostname === 'raw.githubusercontent.com')
+    ) {
+      return url.href
+    }
+    return ''
+  } catch {
+    return ''
+  }
+}
 
 export function parseImportParams(searchParams: URLSearchParams): ImportMeta {
   const source = searchParams.get('source')
@@ -52,7 +70,7 @@ export function parseImportParams(searchParams: URLSearchParams): ImportMeta {
   return {
     source,
     rawUrl,
-    pageUrl: cleanOptional(searchParams.get('pageUrl')) || '',
+    pageUrl: sanitizeGitHubPageUrl(searchParams.get('pageUrl')),
     owner: cleanOptional(searchParams.get('owner')),
     repo: cleanOptional(searchParams.get('repo')),
     branch: cleanOptional(searchParams.get('branch')),
@@ -97,7 +115,16 @@ export async function fetchMarkdownFromRawUrl(rawUrl: string) {
       throw new ImportError('FETCH_FAILED')
     }
 
-    const markdown = await response.text()
+    if (response.url && !isAllowedRawUrl(response.url)) {
+      throw new ImportError('DISALLOWED_RAW_URL')
+    }
+
+    const declaredLength = Number(response.headers.get('content-length') || '0')
+    if (Number.isFinite(declaredLength) && declaredLength > maxRemoteMarkdownBytes) {
+      throw new ImportError('FETCH_FAILED')
+    }
+
+    const markdown = await readResponseTextWithLimit(response, maxRemoteMarkdownBytes)
     if (!markdown.trim()) {
       throw new ImportError('EMPTY_MARKDOWN')
     }
@@ -156,4 +183,36 @@ function fileNameFromPath(path?: string) {
 
 function isAbortError(error: unknown) {
   return error instanceof DOMException && error.name === 'AbortError'
+}
+
+async function readResponseTextWithLimit(response: Response, maxBytes: number) {
+  const reader = response.body?.getReader()
+  if (!reader) {
+    const text = await response.text()
+    if (new TextEncoder().encode(text).byteLength > maxBytes) {
+      throw new ImportError('FETCH_FAILED')
+    }
+    return text
+  }
+
+  const chunks: Uint8Array[] = []
+  let total = 0
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    total += value.byteLength
+    if (total > maxBytes) {
+      await reader.cancel()
+      throw new ImportError('FETCH_FAILED')
+    }
+    chunks.push(value)
+  }
+
+  const merged = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return new TextDecoder().decode(merged)
 }

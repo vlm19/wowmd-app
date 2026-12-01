@@ -64,9 +64,7 @@ export default function ExportWorkspace(props: ExportWorkspaceProps) {
 
     const frame = previewFrameRef.current
     const scrollActiveHit = () => {
-      frame?.contentDocument
-        ?.querySelector('.wowmd-search-hit.active')
-        ?.scrollIntoView({ block: 'center' })
+      frame?.contentWindow?.postMessage({ type: 'wowmd-scroll-active-hit' }, '*')
     }
 
     scrollActiveHit()
@@ -187,6 +185,7 @@ export default function ExportWorkspace(props: ExportWorkspaceProps) {
                 ref={previewFrameRef}
                 className="html-preview-frame"
                 title="HTML export preview"
+                sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
                 srcDoc={previewSearch.html}
               />
             </div>

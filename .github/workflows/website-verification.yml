@@ -1,5 +1,8 @@
 name: Website verification
 
+permissions:
+  contents: read
+
 on:
   pull_request:
     paths:

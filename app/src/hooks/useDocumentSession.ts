@@ -7,6 +7,7 @@ import {
 } from '../annotations'
 import {
   importGitHubMarkdown,
+  sanitizeGitHubPageUrl,
 } from '../importService'
 import {
   loadLocalDocument,
@@ -297,7 +298,7 @@ export function useDocumentSession({
 
   const importFromUrl = useCallback(async (searchParams: URLSearchParams, appBasePath = '') => {
     setImportStatus('loading')
-    setImportSourceUrl(searchParams.get('pageUrl') || '')
+    setImportSourceUrl(sanitizeGitHubPageUrl(searchParams.get('pageUrl')))
     setError('')
 
     try {
